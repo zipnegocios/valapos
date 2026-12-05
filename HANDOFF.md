@@ -32,17 +32,13 @@ El proyecto es una aplicación full-stack en **Next.js (App Router, TypeScript, 
 
 ## 2. Elementos en Standby / Fase 2
 
-### Simulador Interactivo (`/simulador`) — **EN STANDBY**
-- **Motivo:** El proyecto cuenta con una **APK real compilada desde Flutter**. No queremos mostrar un simulador genérico que difiera visual o funcionalmente de la aplicación nativa real.
-- **Estado técnico actual:**
-  - Controlado por `NEXT_PUBLIC_ENABLE_SIMULATOR="false"` (por defecto desactivado).
-  - La sección `SimulatorPromoSection` no se renderiza en `/` y todos los CTAs de Header, Hero y Footer fueron ajustados hacia `#como-funciona`, `#preguntas` y `#solicitar-demo`.
-  - Si alguien accede manualmente a `/simulador`, redirige limpiamente a `/#solicitar-demo`.
-  - El código base de `ValaSimulator.tsx` y el slot `simulator_preview` quedan archivados temporalmente como referencia hasta diseñar la versión fiel.
-- **Plan para Fase 2 (Simulador / Preview Fiel):**
-  1. Recibir la APK de Flutter (nunca subirla a Git — `*.apk` y `apk-decompiled/` están ignorados en `.gitignore`).
-  2. Analizar/decompilar recursos de la APK (paleta real, íconos, tipografía, textos de pantallas, flujos reales de venta, cobro, inventario, mesas/KDS, cierre y VALI IA) usando herramientas de inspección (`apktool` / `jadx` / extracción de `flutter_assets`).
-  3. Rediseñar e implementar el recorrido interactivo o demo guiada replicando fielmente la UX y estética nativa de la app Flutter.
+### Simulador Interactivo (`/simulador`) — **EN TRANSICIÓN CON CAPTURAS REALES (`public/manual-vala/`)**
+- **Contexto:** Mientras avanzamos hacia el análisis/decompilación de la APK de Flutter, el equipo incorporó la biblioteca de **112 capturas reales de la app** en `public/manual-vala/` (12 módulos normalizados e indexados en `docs/manual-vala-manifest.json`).
+- **Estrategia acordada:** Construir un recorrido interactivo con transiciones y saltos de pantalla sobre las capturas estáticas reales de la app (100% fiel a la identidad nativa de Flutter), manteniendo el flag `NEXT_PUBLIC_ENABLE_SIMULATOR="false"` hasta ensamblar y validar esa versión.
+- **Nota de guardrail detectada al inspeccionar capturas:** Las capturas de pantalla inicial (`isMenuRef: true`, ej. `menu-o-ref-a-venta.png`) incluyen el mosaico interno *"RULETA DE CASTIGO"*; al construir el recorrido público de pantallas debemos arrancar directamente en pantallas operativas limpias (o enmascarar/excluir esas pantallas del flujo público).
+- **Módulos disponibles en `public/manual-vala/`:**
+  1. `01-registro` (5) · 2. `02-login` (3) · 3. `03-onboarding-comercio` (6) · 4. `04-inventario` (29) · 5. `05-configuracion-negocio` (12) · 6. `06-gastos` (8) · 7. `07-facturas` (6) · 8. `08-reportes-conciliacion` (8) · 9. `09-venta-retail` (9) · 10. `10-venta-restaurantes` (14) · 11. `11-comanda-cocina` (9) · 12. `12-vali-ia` (3).
+- **Fase 2 posterior (APK Flutter):** Si se requiere profundizar más allá del recorrido con capturas estáticas, se podrá decompilar/inspeccionar la APK real (`*.apk` y `apk-decompiled/` permanecen ignorados en `.gitignore`).
 
 ---
 

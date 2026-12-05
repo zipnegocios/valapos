@@ -1,0 +1,901 @@
+{
+  "generatedAt": "2026-12-05T22:25:20.751Z",
+  "basePublicPath": "/manual-vala",
+  "totalModules": 12,
+  "totalScreens": 112,
+  "totalSizeMB": 26.7,
+  "modules": [
+    {
+      "order": 1,
+      "slug": "01-registro",
+      "originalFolder": "1-MODULO REG",
+      "title": "Registro de Usuario",
+      "screenCount": 5,
+      "screens": [
+        {
+          "originalName": "Logon 0.png",
+          "fileName": "logon-0.png",
+          "publicPath": "/manual-vala/01-registro/logon-0.png",
+          "sizeBytes": 163025,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "RegPersona1.png",
+          "fileName": "regpersona1.png",
+          "publicPath": "/manual-vala/01-registro/regpersona1.png",
+          "sizeBytes": 123464,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "RegPersona2.png",
+          "fileName": "regpersona2.png",
+          "publicPath": "/manual-vala/01-registro/regpersona2.png",
+          "sizeBytes": 119980,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "RegPersona3.png",
+          "fileName": "regpersona3.png",
+          "publicPath": "/manual-vala/01-registro/regpersona3.png",
+          "sizeBytes": 123113,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "RegPersona4.png",
+          "fileName": "regpersona4.png",
+          "publicPath": "/manual-vala/01-registro/regpersona4.png",
+          "sizeBytes": 166202,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "slug": "02-login",
+      "originalFolder": "2-LOGIN",
+      "title": "Inicio de Sesión y Resumen del Negocio",
+      "screenCount": 3,
+      "screens": [
+        {
+          "originalName": "informacion de negocio completo.png",
+          "fileName": "informacion-de-negocio-completo.png",
+          "publicPath": "/manual-vala/02-login/informacion-de-negocio-completo.png",
+          "sizeBytes": 371205,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "informacion de negocio completo2.png",
+          "fileName": "informacion-de-negocio-completo2.png",
+          "publicPath": "/manual-vala/02-login/informacion-de-negocio-completo2.png",
+          "sizeBytes": 278958,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "Login1.png",
+          "fileName": "login1.png",
+          "publicPath": "/manual-vala/02-login/login1.png",
+          "sizeBytes": 163947,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "slug": "03-onboarding-comercio",
+      "originalFolder": "3-ONBORDING COMERCIO",
+      "title": "Onboarding del Comercio",
+      "screenCount": 6,
+      "screens": [
+        {
+          "originalName": "onbordaing1.png",
+          "fileName": "onbordaing1.png",
+          "publicPath": "/manual-vala/03-onboarding-comercio/onbordaing1.png",
+          "sizeBytes": 213329,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "onbordaing2.png",
+          "fileName": "onbordaing2.png",
+          "publicPath": "/manual-vala/03-onboarding-comercio/onbordaing2.png",
+          "sizeBytes": 182818,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "onbordaing3.png",
+          "fileName": "onbordaing3.png",
+          "publicPath": "/manual-vala/03-onboarding-comercio/onbordaing3.png",
+          "sizeBytes": 146056,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "onbordaing4.png",
+          "fileName": "onbordaing4.png",
+          "publicPath": "/manual-vala/03-onboarding-comercio/onbordaing4.png",
+          "sizeBytes": 572848,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "onbordaing5.png",
+          "fileName": "onbordaing5.png",
+          "publicPath": "/manual-vala/03-onboarding-comercio/onbordaing5.png",
+          "sizeBytes": 138230,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "onbordaing6.png",
+          "fileName": "onbordaing6.png",
+          "publicPath": "/manual-vala/03-onboarding-comercio/onbordaing6.png",
+          "sizeBytes": 102106,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "slug": "04-inventario",
+      "originalFolder": "4-CONF NEGOCIO INVENTARIO",
+      "title": "Configuración de Inventario y Almacenes",
+      "screenCount": 29,
+      "screens": [
+        {
+          "originalName": "menu inven con ayuda.png",
+          "fileName": "menu-inven-con-ayuda.png",
+          "publicPath": "/manual-vala/04-inventario/menu-inven-con-ayuda.png",
+          "sizeBytes": 314225,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "Menu principal si configuracion .png",
+          "fileName": "menu-principal-si-configuracion.png",
+          "publicPath": "/manual-vala/04-inventario/menu-principal-si-configuracion.png",
+          "sizeBytes": 328752,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "paso1 categoria.png",
+          "fileName": "paso1-categoria.png",
+          "publicPath": "/manual-vala/04-inventario/paso1-categoria.png",
+          "sizeBytes": 118839,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso1.1 categoria.png",
+          "fileName": "paso1-1-categoria.png",
+          "publicPath": "/manual-vala/04-inventario/paso1-1-categoria.png",
+          "sizeBytes": 217116,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso1.2 categoria.png",
+          "fileName": "paso1-2-categoria.png",
+          "publicPath": "/manual-vala/04-inventario/paso1-2-categoria.png",
+          "sizeBytes": 126912,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso2 subcategoria.png",
+          "fileName": "paso2-subcategoria.png",
+          "publicPath": "/manual-vala/04-inventario/paso2-subcategoria.png",
+          "sizeBytes": 116548,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso2.1 subcategoria.png",
+          "fileName": "paso2-1-subcategoria.png",
+          "publicPath": "/manual-vala/04-inventario/paso2-1-subcategoria.png",
+          "sizeBytes": 129776,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso2.2 subcategoria.png",
+          "fileName": "paso2-2-subcategoria.png",
+          "publicPath": "/manual-vala/04-inventario/paso2-2-subcategoria.png",
+          "sizeBytes": 131758,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3 producto.png",
+          "fileName": "paso3-producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-producto.png",
+          "sizeBytes": 161131,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.1 producto.png",
+          "fileName": "paso3-1-producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-1-producto.png",
+          "sizeBytes": 230403,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.2 producto.png",
+          "fileName": "paso3-2-producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-2-producto.png",
+          "sizeBytes": 235479,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.2.1 producto.png",
+          "fileName": "paso3-2-1-producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-2-1-producto.png",
+          "sizeBytes": 213263,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.2.2producto.png",
+          "fileName": "paso3-2-2producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-2-2producto.png",
+          "sizeBytes": 185899,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.2.3producto.png",
+          "fileName": "paso3-2-3producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-2-3producto.png",
+          "sizeBytes": 240096,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.2.4producto.png",
+          "fileName": "paso3-2-4producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-2-4producto.png",
+          "sizeBytes": 213136,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.3producto.png",
+          "fileName": "paso3-3producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-3producto.png",
+          "sizeBytes": 192347,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso3.4producto.png",
+          "fileName": "paso3-4producto.png",
+          "publicPath": "/manual-vala/04-inventario/paso3-4producto.png",
+          "sizeBytes": 235048,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso4 almacen.png",
+          "fileName": "paso4-almacen.png",
+          "publicPath": "/manual-vala/04-inventario/paso4-almacen.png",
+          "sizeBytes": 106120,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso4.1 almacen.png",
+          "fileName": "paso4-1-almacen.png",
+          "publicPath": "/manual-vala/04-inventario/paso4-1-almacen.png",
+          "sizeBytes": 120312,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso4.2 almacen.png",
+          "fileName": "paso4-2-almacen.png",
+          "publicPath": "/manual-vala/04-inventario/paso4-2-almacen.png",
+          "sizeBytes": 126047,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso5 estante almacen.png",
+          "fileName": "paso5-estante-almacen.png",
+          "publicPath": "/manual-vala/04-inventario/paso5-estante-almacen.png",
+          "sizeBytes": 115714,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso5.1 estante almacen.png",
+          "fileName": "paso5-1-estante-almacen.png",
+          "publicPath": "/manual-vala/04-inventario/paso5-1-estante-almacen.png",
+          "sizeBytes": 128131,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso5.2 estante almacen.png",
+          "fileName": "paso5-2-estante-almacen.png",
+          "publicPath": "/manual-vala/04-inventario/paso5-2-estante-almacen.png",
+          "sizeBytes": 126060,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso6 inventario por primea vez.png",
+          "fileName": "paso6-inventario-por-primea-vez.png",
+          "publicPath": "/manual-vala/04-inventario/paso6-inventario-por-primea-vez.png",
+          "sizeBytes": 193131,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso6.1 inventario por primea vez.png",
+          "fileName": "paso6-1-inventario-por-primea-vez.png",
+          "publicPath": "/manual-vala/04-inventario/paso6-1-inventario-por-primea-vez.png",
+          "sizeBytes": 193374,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso6.2 inventario por primea vez.png",
+          "fileName": "paso6-2-inventario-por-primea-vez.png",
+          "publicPath": "/manual-vala/04-inventario/paso6-2-inventario-por-primea-vez.png",
+          "sizeBytes": 188599,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso7 inventario ajuste hist inv.png",
+          "fileName": "paso7-inventario-ajuste-hist-inv.png",
+          "publicPath": "/manual-vala/04-inventario/paso7-inventario-ajuste-hist-inv.png",
+          "sizeBytes": 145049,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso7.1 inventario ajuste hist inv.png",
+          "fileName": "paso7-1-inventario-ajuste-hist-inv.png",
+          "publicPath": "/manual-vala/04-inventario/paso7-1-inventario-ajuste-hist-inv.png",
+          "sizeBytes": 181023,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "paso7.2 inventario ajuste hist inv.png",
+          "fileName": "paso7-2-inventario-ajuste-hist-inv.png",
+          "publicPath": "/manual-vala/04-inventario/paso7-2-inventario-ajuste-hist-inv.png",
+          "sizeBytes": 151244,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "slug": "05-configuracion-negocio",
+      "originalFolder": "5-CONFIGURACION NEGOCIO",
+      "title": "Configuración del Negocio, Pagos y Cajeros",
+      "screenCount": 12,
+      "screens": [
+        {
+          "originalName": "actulizar el negocio1.png",
+          "fileName": "actulizar-el-negocio1.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/actulizar-el-negocio1.png",
+          "sizeBytes": 221811,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "cajero 5.1.png",
+          "fileName": "cajero-5-1.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/cajero-5-1.png",
+          "sizeBytes": 149862,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "cajero 5.2 update.png",
+          "fileName": "cajero-5-2-update.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/cajero-5-2-update.png",
+          "sizeBytes": 168179,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "cajero 5.png",
+          "fileName": "cajero-5.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/cajero-5.png",
+          "sizeBytes": 118928,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "crud de cuenta para recibir pagos 2.png",
+          "fileName": "crud-de-cuenta-para-recibir-pagos-2.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/crud-de-cuenta-para-recibir-pagos-2.png",
+          "sizeBytes": 150654,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "crud de direcciones 3.1.png",
+          "fileName": "crud-de-direcciones-3-1.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/crud-de-direcciones-3-1.png",
+          "sizeBytes": 652488,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "crud de direcciones 3.png",
+          "fileName": "crud-de-direcciones-3.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/crud-de-direcciones-3.png",
+          "sizeBytes": 146881,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "crud metodo de pago 4.png",
+          "fileName": "crud-metodo-de-pago-4.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/crud-metodo-de-pago-4.png",
+          "sizeBytes": 207682,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "en actualizar se puede agregra el qr fijo suiche 7b 2.1.png",
+          "fileName": "en-actualizar-se-puede-agregra-el-qr-fijo-suiche-7b-2-1.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/en-actualizar-se-puede-agregra-el-qr-fijo-suiche-7b-2-1.png",
+          "sizeBytes": 180658,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "Menu 0 configuraciones.png",
+          "fileName": "menu-0-configuraciones.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/menu-0-configuraciones.png",
+          "sizeBytes": 274146,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "Menu 0.1 configuraciones.png",
+          "fileName": "menu-0-1-configuraciones.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/menu-0-1-configuraciones.png",
+          "sizeBytes": 316190,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "Menu ref configuraciones.png",
+          "fileName": "menu-ref-configuraciones.png",
+          "publicPath": "/manual-vala/05-configuracion-negocio/menu-ref-configuraciones.png",
+          "sizeBytes": 359961,
+          "isMenuRef": true
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "slug": "06-gastos",
+      "originalFolder": "6-GASTOS",
+      "title": "Registro y Control de Gastos",
+      "screenCount": 8,
+      "screens": [
+        {
+          "originalName": "dash 1 gatos.png",
+          "fileName": "dash-1-gatos.png",
+          "publicPath": "/manual-vala/06-gastos/dash-1-gatos.png",
+          "sizeBytes": 330943,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "gatos2 .png",
+          "fileName": "gatos2.png",
+          "publicPath": "/manual-vala/06-gastos/gatos2.png",
+          "sizeBytes": 199639,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "gatos2.1 .png",
+          "fileName": "gatos2-1.png",
+          "publicPath": "/manual-vala/06-gastos/gatos2-1.png",
+          "sizeBytes": 168453,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "gatos2.2 .png",
+          "fileName": "gatos2-2.png",
+          "publicPath": "/manual-vala/06-gastos/gatos2-2.png",
+          "sizeBytes": 166007,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "gatos3 .png",
+          "fileName": "gatos3.png",
+          "publicPath": "/manual-vala/06-gastos/gatos3.png",
+          "sizeBytes": 341524,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "gatos3.1 .png",
+          "fileName": "gatos3-1.png",
+          "publicPath": "/manual-vala/06-gastos/gatos3-1.png",
+          "sizeBytes": 184734,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "gatos3.2 update .png",
+          "fileName": "gatos3-2-update.png",
+          "publicPath": "/manual-vala/06-gastos/gatos3-2-update.png",
+          "sizeBytes": 175696,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU 0 ref a gatos.png",
+          "fileName": "menu-0-ref-a-gatos.png",
+          "publicPath": "/manual-vala/06-gastos/menu-0-ref-a-gatos.png",
+          "sizeBytes": 359797,
+          "isMenuRef": true
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "slug": "07-facturas",
+      "originalFolder": "7-FACT",
+      "title": "Historial de Facturas",
+      "screenCount": 6,
+      "screens": [
+        {
+          "originalName": "factura lista 1.1.png",
+          "fileName": "factura-lista-1-1.png",
+          "publicPath": "/manual-vala/07-facturas/factura-lista-1-1.png",
+          "sizeBytes": 161906,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "factura lista 1.png",
+          "fileName": "factura-lista-1.png",
+          "publicPath": "/manual-vala/07-facturas/factura-lista-1.png",
+          "sizeBytes": 138413,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "factura lista 2 por cajero.png",
+          "fileName": "factura-lista-2-por-cajero.png",
+          "publicPath": "/manual-vala/07-facturas/factura-lista-2-por-cajero.png",
+          "sizeBytes": 159691,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "factura lista 2.1 por cajero.png",
+          "fileName": "factura-lista-2-1-por-cajero.png",
+          "publicPath": "/manual-vala/07-facturas/factura-lista-2-1-por-cajero.png",
+          "sizeBytes": 162114,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "factura lista.png",
+          "fileName": "factura-lista.png",
+          "publicPath": "/manual-vala/07-facturas/factura-lista.png",
+          "sizeBytes": 241905,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU 0 RF lista de factura.png",
+          "fileName": "menu-0-rf-lista-de-factura.png",
+          "publicPath": "/manual-vala/07-facturas/menu-0-rf-lista-de-factura.png",
+          "sizeBytes": 391692,
+          "isMenuRef": true
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "slug": "08-reportes-conciliacion",
+      "originalFolder": "8-REPORTES",
+      "title": "Reportes, Cierre y Conciliación",
+      "screenCount": 8,
+      "screens": [
+        {
+          "originalName": "cierre y conciliacion 1.1.png",
+          "fileName": "cierre-y-conciliacion-1-1.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/cierre-y-conciliacion-1-1.png",
+          "sizeBytes": 198157,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "cierre y conciliacion 1.png",
+          "fileName": "cierre-y-conciliacion-1.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/cierre-y-conciliacion-1.png",
+          "sizeBytes": 516626,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "indicadore de venta 2.1.png",
+          "fileName": "indicadore-de-venta-2-1.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/indicadore-de-venta-2-1.png",
+          "sizeBytes": 236404,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "indicadore de venta 2.png",
+          "fileName": "indicadore-de-venta-2.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/indicadore-de-venta-2.png",
+          "sizeBytes": 388331,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU 0 ref caja conciliacion.png",
+          "fileName": "menu-0-ref-caja-conciliacion.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/menu-0-ref-caja-conciliacion.png",
+          "sizeBytes": 383788,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "menu opcion de reporte.png",
+          "fileName": "menu-opcion-de-reporte.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/menu-opcion-de-reporte.png",
+          "sizeBytes": 244775,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "menu opcion de reporte1.png",
+          "fileName": "menu-opcion-de-reporte1.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/menu-opcion-de-reporte1.png",
+          "sizeBytes": 266512,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "reporte general de todo 3 se envia por correo.png",
+          "fileName": "reporte-general-de-todo-3-se-envia-por-correo.png",
+          "publicPath": "/manual-vala/08-reportes-conciliacion/reporte-general-de-todo-3-se-envia-por-correo.png",
+          "sizeBytes": 183008,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "slug": "09-venta-retail",
+      "originalFolder": "9-VENTA RETAIL",
+      "title": "Venta Rápida Retail",
+      "screenCount": 9,
+      "screens": [
+        {
+          "originalName": "factura 4.1.png",
+          "fileName": "factura-4-1.png",
+          "publicPath": "/manual-vala/09-venta-retail/factura-4-1.png",
+          "sizeBytes": 217799,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "factura 4.png",
+          "fileName": "factura-4.png",
+          "publicPath": "/manual-vala/09-venta-retail/factura-4.png",
+          "sizeBytes": 239014,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "final.png",
+          "fileName": "final.png",
+          "publicPath": "/manual-vala/09-venta-retail/final.png",
+          "sizeBytes": 696019,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU O ref a venta.png",
+          "fileName": "menu-o-ref-a-venta.png",
+          "publicPath": "/manual-vala/09-venta-retail/menu-o-ref-a-venta.png",
+          "sizeBytes": 413885,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "pago 3.png",
+          "fileName": "pago-3.png",
+          "publicPath": "/manual-vala/09-venta-retail/pago-3.png",
+          "sizeBytes": 395576,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "procesar pago 3.2.png",
+          "fileName": "procesar-pago-3-2.png",
+          "publicPath": "/manual-vala/09-venta-retail/procesar-pago-3-2.png",
+          "sizeBytes": 417040,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "selecionar articulos 2.png",
+          "fileName": "selecionar-articulos-2.png",
+          "publicPath": "/manual-vala/09-venta-retail/selecionar-articulos-2.png",
+          "sizeBytes": 319077,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "selecionar pago3.1.png",
+          "fileName": "selecionar-pago3-1.png",
+          "publicPath": "/manual-vala/09-venta-retail/selecionar-pago3-1.png",
+          "sizeBytes": 158501,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "venta inicira factura 1.png",
+          "fileName": "venta-inicira-factura-1.png",
+          "publicPath": "/manual-vala/09-venta-retail/venta-inicira-factura-1.png",
+          "sizeBytes": 424092,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "slug": "10-venta-restaurantes",
+      "originalFolder": "10-VENTA REST- COMIDA",
+      "title": "Venta Restaurantes y Mesas",
+      "screenCount": 14,
+      "screens": [
+        {
+          "originalName": "agreagra los articulos de la mesas.png",
+          "fileName": "agreagra-los-articulos-de-la-mesas.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/agreagra-los-articulos-de-la-mesas.png",
+          "sizeBytes": 313924,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "agregra y quitar de la mesa.png",
+          "fileName": "agregra-y-quitar-de-la-mesa.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/agregra-y-quitar-de-la-mesa.png",
+          "sizeBytes": 371374,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "ante de le dio por mesa  ahora se seleciona la mesa.png",
+          "fileName": "ante-de-le-dio-por-mesa-ahora-se-seleciona-la-mesa.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/ante-de-le-dio-por-mesa-ahora-se-seleciona-la-mesa.png",
+          "sizeBytes": 492781,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "asignar un cliente a la factpng.png",
+          "fileName": "asignar-un-cliente-a-la-factpng.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/asignar-un-cliente-a-la-factpng.png",
+          "sizeBytes": 298515,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "factura por pago movil.png",
+          "fileName": "factura-por-pago-movil.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/factura-por-pago-movil.png",
+          "sizeBytes": 100073,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "facturar1.png",
+          "fileName": "facturar1.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/facturar1.png",
+          "sizeBytes": 380697,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "final.png",
+          "fileName": "final.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/final.png",
+          "sizeBytes": 617615,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "impirmir comanda  si tiene presencia de pos.png",
+          "fileName": "impirmir-comanda-si-tiene-presencia-de-pos.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/impirmir-comanda-si-tiene-presencia-de-pos.png",
+          "sizeBytes": 461901,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU O ref a venta.png",
+          "fileName": "menu-o-ref-a-venta.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/menu-o-ref-a-venta.png",
+          "sizeBytes": 413885,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "mesa selecionada 2.png",
+          "fileName": "mesa-selecionada-2.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/mesa-selecionada-2.png",
+          "sizeBytes": 567432,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "metodo pago movil.png",
+          "fileName": "metodo-pago-movil.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/metodo-pago-movil.png",
+          "sizeBytes": 164071,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "Modulo de venta mesa.png",
+          "fileName": "modulo-de-venta-mesa.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/modulo-de-venta-mesa.png",
+          "sizeBytes": 479532,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "ver  detalle de la mesa .png",
+          "fileName": "ver-detalle-de-la-mesa.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/ver-detalle-de-la-mesa.png",
+          "sizeBytes": 161831,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "ver la mesa.png",
+          "fileName": "ver-la-mesa.png",
+          "publicPath": "/manual-vala/10-venta-restaurantes/ver-la-mesa.png",
+          "sizeBytes": 337315,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "slug": "11-comanda-cocina",
+      "originalFolder": "11- COMANDA",
+      "title": "Comandas y Pantalla de Cocina (KDS)",
+      "screenCount": 9,
+      "screens": [
+        {
+          "originalName": "cuando se crea el producto se pone requiere preparacion.png",
+          "fileName": "cuando-se-crea-el-producto-se-pone-requiere-preparacion.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/cuando-se-crea-el-producto-se-pone-requiere-preparacion.png",
+          "sizeBytes": 214532,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU 0  haciendo ref comanda.png",
+          "fileName": "menu-0-haciendo-ref-comanda.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/menu-0-haciendo-ref-comanda.png",
+          "sizeBytes": 409645,
+          "isMenuRef": true
+        },
+        {
+          "originalName": "modulo cocina- cada ariculo que tenga prepatracion va la cocina .png",
+          "fileName": "modulo-cocina-cada-ariculo-que-tenga-prepatracion-va-la-cocina.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/modulo-cocina-cada-ariculo-que-tenga-prepatracion-va-la-cocina.png",
+          "sizeBytes": 491982,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "se genera la orden 1.1.png",
+          "fileName": "se-genera-la-orden-1-1.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/se-genera-la-orden-1-1.png",
+          "sizeBytes": 127294,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "se genera la orden 1.2.png",
+          "fileName": "se-genera-la-orden-1-2.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/se-genera-la-orden-1-2.png",
+          "sizeBytes": 158542,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "se genera la orden 1.3.png",
+          "fileName": "se-genera-la-orden-1-3.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/se-genera-la-orden-1-3.png",
+          "sizeBytes": 133772,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "se genera la orden 1.4.png",
+          "fileName": "se-genera-la-orden-1-4.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/se-genera-la-orden-1-4.png",
+          "sizeBytes": 121775,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "se genera la orden 1.png",
+          "fileName": "se-genera-la-orden-1.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/se-genera-la-orden-1.png",
+          "sizeBytes": 128016,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "se genera la orden.png",
+          "fileName": "se-genera-la-orden.png",
+          "publicPath": "/manual-vala/11-comanda-cocina/se-genera-la-orden.png",
+          "sizeBytes": 126186,
+          "isMenuRef": false
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "slug": "12-vali-ia",
+      "originalFolder": "12-IA ASISTENTE",
+      "title": "Asistente Inteligente VALI IA",
+      "screenCount": 3,
+      "screens": [
+        {
+          "originalName": "chat con vali ia.. todo referente a tu negocio.png",
+          "fileName": "chat-con-vali-ia-todo-referente-a-tu-negocio.png",
+          "publicPath": "/manual-vala/12-vali-ia/chat-con-vali-ia-todo-referente-a-tu-negocio.png",
+          "sizeBytes": 237060,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "final.png",
+          "fileName": "final.png",
+          "publicPath": "/manual-vala/12-vali-ia/final.png",
+          "sizeBytes": 418947,
+          "isMenuRef": false
+        },
+        {
+          "originalName": "MENU 0 ref a ia.png",
+          "fileName": "menu-0-ref-a-ia.png",
+          "publicPath": "/manual-vala/12-vali-ia/menu-0-ref-a-ia.png",
+          "sizeBytes": 408303,
+          "isMenuRef": true
+        }
+      ]
+    }
+  ]
+}
