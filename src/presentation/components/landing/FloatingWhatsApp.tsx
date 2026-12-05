@@ -1,0 +1,58 @@
+"use client";
+
+import { MessageCircle, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { buildWhatsappUrl } from "@/domain/services/currency";
+
+export function FloatingWhatsApp({
+  whatsappNumber,
+  whatsappMessage,
+}: {
+  whatsappNumber: string;
+  whatsappMessage: string;
+}) {
+  const [visible, setVisible] = useState(false);
+  const [nudgeDismissed, setNudgeDismissed] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!visible) return null;
+
+  const waHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
+
+  return (
+    <div className="vala-safe-bottom fixed right-4 z-50 flex flex-col items-end gap-2 sm:right-6">
+      {!nudgeDismissed && (
+        <div className="animate-vala-pop flex items-center gap-1 rounded-2xl border border-[var(--vala-indigo)]/12 bg-white py-1 pl-3.5 pr-1 text-xs font-bold text-[var(--vala-indigo)] shadow-xl">
+          <span>¿Quieres ver VALA POS en acción?</span>
+          <button
+            type="button"
+            onClick={() => setNudgeDismissed(true)}
+            aria-label="Cerrar aviso de WhatsApp"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--vala-muted)] hover:bg-[var(--vala-canvas)]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Solicitar demo por WhatsApp"
+        className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-emerald-600 px-5 text-sm font-extrabold text-white shadow-[0_14px_34px_-6px_rgba(5,150,105,0.6)] transition-transform active:scale-95 hover:bg-emerald-700"
+      >
+        <MessageCircle className="h-5 w-5" />
+        <span className="hidden sm:inline">WhatsApp · Demo</span>
+      </a>
+    </div>
+  );
+}

@@ -1,0 +1,81 @@
+# ==============================================================================
+# Política de Ignores — VALA POS Web
+# Se ignoran dependencias, compilados, artefactos de deploy, secretos, logs,
+# uploads locales y binarios/decompilaciones de APK.
+# ==============================================================================
+
+# Dependencias y cachés de gestores de paquetes
+/node_modules
+node_modules/
+/.pnp
+.pnp.*
+.npm/
+.pnpm-store/
+.yarn/
+
+# Next.js y salidas de build / compilación
+/.next/
+/out/
+/build/
+/dist/
+/.turbo/
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Entornos y secretos (solo .env.example se versiona)
+.env
+.env.*
+!.env.example
+
+# Deploy, infraestructura local, contenedores temporales y certificados
+/.vercel/
+/.easypanel/
+/.wrangler/
+/.open-next/
+/.cloudflare/
+/deploy/
+docker-compose.override.yml
+*.deploy.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Almacenamiento local de uploads y archivos temporales de ejecución
+/public/uploads/*
+!/public/uploads/.gitkeep
+/.vala-uploads/
+/tmp/
+/temp/
+/pgdata/
+
+# Binarios Android / Flutter y directorios de decompilación (Fase 2 Simulador)
+*.apk
+*.aab
+*.ipa
+/apk/
+/apk-decompiled/
+/flutter-extract/
+
+# Logs y diagnósticos
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.vitest/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo

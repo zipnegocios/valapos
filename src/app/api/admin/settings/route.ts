@@ -1,0 +1,27 @@
+import type { NextRequest } from "next/server";
+import { getContainer } from "@/infrastructure/container";
+import { errorJson, okJson } from "@/presentation/http/api-response";
+import { requireAdmin } from "@/presentation/http/auth-helpers";
+
+export async function GET() {
+  try {
+    await requireAdmin();
+    const container = getContainer();
+    const settings = await container.useCases.getSiteSettings.execute();
+    return okJson(settings);
+  } catch (error) {
+    return errorJson(error);
+  }
+}
+
+export async function PATCH(req: NextRequest) {
+  try {
+    await requireAdmin();
+    const body = await req.json();
+    const container = getContainer();
+    const settings = await container.useCases.updateSiteSettings.execute(body);
+    return okJson(settings);
+  } catch (error) {
+    return errorJson(error);
+  }
+}
