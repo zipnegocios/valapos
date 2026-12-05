@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import {
-  ArrowDown,
   ArrowRight,
   CheckCircle2,
   MessageCircle,
+  Play,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -13,6 +14,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import type { ResolvedMediaSlot } from "@/domain/entities/media-asset";
 import { buildWhatsappUrl, formatBs, formatUsd } from "@/domain/services/currency";
+import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
 
 export function HeroSection({
@@ -26,6 +28,7 @@ export function HeroSection({
   whatsappNumber: string;
   whatsappMessage: string;
 }) {
+  const modal = useAcquisitionModal();
   const stageRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [scrollShift, setScrollShift] = useState(0);
@@ -93,25 +96,36 @@ export function HeroSection({
             <strong className="font-semibold text-[var(--vala-indigo)]">Smart POS Newland</strong>: ventas con tasa de referencia BCV, Pago Móvil con QR, inventario en vivo, registro diario de gastos y cierre de caja directo a tu correo.
           </p>
 
-          {/* Dual CRO CTAs */}
+          {/* Dual CRO CTAs + Quick Direct WhatsApp */}
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
+              className="vala-btn-primary inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 text-base font-bold"
+            >
+              <Sparkles className="h-5 w-5" />
+              Empezar solicitud guiada
+              <ArrowRight className="h-4 w-4" />
+            </button>
+
+            <Link
+              href="/simulador"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--vala-indigo)]/15 bg-white px-5 text-base font-bold text-[var(--vala-indigo)] shadow-sm transition-colors hover:border-[var(--vala-violet)]/40 hover:bg-[var(--vala-violet)]/5"
+            >
+              <Play className="h-4 w-4 fill-[var(--vala-violet)] text-[var(--vala-violet)]" />
+              Ver recorrido en Smart POS
+            </Link>
+          </div>
+
+          <div className="mt-3">
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="vala-btn-primary inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 text-base font-bold"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[var(--vala-indigo)]/80 underline-offset-4 hover:text-[var(--vala-violet)] hover:underline"
             >
-              <MessageCircle className="h-5 w-5" />
-              Solicitar demo por WhatsApp
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <a
-              href="#como-funciona"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--vala-indigo)]/15 bg-white px-5 text-base font-bold text-[var(--vala-indigo)] shadow-sm transition-colors hover:border-[var(--vala-violet)]/40 hover:bg-[var(--vala-violet)]/5"
-            >
-              <ArrowDown className="h-4 w-4 text-[var(--vala-violet)]" />
-              Ver cómo funciona
+              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              ¿Prefieres escribir directo? Habla ahora por WhatsApp
             </a>
           </div>
 

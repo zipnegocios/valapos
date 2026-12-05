@@ -1112,6 +1112,47 @@ export function AdminDashboardClient({
 
             {selectedLead && (
               <div className="mt-5 space-y-6">
+                {/* Acquisition Wizard Summary Badge (if lead came through multi-step flow) */}
+                {(() => {
+                  const acq = selectedLead.commercialMetadata?.acquisition as
+                    | {
+                        wantsPosTerminal?: boolean;
+                        bank?: string | null;
+                        newlandModel?: string | null;
+                        summary?: string;
+                      }
+                    | undefined;
+                  if (!acq || typeof acq !== "object") return null;
+                  return (
+                    <div className="rounded-2xl border border-[var(--vala-violet)]/20 bg-[var(--vala-violet)]/5 p-3.5 text-xs">
+                      <p className="font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
+                        Flujo de adquisición multipasos
+                      </p>
+                      <p className="mt-1 font-bold text-[var(--vala-indigo)]">
+                        {acq.summary ||
+                          (acq.wantsPosTerminal
+                            ? "Terminal Smart POS"
+                            : "App en Tablet / Smartphone Android")}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                        <span className="rounded-lg bg-white px-2.5 py-1 text-[var(--vala-indigo)]">
+                          Modalidad: {acq.wantsPosTerminal ? "Punto de Venta (Smart POS)" : "Tablet / Teléfono Android"}
+                        </span>
+                        {acq.bank && (
+                          <span className="rounded-lg bg-white px-2.5 py-1 text-[var(--vala-indigo)]">
+                            Banco: {acq.bank}
+                          </span>
+                        )}
+                        {acq.newlandModel && (
+                          <span className="rounded-lg bg-white px-2.5 py-1 text-[var(--vala-indigo)]">
+                            Modelo: {acq.newlandModel}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {/* Status & External Commercial Sync */}
                 <div className="space-y-3 rounded-2xl bg-[var(--vala-canvas)] p-4">
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

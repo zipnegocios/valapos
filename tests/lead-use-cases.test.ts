@@ -356,4 +356,65 @@ describe("Lead Clean Architecture Use Cases", () => {
 
     expect(replaced.commercialMetadata).toEqual({ keep: 1 });
   });
+
+  it("maps public multi-step acquisition wizard (POS + Mercantil + N950S) safely without exposing mass assignment", async () => {
+    const repo = new InMemoryLeadRepository();
+    const createUC = new CreateLeadUseCase(repo);
+
+    const created = await createUC.executePublic({
+      whatsapp: "0412-888-7766",
+      acquisition: {
+        wantsPosTerminal: true,
+        bank: "mercantil",
+        newlandModel: "newland_n950s",
+      },
+      source: "web_acquisition_wizard",
+      externalStatus: "aprobado_terminal",
+      externalRef: "FORGED",
+      commercialMetadata: { hacked: true },
+    });
+
+    expect(created.fullName).toBe("Interesado VALA POS");
+    expect(created.whatsapp).toBe("584128887766");
+    expect(created.hardwareInterest).toBe("newland_n950s");
+    expect(created.externalStatus).toBe("pendiente");
+    expect(created.externalRef).toBeNull();
+    expect(created.commercialMetadata).toEqual({
+      acquisition: {
+        wantsPosTerminal: true,
+        modality: "smart_pos",
+        bank: "mercantil",
+        newlandModel: "newland_n950s",
+        summary: "Terminal Smart POS · Mercantil · Newland N950S",
+      },
+    });
+  });
+
+  it("maps public multi-step acquisition wizard (No POS -> Android tablet/phone) cleanly", async () => {
+    const repo = new InMemoryLeadRepository();
+    const createUC = new CreateLeadUseCase(repo);
+
+    const created = await createUC.executePublic({
+      fullName: "Pedro Ruiz",
+      whatsapp: "04241112233",
+      acquisition: {
+        wantsPosTerminal: false,
+        bank: "provincial",
+        newlandModel: "newland_n750",
+      },
+      source: "web_acquisition_wizard",
+    });
+
+    expect(created.fullName).toBe("Pedro Ruiz");
+    expect(created.hardwareInterest).toBe("app_android");
+    expect(created.commercialMetadata).toEqual({
+      acquisition: {
+        wantsPosTerminal: false,
+        modality: "android_tablet_phone",
+        bank: null,
+        newlandModel: null,
+        summary: "App VALA POS en tablet o smartphone Android propio",
+      },
+    });
+  });
 });

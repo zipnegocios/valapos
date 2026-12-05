@@ -30,15 +30,23 @@ El proyecto es una aplicación full-stack en **Next.js (App Router, TypeScript, 
 
 ---
 
-## 2. Elementos en Standby / Fase 2
+## 2. Nuevos Módulos Implementados y Evolución a Fase 2
 
-### Simulador Interactivo (`/simulador`) — **EN TRANSICIÓN CON CAPTURAS REALES (`public/manual-vala/`)**
-- **Contexto:** Mientras avanzamos hacia el análisis/decompilación de la APK de Flutter, el equipo incorporó la biblioteca de **112 capturas reales de la app** en `public/manual-vala/` (12 módulos normalizados e indexados en `docs/manual-vala-manifest.json`).
-- **Estrategia acordada:** Construir un recorrido interactivo con transiciones y saltos de pantalla sobre las capturas estáticas reales de la app (100% fiel a la identidad nativa de Flutter), manteniendo el flag `NEXT_PUBLIC_ENABLE_SIMULATOR="false"` hasta ensamblar y validar esa versión.
-- **Nota de guardrail detectada al inspeccionar capturas:** Las capturas de pantalla inicial (`isMenuRef: true`, ej. `menu-o-ref-a-venta.png`) incluyen el mosaico interno *"RULETA DE CASTIGO"*; al construir el recorrido público de pantallas debemos arrancar directamente en pantallas operativas limpias (o enmascarar/excluir esas pantallas del flujo público).
-- **Módulos disponibles en `public/manual-vala/`:**
-  1. `01-registro` (5) · 2. `02-login` (3) · 3. `03-onboarding-comercio` (6) · 4. `04-inventario` (29) · 5. `05-configuracion-negocio` (12) · 6. `06-gastos` (8) · 7. `07-facturas` (6) · 8. `08-reportes-conciliacion` (8) · 9. `09-venta-retail` (9) · 10. `10-venta-restaurantes` (14) · 11. `11-comanda-cocina` (9) · 12. `12-vali-ia` (3).
-- **Fase 2 posterior (APK Flutter):** Si se requiere profundizar más allá del recorrido con capturas estáticas, se podrá decompilar/inspeccionar la APK real (`*.apk` y `apk-decompiled/` permanecen ignorados en `.gitignore`).
+### A. Recorrido Interactivo en Mockup Smart POS (`/simulador`) — **ACTIVO CON CAPTURAS REALES**
+- **Implementación actual:** `RealAppTour.tsx` + `SmartPosMockupFrame.tsx` + catálogo estructurado `src/domain/data/manual-vala-tours.ts` consumiendo las **112 capturas reales de la app Flutter** (`public/manual-vala/`).
+- **Experiencia:** Todas las capturas se renderizan dentro de un **mockup realista de terminal Smart POS** (cabezal NFC contactless con LEDs, ranura de ticket térmico, botones laterales, lector de chip inferior y pantalla táctil HD), con navegación por toque en pantalla, swipe táctil, flechas de teclado, salto directo entre pasos y cambio de módulo entre los 12 módulos reales.
+- **Vista previa en Landing:** `SimulatorPromoSection.tsx` muestra el Smart POS con pantallas reales intercambiables (Cobro USD/Bs, Conciliación, VALI IA) y enlace directo a `/simulador`.
+- **Ruleta (aclarado):** Confirmado por el equipo que la Ruleta sí forma parte real de la app (dinámica promocional/secundaria); no se censura en las capturas reales ni se le da protagonismo comercial en el copy base.
+- **Fase 2 posterior (APK Flutter):** Si se requiere avanzar más allá de las transiciones con capturas estáticas, se podrá decompilar/inspeccionar la APK real (`*.apk` y `apk-decompiled/` permanecen ignorados en `.gitignore`).
+
+### B. Formulario Interactivo Multipasos de Adquisición (`AcquisitionWizard`) — **ACTIVO (EVOLUCIONABLE)**
+- **Diseño orientado a configuración (`src/domain/data/acquisition-flow.ts`):** Permite agregar bancos, modelos por banco o pasos adicionales editando únicamente la configuración de dominio.
+- **Flujo condicional actual:**
+  1. *¿Quieres trabajar con VALA POS dentro de un punto de venta?*
+     - **Sí (Smart POS)** → Paso 2: Selección de banco (**Mercantil**, **Provincial**) → Paso 3: Selección de modelo **Newland** (**N950S**, **N750**, **N950K**) → Paso 4: Teléfono/WhatsApp (+ nombre opcional).
+     - **No (Tablet o teléfono Android)** → Salta banco y modelo → Paso final: Teléfono/WhatsApp (+ nombre opcional).
+  2. **Integración completa:** Embebido en `#solicitar-demo` (`TrustFaqLeadSection.tsx`) y disponible como modal interactivo global (`AcquisitionModalProvider`) desde los CTAs principales de Header, Hero, Vitrina Hardware y `/simulador`.
+  3. **Persistencia segura:** `CreateLeadUseCase.executePublic()` guarda los leads en PostgreSQL mapeando `hardwareInterest` y `commercialMetadata.acquisition` sin abrir mass-assignment, visible como tarjeta destacada en `/admin` y expuesto automáticamente en `GET /api/v1/leads`.
 
 ---
 

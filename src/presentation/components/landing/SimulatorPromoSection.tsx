@@ -1,16 +1,42 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Play, Sparkles } from "lucide-react";
+import { useState } from "react";
 import type { ResolvedMediaSlot } from "@/domain/entities/media-asset";
-import { formatBs, formatUsd } from "@/domain/services/currency";
 import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
+import { SmartPosMockupFrame } from "@/presentation/components/simulator/SmartPosMockupFrame";
+
+const PREVIEW_TABS = [
+  {
+    id: "pago",
+    label: "Cobro USD/Bs",
+    imagePath: "/manual-vala/09-venta-retail/procesar-pago-3-2.png",
+    alt: "Pantalla real de cobro multimoneda USD y Bolívares en VALA POS",
+  },
+  {
+    id: "cierre",
+    label: "Conciliación",
+    imagePath: "/manual-vala/08-reportes-conciliacion/cierre-y-conciliacion-1.png",
+    alt: "Pantalla real de cierre y conciliación en VALA POS",
+  },
+  {
+    id: "vali",
+    label: "VALI IA",
+    imagePath: "/manual-vala/12-vali-ia/chat-con-vali-ia-todo-referente-a-tu-negocio.png",
+    alt: "Pantalla real del asistente VALI IA en VALA POS",
+  },
+] as const;
 
 export function SimulatorPromoSection({
   previewSlot,
-  bcvRate,
 }: {
   previewSlot: ResolvedMediaSlot;
-  bcvRate: number;
+  bcvRate?: number;
 }) {
+  const [activeTab, setActiveTab] = useState(0);
+  const current = PREVIEW_TABS[activeTab] ?? PREVIEW_TABS[0];
+
   return (
     <section className="py-14 sm:py-20" aria-labelledby="simulator-promo-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -30,26 +56,27 @@ export function SimulatorPromoSection({
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--vala-cyan)]/35 bg-[var(--vala-cyan)]/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Sin descargas ni registro
+                Capturas reales · Sin descargas
               </span>
 
               <h2
                 id="simulator-promo-heading"
                 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
               >
-                Prueba VALA POS ahora mismo desde tu navegador
+                Recorre las pantallas reales de VALA POS dentro de un Smart POS
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-white/80">
-                Abre nuestro simulador interactivo: arma una venta en USD y Bs, registra un Pago Móvil, mira cómo baja tu stock en vivo, revisa el cierre de caja y hazle preguntas a <strong className="font-bold text-[var(--vala-cyan-bright)]">VALI IA</strong>.
+                Navega paso a paso por los 12 módulos reales de la aplicación: venta rápida en USD/Bs, mesas y cocina KDS, inventario por almacén, cierre de caja y el chat con{" "}
+                <strong className="font-bold text-[var(--vala-cyan-bright)]">VALI IA</strong>.
               </p>
 
               <ul className="mt-5 grid grid-cols-1 gap-2 text-sm text-white/85 sm:grid-cols-2">
                 {[
-                  "Cobro dual USD / Bs editable",
-                  "Descuento de stock y gasto",
-                  "Vista rápida de mesa / KDS",
-                  "Cierre de caja + chat VALI IA",
+                  "Interfaz 100% fiel a la app móvil",
+                  "Saltos de pantalla por módulo",
+                  "Flujos de Retail y Restaurantes",
+                  "Conciliación, Gastos y VALI IA",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--vala-cyan-bright)]" />
@@ -69,65 +96,54 @@ export function SimulatorPromoSection({
                     className="vala-btn-cyan relative inline-flex min-h-[54px] items-center gap-2.5 rounded-2xl px-7 text-base font-extrabold"
                   >
                     <Play className="h-4 w-4 fill-current" />
-                    Abrir simulador interactivo
+                    Explorar recorrido en Smart POS
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
             </div>
 
-            {/* Tilted Interactive-Look Mockup or Custom R2 Video/Screenshot */}
-            <div className="lg:col-span-6">
+            {/* Real Smart POS Mockup Displaying Real Flutter App Screenshots */}
+            <div className="flex flex-col items-center lg:col-span-6">
               {previewSlot.url ? (
-                <div className="overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/25 shadow-2xl lg:rotate-1">
+                <div className="overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/25 shadow-2xl">
                   <MediaSlotRenderer
                     slot={previewSlot}
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
               ) : (
-                <div className="mx-auto max-w-lg rounded-[1.75rem] border border-white/18 bg-[#120933]/90 p-5 shadow-2xl backdrop-blur lg:rotate-[1.5deg]">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                    </div>
-                    <span className="text-xs font-bold text-white/65">
-                      Simulador Web · VALA POS
-                    </span>
+                <>
+                  <div className="mb-4 flex flex-wrap justify-center gap-2">
+                    {PREVIEW_TABS.map((tab, idx) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTab(idx)}
+                        className={`min-h-[44px] rounded-xl px-3.5 text-xs font-extrabold transition-all ${
+                          idx === activeTab
+                            ? "bg-[var(--vala-cyan)] text-[#0F0729] shadow-md"
+                            : "border border-white/20 bg-white/10 text-white/85 hover:bg-white/18"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-white/12 bg-white/8 p-3">
-                      <p className="text-[11px] font-semibold text-white/65">Carrito actual</p>
-                      <p className="tabular-nums-strict mt-1 text-xl font-extrabold text-white">
-                        {formatUsd(19.5)}
-                      </p>
-                      <p className="tabular-nums-strict text-xs font-semibold text-[var(--vala-cyan-bright)]">
-                        {formatBs(19.5 * bcvRate)}
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/12 bg-white/8 p-3">
-                      <p className="text-[11px] font-semibold text-white/65">Estado del turno</p>
-                      <p className="mt-1 text-sm font-extrabold text-emerald-300">
-                        Caja activa · 14 ventas
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-white/70">
-                        Stock y gastos al día
-                      </p>
-                    </div>
+                  <div className="w-full max-w-[280px] transition-transform duration-300 lg:rotate-[1.5deg] lg:hover:rotate-0">
+                    <SmartPosMockupFrame compact modelLabel="SMART POS · VISTA REAL">
+                      <div className="aspect-[9/17] w-full overflow-hidden bg-[#141126]">
+                        <img
+                          key={current.id}
+                          src={current.imagePath}
+                          alt={current.alt}
+                          className="animate-vala-pop h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    </SmartPosMockupFrame>
                   </div>
-
-                  <div className="mt-3 rounded-xl border border-[var(--vala-cyan)]/30 bg-[var(--vala-cyan)]/10 p-3.5">
-                    <p className="text-xs font-extrabold text-[var(--vala-cyan-bright)]">
-                      VALI IA · Consulta en vivo
-                    </p>
-                    <p className="mt-1 text-xs text-white/90">
-                      &ldquo;¿Cuánto cobré hoy por Pago Móvil y cuál fue el producto más vendido?&rdquo;
-                    </p>
-                  </div>
-                </div>
+                </>
               )}
             </div>
           </div>

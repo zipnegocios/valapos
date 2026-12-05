@@ -5,11 +5,14 @@ import {
   MessageCircle,
   MonitorSmartphone,
   Nfc,
+  Sparkles,
   Wifi,
 } from "lucide-react";
 import { useState } from "react";
+import type { AcquisitionNewlandModelId } from "@/domain/data/acquisition-flow";
 import type { MediaSlotKey, ResolvedMediaSlot } from "@/domain/entities/media-asset";
 import { buildWhatsappUrl } from "@/domain/services/currency";
+import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
 
 interface NewlandHotspot {
@@ -179,6 +182,7 @@ export function HardwareShowcaseSection({
   mediaBySlot: Record<MediaSlotKey, ResolvedMediaSlot>;
   whatsappNumber: string;
 }) {
+  const modal = useAcquisitionModal();
   const [selectedModelId, setSelectedModelId] = useState<NewlandModel["id"]>("n950s");
   const [activeHotspotIdx, setActiveHotspotIdx] = useState(0);
 
@@ -366,19 +370,39 @@ export function HardwareShowcaseSection({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const modelKey: AcquisitionNewlandModelId =
+                    model.id === "n950s"
+                      ? "newland_n950s"
+                      : model.id === "n750"
+                        ? "newland_n750"
+                        : "newland_n950k";
+                  modal?.openAcquisitionModal({
+                    initialWantsPos: true,
+                    initialModel: modelKey,
+                    source: "web_landing",
+                  });
+                }}
+                className="vala-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm font-bold"
+              >
+                <Sparkles className="h-4 w-4" />
+                Solicitar {model.name}
+              </button>
               <a
                 href={hardwareWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="vala-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm font-bold"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-4 text-sm font-bold text-[var(--vala-indigo)] hover:border-[var(--vala-violet)]/40"
               >
-                <MessageCircle className="h-4 w-4" />
-                Consultar disponibilidad de {model.name}
+                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                WhatsApp
               </a>
-              <span className="text-xs text-[var(--vala-muted)]">
-                También compatible con tu smartphone o tablet Android.
-              </span>
             </div>
+            <p className="mt-2.5 text-xs text-[var(--vala-muted)]">
+              También compatible con tu smartphone o tablet Android.
+            </p>
           </div>
         </div>
       </div>

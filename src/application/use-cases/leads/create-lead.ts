@@ -1,4 +1,8 @@
 import { createLeadSchema, publicCreateLeadSchema } from "@/application/dto/lead-dto";
+import {
+  formatAcquisitionSummary,
+  mapAcquisitionToHardwareInterest,
+} from "@/domain/data/acquisition-flow";
 import type { Lead } from "@/domain/entities/lead";
 import { ValidationError } from "@/domain/errors/domain-error";
 import type { ILeadRepository } from "@/domain/repositories/lead-repository";
@@ -18,6 +22,26 @@ export class CreateLeadUseCase {
     const data = parsed.data;
     const normalizedWhatsapp = normalizeWhatsappNumber(data.whatsapp);
 
+    // Strictly construct safe public acquisition metadata (never accept raw commercialMetadata)
+    const acquisition = data.acquisition;
+    const resolvedHardware = acquisition
+      ? mapAcquisitionToHardwareInterest(acquisition)
+      : data.hardwareInterest;
+
+    const commercialMetadata: Record<string, unknown> = acquisition
+      ? {
+          acquisition: {
+            wantsPosTerminal: acquisition.wantsPosTerminal,
+            modality: acquisition.wantsPosTerminal ? "smart_pos" : "android_tablet_phone",
+            bank: acquisition.wantsPosTerminal ? (acquisition.bank ?? null) : null,
+            newlandModel: acquisition.wantsPosTerminal
+              ? (acquisition.newlandModel ?? null)
+              : null,
+            summary: formatAcquisitionSummary(acquisition),
+          },
+        }
+      : {};
+
     return this.leadRepo.create({
       fullName: data.fullName,
       businessName: data.businessName ?? null,
@@ -25,7 +49,7 @@ export class CreateLeadUseCase {
       whatsapp: normalizedWhatsapp,
       email: data.email ?? null,
       city: data.city ?? null,
-      hardwareInterest: data.hardwareInterest,
+      hardwareInterest: resolvedHardware,
       message: data.message ?? null,
       source: data.source,
       utmSource: data.utmSource ?? null,
@@ -33,7 +57,7 @@ export class CreateLeadUseCase {
       utmCampaign: data.utmCampaign ?? null,
       externalRef: null,
       externalStatus: "pendiente",
-      commercialMetadata: {},
+      commercialMetadata,
     });
   }
 

@@ -1,5 +1,9 @@
 import { z } from "zod";
 import {
+  ACQUISITION_BANK_IDS,
+  ACQUISITION_NEWLAND_MODEL_IDS,
+} from "@/domain/data/acquisition-flow";
+import {
   BUSINESS_TYPES,
   EXTERNAL_APPROVAL_STATUSES,
   HARDWARE_INTERESTS,
@@ -15,10 +19,27 @@ const whatsappSchema = z
     message: "El WhatsApp debe incluir al menos 7 dígitos",
   });
 
+export const publicAcquisitionSchema = z.object({
+  wantsPosTerminal: z.boolean(),
+  bank: z.enum(ACQUISITION_BANK_IDS).optional().nullable(),
+  newlandModel: z.enum(ACQUISITION_NEWLAND_MODEL_IDS).optional().nullable(),
+});
+
 export const publicCreateLeadSchema = z.object({
-  fullName: z.string().trim().min(2, "Ingresa tu nombre").max(120),
+  fullName: z
+    .string()
+    .trim()
+    .max(120)
+    .optional()
+    .transform((val) => {
+      if (!val || val.length === 0) return "Interesado VALA POS";
+      return val;
+    })
+    .refine((val) => val.length >= 2, {
+      message: "Ingresa al menos 2 caracteres para tu nombre",
+    }),
   businessName: z.string().trim().max(140).optional().nullable(),
-  businessType: z.enum(BUSINESS_TYPES),
+  businessType: z.enum(BUSINESS_TYPES).optional().default("otro"),
   whatsapp: whatsappSchema,
   email: z
     .string()
@@ -30,9 +51,10 @@ export const publicCreateLeadSchema = z.object({
     .or(z.literal("").transform(() => null)),
   city: z.string().trim().max(100).optional().nullable(),
   hardwareInterest: z.enum(HARDWARE_INTERESTS).optional().default("por_definir"),
+  acquisition: publicAcquisitionSchema.optional(),
   message: z.string().trim().max(1200).optional().nullable(),
   source: z
-    .enum(["web_landing", "web_simulator"])
+    .enum(["web_landing", "web_simulator", "web_acquisition_wizard"])
     .optional()
     .default("web_landing"),
   utmSource: z.string().trim().max(100).optional().nullable(),

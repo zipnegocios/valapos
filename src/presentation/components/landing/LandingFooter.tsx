@@ -44,9 +44,9 @@ export function LandingFooter({
                 </a>
               </li>
               <li>
-                <a href="#preguntas" className="inline-flex min-h-[44px] items-center hover:text-[var(--vala-cyan-bright)]">
-                  Preguntas frecuentes
-                </a>
+                <Link href="/simulador" className="inline-flex min-h-[44px] items-center hover:text-[var(--vala-cyan-bright)]">
+                  Recorrido real en Smart POS
+                </Link>
               </li>
             </ul>
           </div>

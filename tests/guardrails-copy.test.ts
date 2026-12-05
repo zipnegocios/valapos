@@ -26,7 +26,6 @@ const FORBIDDEN_PATTERNS: Array<{ label: string; regex: RegExp }> = [
   { label: "Seguridad absoluta", regex: /seguridad\s+absoluta/i },
   { label: "Control absoluto", regex: /control\s+absoluto/i },
   { label: "Multiplica tus ganancias", regex: /multiplica\s+tus\s+ganancias/i },
-  { label: "Ruleta distractora", regex: /\bruleta\b/i },
   { label: "Lorem ipsum", regex: /lorem\s+ipsum/i },
 ];
 

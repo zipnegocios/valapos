@@ -21,12 +21,13 @@ Estas reglas aplican de forma permanente en todas las sesiones de trabajo sobre 
   - Binarios Android/Flutter (`*.apk`, `*.aab`, `apk-decompiled/`, `flutter-extract/`) usados en la Fase 2 del simulador.
 - Verificar siempre `git status` antes de hacer commit para garantizar que no se cuele ningún archivo de build, deploy o secreto.
 
-## 3. Simulador Interactivo en Standby (Fase 2 — Fidelidad APK Flutter)
-- El simulador interactivo (`/simulador` y `SimulatorPromoSection`) permanece **en standby** (`NEXT_PUBLIC_ENABLE_SIMULATOR="false"`).
-- **No** exponer públicamente mockups genéricos del simulador ni reintroducir enlaces a `/simulador` en la landing hasta completar la **Fase 2**: análisis/decompilación de la APK real de Flutter proporcionada por el usuario para construir un recorrido/preview 100% fiel a la identidad gráfica, tipografía, componentes y flujos reales de la app nativa.
+## 3. Recorrido Interactivo en Smart POS (Capturas Reales → Fase 2 APK Flutter)
+- Actualmente `/simulador` y `SimulatorPromoSection` operan con las **capturas reales de la app nativa** (`public/manual-vala/`, 12 módulos / 112 pantallas) renderizadas dentro de un **mockup realista de Smart POS** (`SmartPosMockupFrame`) con saltos de pantalla interactivos (`NEXT_PUBLIC_ENABLE_SIMULATOR="true"`).
+- **No** volver a mockups genéricos inventados que difieran de la app real. En **Fase 2**, si se analiza/decompila la APK de Flutter, se podrá enriquecer el recorrido manteniendo 100% de fidelidad a la app nativa.
 
 ## 4. Guardrails Comerciales y de Producto (VALA POS — Solutions Systems 2526 C.A)
-- **Prohibido mencionar:** facturación fiscal o integración con el **SENIAT**, *"ERP completo"* como titular, *"arqueo ciego"* / *"auditoría ciega"*, **multicaja** o **multisucursal** como funciones disponibles, validación bancaria automática en tiempo real de Pago Móvil, testimonios/precios/cifras inventadas, promesas absolutas (*"cero fraude"*, *"cero discrepancias"*, *"seguridad absoluta"*, *"control absoluto"*, *"multiplica tus ganancias"*) o módulos distractores (*"Ruleta"*).
+- **Prohibido mencionar:** facturación fiscal o integración con el **SENIAT**, *"ERP completo"* como titular, *"arqueo ciego"* / *"auditoría ciega"*, **multicaja** o **multisucursal** como funciones disponibles, validación bancaria automática en tiempo real de Pago Móvil, testimonios/precios/cifras inventadas, ni promesas absolutas (*"cero fraude"*, *"cero discrepancias"*, *"seguridad absoluta"*, *"control absoluto"*, *"multiplica tus ganancias"*).
+- **Ruleta (aclarado):** Forma parte real de la aplicación como característica secundaria promocional/gamificada para clientes; no darle foco protagónico en el copy principal, pero no tratarla como error ni censurarla en capturas reales.
 - **Verificado y permitido destacar:**
   - Android (smartphones/tablets) + ecosistema compatible Smart POS Newland (**N950S**, **N750**, **N950K** con especificaciones exactas verificadas).
   - Multibanco, multiusuario, una misma empresa en varios dispositivos (sin confundir con multicaja/multisucursal).

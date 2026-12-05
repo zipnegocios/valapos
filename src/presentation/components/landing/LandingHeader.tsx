@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle, Play, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { buildWhatsappUrl } from "@/domain/services/currency";
+import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
 
 const NAV_LINKS = [
@@ -20,6 +21,7 @@ export function LandingHeader({
   whatsappNumber: string;
   whatsappMessage: string;
 }) {
+  const modal = useAcquisitionModal();
   const [menuOpen, setMenuOpen] = useState(false);
   const waHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
 
@@ -49,35 +51,33 @@ export function LandingHeader({
 
         {/* Desktop CTAs */}
         <div className="hidden items-center gap-2.5 md:flex">
-          <a
-            href="#solicitar-demo"
+          <Link
+            href="/simulador"
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-4 text-sm font-bold text-[var(--vala-indigo)] transition-colors hover:border-[var(--vala-violet)]/40 hover:bg-[var(--vala-violet)]/5"
           >
-            <CalendarCheck className="h-3.5 w-3.5 text-[var(--vala-violet)]" />
-            Agendar
-          </a>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            <Play className="h-3.5 w-3.5 fill-current" />
+            Recorrido
+          </Link>
+          <button
+            type="button"
+            onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
             className="vala-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-bold"
           >
-            <MessageCircle className="h-4 w-4" />
-            Solicitar demo
-          </a>
+            <Sparkles className="h-4 w-4" />
+            Empezar ahora
+          </button>
         </div>
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-2 md:hidden">
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
             className="vala-btn-primary inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
           >
-            <MessageCircle className="h-4 w-4" />
-            Demo
-          </a>
+            <Sparkles className="h-4 w-4" />
+            Empezar
+          </button>
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
@@ -109,23 +109,34 @@ export function LandingHeader({
               </a>
             ))}
             <div className="mt-3 grid grid-cols-1 gap-2 border-t border-[var(--vala-indigo)]/10 pt-3">
-              <a
-                href="#solicitar-demo"
+              <Link
+                href="/simulador"
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)] px-4 text-sm font-bold text-[var(--vala-indigo)]"
               >
-                <CalendarCheck className="h-4 w-4 text-[var(--vala-violet)]" />
-                Agendar demostración
-              </a>
+                <Play className="h-4 w-4 fill-current" />
+                Ver recorrido en Smart POS
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  modal?.openAcquisitionModal({ source: "web_landing" });
+                }}
+                className="vala-btn-primary flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold"
+              >
+                <Sparkles className="h-4 w-4" />
+                Empezar solicitud guiada
+              </button>
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="vala-btn-primary flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold"
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-emerald-600/25 bg-emerald-50 px-4 text-sm font-bold text-emerald-900"
               >
-                <MessageCircle className="h-4 w-4" />
-                Solicitar demo por WhatsApp
+                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                Escribir por WhatsApp
               </a>
             </div>
           </nav>

@@ -1,31 +1,16 @@
 "use client";
 
-import {
-  Building2,
-  CheckCircle2,
-  ChevronDown,
-  Loader2,
-  MessageCircle,
-  Quote,
-  Send,
-  ShieldCheck,
-} from "lucide-react";
-import { useEffect, useState } from "react";
-import {
-  BUSINESS_TYPES,
-  BUSINESS_TYPE_LABELS,
-  HARDWARE_INTERESTS,
-  HARDWARE_INTEREST_LABELS,
-  type BusinessType,
-  type HardwareInterest,
-} from "@/domain/entities/lead";
+import { ChevronDown, MessageCircle, Quote, ShieldCheck } from "lucide-react";
+import { useState } from "react";
 import type { Testimonial } from "@/domain/entities/testimonial";
 import { buildWhatsappUrl } from "@/domain/services/currency";
+import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
+import { AcquisitionWizard } from "@/presentation/components/acquisition/AcquisitionWizard";
 
 const FAQ_ITEMS = [
   {
     q: "¿Necesito comprar un terminal Newland obligatorio para empezar con VALA POS?",
-    a: "No es obligatorio. Puedes operar VALA POS desde tu smartphone o tablet Android, y si buscas un equipo físico todo-en-uno con lector NFC/contactless y Dual SIM, contamos con ecosistema compatible en terminales Smart POS Newland (N950S, N750 y N950K).",
+    a: "No es obligatorio. Puedes operar VALA POS desde tu smartphone o tablet Android, y si prefieres un punto de venta físico todo-en-uno con lector NFC/contactless y Dual SIM, contamos con ecosistema compatible en terminales Smart POS Newland (N950S, N750 y N950K).",
   },
   {
     q: "¿Cómo funciona el cobro con Pago Móvil y tasa de referencia BCV?",
@@ -44,8 +29,8 @@ const FAQ_ITEMS = [
     a: "VALI IA analiza la información operativa que tu comercio procesa en el Smart POS o aplicativo para responder preguntas en lenguaje natural sobre ventas, métodos de pago, inventario o gastos, siempre con base en los datos registrados en el sistema.",
   },
   {
-    q: "¿Cómo solicito una demostración personalizada?",
-    a: "Puedes escribirnos directo por WhatsApp o completar el formulario aquí mismo con tu nombre, tipo de negocio y número de WhatsApp. Un asesor de Solutions Systems 2526 C.A te contactará para mostrarte el flujo adaptado a tu comercio.",
+    q: "¿Cómo solicito VALA POS para mi comercio?",
+    a: "Solo responde las preguntas rápidas aquí al lado indicando si prefieres punto de venta (con Mercantil o Provincial y el modelo Newland) o tablet/teléfono Android, deja tu teléfono y un asesor de Solutions Systems 2526 C.A te contactará de inmediato.",
   },
 ];
 
@@ -60,86 +45,9 @@ export function TrustFaqLeadSection({
   whatsappMessage: string;
   companyLegalName: string;
 }) {
+  const modal = useAcquisitionModal();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // Lead form state
-  const [fullName, setFullName] = useState("");
-  const [businessName, setBusinessName] = useState("");
-  const [businessType, setBusinessType] = useState<BusinessType>("retail");
-  const [whatsapp, setWhatsapp] = useState("");
-  const [city, setCity] = useState("");
-  const [hardwareInterest, setHardwareInterest] =
-    useState<HardwareInterest>("por_definir");
-  const [message, setMessage] = useState("");
-
-  const [utm, setUtm] = useState<{
-    utmSource?: string;
-    utmMedium?: string;
-    utmCampaign?: string;
-  }>({});
-
-  const [submitting, setSubmitting] = useState(false);
-  const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setUtm({
-      utmSource: params.get("utm_source") ?? undefined,
-      utmMedium: params.get("utm_medium") ?? undefined,
-      utmCampaign: params.get("utm_campaign") ?? undefined,
-    });
-  }, []);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
-    setSubmitting(true);
-
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName,
-          businessName: businessName || undefined,
-          businessType,
-          whatsapp,
-          city: city || undefined,
-          hardwareInterest,
-          message: message || undefined,
-          source: "web_landing",
-          ...utm,
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        const fieldErrors = json?.error?.details?.fieldErrors as
-          | Record<string, string[] | undefined>
-          | undefined;
-        const firstFieldMsg = fieldErrors
-          ? Object.values(fieldErrors).flat().find(Boolean)
-          : undefined;
-        throw new Error(
-          firstFieldMsg || json?.error?.message || "No pudimos registrar tu solicitud.",
-        );
-      }
-      setSubmittedLeadId(json.data.id);
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Ocurrió un error al enviar. Intenta por WhatsApp.",
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const directWaHref = buildWhatsappUrl(
-    whatsappNumber,
-    fullName
-      ? `Hola equipo VALA POS, soy ${fullName} (${BUSINESS_TYPE_LABELS[businessType]}). Quiero coordinar una demo.`
-      : whatsappMessage,
-  );
+  const directWaHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
 
   return (
     <section
@@ -169,15 +77,16 @@ export function TrustFaqLeadSection({
               </p>
             </div>
           </div>
-          <a
-            href="#solicitar-demo"
+          <button
+            type="button"
+            onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
             className="vala-btn-primary inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl px-5 text-sm font-bold"
           >
-            Hablar con un asesor
-          </a>
+            Empezar ahora
+          </button>
         </div>
 
-        {/* Real Verified Testimonials Block (NEVER invented — renders published DB items or honest prepared slot) */}
+        {/* Real Verified Testimonials Block (NEVER invented — renders published DB items only) */}
         {testimonials.length > 0 && (
           <div className="mt-12">
             <h3 className="text-xl font-extrabold text-[var(--vala-indigo)] sm:text-2xl">
@@ -209,7 +118,7 @@ export function TrustFaqLeadSection({
           </div>
         )}
 
-        {/* FAQ + Lead Capture Form Split */}
+        {/* FAQ + Interactive Multi-Step Acquisition Wizard Split */}
         <div
           id="solicitar-demo"
           className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start"
@@ -255,235 +164,36 @@ export function TrustFaqLeadSection({
             </div>
           </div>
 
-          {/* Right: Conversion Lead Form + Direct WhatsApp */}
-          <div className="vala-card rounded-[2rem] p-6 sm:p-8 lg:col-span-6">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--vala-violet)]/12 text-[var(--vala-violet)]">
-                <Building2 className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="text-xl font-extrabold text-[var(--vala-indigo)]">
-                  Solicita tu demo personalizada
-                </h3>
-                <p className="text-xs text-[var(--vala-muted)]">
-                  Déjanos tus datos y un asesor te escribe por WhatsApp.
+          {/* Right: Interactive Multi-Step Acquisition Wizard + Direct WhatsApp */}
+          <div className="lg:col-span-6">
+            <div className="rounded-[2.15rem] bg-gradient-to-br from-[var(--vala-indigo)] via-[#23125A] to-[#121D3D] p-3 shadow-[0_28px_70px_-24px_rgba(27,14,68,0.45)] sm:p-4">
+              <div className="mb-3 px-2 pt-1 text-white">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
+                  Solicitud rápida · 30 segundos
                 </p>
+                <h3 className="mt-1 text-xl font-extrabold sm:text-2xl">
+                  ¿Listo para trabajar con VALA POS?
+                </h3>
+              </div>
+
+              <AcquisitionWizard
+                whatsappNumber={whatsappNumber}
+                source="web_acquisition_wizard"
+              />
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-white/80">
+                <span>¿Prefieres conversar directamente con un asesor?</span>
+                <a
+                  href={directWaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white/10 px-3.5 font-extrabold text-[var(--vala-cyan-bright)] transition-colors hover:bg-white/18"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Ir directo a WhatsApp
+                </a>
               </div>
             </div>
-
-            {submittedLeadId ? (
-              <div className="animate-vala-pop mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-                <div className="flex items-center gap-2 text-emerald-900">
-                  <CheckCircle2 className="h-6 w-6 text-emerald-600" />
-                  <h4 className="text-base font-extrabold">¡Solicitud registrada!</h4>
-                </div>
-                <p className="mt-2 text-sm text-emerald-900/85">
-                  Recibimos tus datos correctamente. Si deseas atención inmediata, puedes abrir el chat directo por WhatsApp ahora mismo.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <a
-                    href={directWaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="vala-btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-bold"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Abrir chat en WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmittedLeadId(null);
-                      setFullName("");
-                      setBusinessName("");
-                      setWhatsapp("");
-                      setCity("");
-                      setMessage("");
-                    }}
-                    className="min-h-[46px] rounded-xl border border-emerald-300 bg-white px-4 text-xs font-bold text-emerald-900"
-                  >
-                    Enviar otra consulta
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="lead-name"
-                      className="block text-xs font-bold text-[var(--vala-indigo)]"
-                    >
-                      Tu nombre *
-                    </label>
-                    <input
-                      id="lead-name"
-                      name="fullName"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Ej. Carlos Mendoza"
-                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 px-3.5 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="lead-whatsapp"
-                      className="block text-xs font-bold text-[var(--vala-indigo)]"
-                    >
-                      WhatsApp *
-                    </label>
-                    <input
-                      id="lead-whatsapp"
-                      name="whatsapp"
-                      type="tel"
-                      required
-                      value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
-                      placeholder="Ej. 0412-5551234"
-                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 px-3.5 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="lead-business-type"
-                      className="block text-xs font-bold text-[var(--vala-indigo)]"
-                    >
-                      Tipo de negocio *
-                    </label>
-                    <select
-                      id="lead-business-type"
-                      name="businessType"
-                      value={businessType}
-                      onChange={(e) => setBusinessType(e.target.value as BusinessType)}
-                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 px-3 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                    >
-                      {BUSINESS_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {BUSINESS_TYPE_LABELS[type]}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="lead-hardware"
-                      className="block text-xs font-bold text-[var(--vala-indigo)]"
-                    >
-                      ¿Qué opción te interesa?
-                    </label>
-                    <select
-                      id="lead-hardware"
-                      name="hardwareInterest"
-                      value={hardwareInterest}
-                      onChange={(e) =>
-                        setHardwareInterest(e.target.value as HardwareInterest)
-                      }
-                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 px-3 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                    >
-                      {HARDWARE_INTERESTS.map((hw) => (
-                        <option key={hw} value={hw}>
-                          {HARDWARE_INTEREST_LABELS[hw]}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="lead-business-name"
-                      className="block text-xs font-bold text-[var(--vala-indigo)]"
-                    >
-                      Nombre del comercio (opcional)
-                    </label>
-                    <input
-                      id="lead-business-name"
-                      name="businessName"
-                      value={businessName}
-                      onChange={(e) => setBusinessName(e.target.value)}
-                      placeholder="Ej. Café El Ávila"
-                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 px-3.5 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="lead-city"
-                      className="block text-xs font-bold text-[var(--vala-indigo)]"
-                    >
-                      Ciudad (opcional)
-                    </label>
-                    <input
-                      id="lead-city"
-                      name="city"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      placeholder="Ej. Caracas, Valencia, Maracaibo"
-                      className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 px-3.5 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="lead-message"
-                    className="block text-xs font-bold text-[var(--vala-indigo)]"
-                  >
-                    Cuéntanos brevemente tu necesidad (opcional)
-                  </label>
-                  <textarea
-                    id="lead-message"
-                    name="message"
-                    rows={2}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Ej. Quiero ver cómo manejan cobro USD/Bs e inventario en mostrador"
-                    className="mt-1.5 w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)]/70 p-3 text-sm text-[var(--vala-ink)] focus:border-[var(--vala-violet)] focus:bg-white focus:outline-none"
-                  />
-                </div>
-
-                {errorMsg && (
-                  <p role="alert" className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-800">
-                    {errorMsg}
-                  </p>
-                )}
-
-                <div className="flex flex-col gap-3 pt-1 sm:flex-row">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="vala-btn-primary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold disabled:opacity-70"
-                  >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        Enviando...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-4 w-4" />
-                        Solicitar demostración
-                      </>
-                    )}
-                  </button>
-                  <a
-                    href={directWaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-emerald-600/25 bg-emerald-50 px-4 text-sm font-extrabold text-emerald-900 transition-colors hover:bg-emerald-100"
-                  >
-                    <MessageCircle className="h-4 w-4 text-emerald-600" />
-                    Ir directo a WhatsApp
-                  </a>
-                </div>
-              </form>
-            )}
           </div>
         </div>
       </div>
