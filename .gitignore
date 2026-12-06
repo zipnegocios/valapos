@@ -69,6 +69,9 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 .vitest/
+/qa-results/
+/playwright-report/
+/test-results/
 
 # Sistema operativo y editores
 .DS_Store

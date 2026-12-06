@@ -1,5 +1,6 @@
 # Docker build context exclusions for fast EasyPanel builds
 .git
+.github
 .gitignore
 .agents
 node_modules
@@ -9,6 +10,11 @@ build
 dist
 coverage
 .turbo
+qa-results
+playwright-report
+test-results
+e2e
+playwright.config.ts
 .env
 .env.*
 !.env.example

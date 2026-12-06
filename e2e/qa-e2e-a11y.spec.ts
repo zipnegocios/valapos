@@ -1,0 +1,273 @@
+import fs from "node:fs";
+import path from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const RESULTS_DIR = path.join(process.cwd(), "qa-results");
+const SUMMARY_FILE = path.join(RESULTS_DIR, "a11y-e2e.json");
+
+interface ViewportAuditRecord {
+  viewport: "desktop" | "mobile";
+  width: number;
+  height: number;
+  route: string;
+  passesCount: number;
+  violationsCount: number;
+  criticalCount: number;
+  seriousCount: number;
+  moderateCount: number;
+  minorCount: number;
+  overflowX: number;
+  consoleErrors: number;
+  smallTouchTargets: number;
+  brokenImages: number;
+  violations: Array<{
+    id: string;
+    impact: string;
+    description: string;
+    nodesCount: number;
+  }>;
+  passed: boolean;
+}
+
+const viewportRecords: ViewportAuditRecord[] = [];
+const verifiedFlows: string[] = [];
+const securityHeadersVerified: string[] = [];
+
+test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
+  test.afterAll(() => {
+    fs.mkdirSync(RESULTS_DIR, { recursive: true });
+    const totalCriticalOrSerious = viewportRecords.reduce(
+      (acc, r) => acc + r.criticalCount + r.seriousCount,
+      0,
+    );
+    const totalPasses = viewportRecords.reduce((acc, r) => acc + r.passesCount, 0);
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      standard: "WCAG 2.1 AA",
+      passed:
+        totalCriticalOrSerious === 0 && viewportRecords.every((r) => r.passed),
+      totalChecksPassed: totalPasses,
+      totalCriticalOrSeriousViolations: totalCriticalOrSerious,
+      e2eFlowsVerified: verifiedFlows,
+      securityHeadersChecked: securityHeadersVerified,
+      viewports: viewportRecords,
+    };
+    fs.writeFileSync(SUMMARY_FILE, JSON.stringify(payload, null, 2) + "\n", "utf8");
+  });
+
+  test("Static endpoints, SEO routes, and HTTP security headers", async ({ request }) => {
+    const homeRes = await request.get("/");
+    expect(homeRes.status()).toBe(200);
+    const headers = homeRes.headers();
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["x-frame-options"]).toBe("SAMEORIGIN");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"]).toContain("camera=()");
+    expect(headers["x-powered-by"]).toBeUndefined();
+    securityHeadersVerified.push(
+      "X-Content-Type-Options: nosniff",
+      "X-Frame-Options: SAMEORIGIN",
+      "Referrer-Policy: strict-origin-when-cross-origin",
+      "Permissions-Policy",
+      "X-Powered-By: disabled",
+    );
+
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    const robotsText = await robotsRes.text();
+    expect(robotsText).toContain("Disallow: /admin");
+    expect(robotsText).toContain("Sitemap:");
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain("<urlset");
+
+    const faviconRes = await request.get("/brand/favicon.png");
+    expect(faviconRes.status()).toBe(200);
+
+    verifiedFlows.push(
+      "HTTP Security Headers (nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy)",
+      "SEO Routes (/robots.txt, /sitemap.xml, /brand/favicon.png)",
+    );
+  });
+
+  const auditMatrix: Array<{
+    viewport: "desktop" | "mobile";
+    width: number;
+    height: number;
+    route: string;
+  }> = [
+    { viewport: "desktop", width: 1440, height: 900, route: "/" },
+    { viewport: "mobile", width: 375, height: 812, route: "/" },
+    { viewport: "desktop", width: 1440, height: 900, route: "/simulador" },
+    { viewport: "mobile", width: 375, height: 812, route: "/simulador" },
+    { viewport: "mobile", width: 375, height: 812, route: "/admin/login" },
+  ];
+
+  for (const target of auditMatrix) {
+    test(`WCAG 2.1 AA + Layout Integrity [${target.viewport} ${target.width}x${target.height}] ${target.route}`, async ({
+      page,
+    }) => {
+      const consoleErrors: string[] = [];
+      page.on("console", (msg) => {
+        if (msg.type() === "error") consoleErrors.push(msg.text());
+      });
+      page.on("pageerror", (err) => consoleErrors.push(err.message));
+
+      await page.setViewportSize({ width: target.width, height: target.height });
+      const res = await page.goto(target.route, { waitUntil: "networkidle" });
+      expect(res?.status()).toBe(200);
+
+      // Wait briefly for fonts & initial renders
+      await page.waitForTimeout(300);
+
+      const layoutMetrics = await page.evaluate(() => {
+        const overflowX = Math.max(
+          0,
+          Math.round(document.documentElement.scrollWidth - window.innerWidth),
+        );
+
+        const imgs = Array.from(document.querySelectorAll("img"));
+        const brokenImages = imgs.filter(
+          (img) => img.complete && img.naturalWidth === 0,
+        ).length;
+
+        const interactive = Array.from(
+          document.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea',
+          ),
+        ).filter((el) => {
+          const style = window.getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          return (
+            style.display !== "none" &&
+            style.visibility !== "hidden" &&
+            rect.width > 0 &&
+            rect.height > 0 &&
+            // Skip invisible tap overlays inside Smart POS frame
+            !el.className.includes("inset-y-0")
+          );
+        });
+
+        const smallTouchTargets = interactive.filter((el) => {
+          const rect = el.getBoundingClientRect();
+          return rect.height < 40 || rect.width < 40;
+        }).length;
+
+        return { overflowX, brokenImages, smallTouchTargets };
+      });
+
+      const axeResults = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+
+      const criticalCount = axeResults.violations.filter(
+        (v) => v.impact === "critical",
+      ).length;
+      const seriousCount = axeResults.violations.filter(
+        (v) => v.impact === "serious",
+      ).length;
+      const moderateCount = axeResults.violations.filter(
+        (v) => v.impact === "moderate",
+      ).length;
+      const minorCount = axeResults.violations.filter(
+        (v) => v.impact === "minor",
+      ).length;
+
+      const passed =
+        layoutMetrics.overflowX === 0 &&
+        layoutMetrics.brokenImages === 0 &&
+        consoleErrors.length === 0 &&
+        criticalCount === 0 &&
+        seriousCount === 0;
+
+      viewportRecords.push({
+        viewport: target.viewport,
+        width: target.width,
+        height: target.height,
+        route: target.route,
+        passesCount: axeResults.passes.length,
+        violationsCount: axeResults.violations.length,
+        criticalCount,
+        seriousCount,
+        moderateCount,
+        minorCount,
+        overflowX: layoutMetrics.overflowX,
+        consoleErrors: consoleErrors.length,
+        smallTouchTargets: layoutMetrics.smallTouchTargets,
+        brokenImages: layoutMetrics.brokenImages,
+        violations: axeResults.violations.map((v) => ({
+          id: v.id,
+          impact: v.impact ?? "unknown",
+          description: v.description,
+          nodesCount: v.nodes.length,
+        })),
+        passed,
+      });
+
+      expect(layoutMetrics.overflowX, "No horizontal overflow").toBe(0);
+      expect(layoutMetrics.brokenImages, "No broken images").toBe(0);
+      expect(consoleErrors, "Zero browser console errors").toEqual([]);
+      expect(
+        criticalCount + seriousCount,
+        `WCAG 2.1 AA critical/serious violations: ${JSON.stringify(
+          axeResults.violations
+            .filter((v) => v.impact === "critical" || v.impact === "serious")
+            .map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length })),
+        )}`,
+      ).toBe(0);
+    });
+  }
+
+  test("Interactive Multi-Step Acquisition Modal branching (Smart POS + Android tablet)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 840 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Open modal from Hero CTA
+    await page.getByRole("button", { name: /Empezar solicitud guiada/i }).first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+
+    // Branch A: Yes -> Smart POS -> Banco Mercantil -> Newland N950S -> Contact step
+    await dialog.getByRole("button", { name: /Sí, en un Punto de Venta/i }).click();
+    await expect(dialog.getByText(/¿Con qué banco prefieres trabajar/i)).toBeVisible();
+    await dialog.getByRole("button", { name: /Banco Mercantil/i }).click();
+    await expect(dialog.getByText(/Elige el modelo Newland/i)).toBeVisible();
+    await dialog.getByRole("button", { name: /Newland N950S/i }).click();
+    await expect(dialog.getByText(/Terminal Smart POS · Mercantil · Newland N950S/i)).toBeVisible();
+
+    // Go back to Step 1 and test Branch B: No -> Tablet/Android -> Direct to Contact step
+    await dialog.getByRole("button", { name: /Cambiar/i }).click();
+    await dialog.getByRole("button", { name: /No, prefiero tablet o teléfono/i }).click();
+    await expect(
+      dialog.getByText(/App VALA POS en tablet o smartphone Android propio/i),
+    ).toBeVisible();
+
+    await dialog.getByRole("button", { name: /Cerrar asistente de solicitud/i }).click();
+    await expect(dialog).toBeHidden();
+
+    verifiedFlows.push(
+      "Modal Multipasos: Rama Smart POS (Mercantil -> Newland N950S -> Teléfono)",
+      "Modal Multipasos: Rama Tablet/Android (salto directo a Teléfono)",
+    );
+  });
+
+  test("Smart POS Real-Screen Interactive Tour navigation (/simulador)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/simulador", { waitUntil: "networkidle" });
+
+    await expect(page.getByText(/Pantalla 1 de/i)).toBeVisible();
+    await page.getByRole("button", { name: /Siguiente/i }).first().click();
+    await expect(page.getByText(/Pantalla 2 de/i)).toBeVisible();
+
+    // Switch to VALI IA module tab
+    await page.getByRole("tab", { name: /VALI IA/i }).click();
+    await expect(page.getByText(/Consultas en Lenguaje Natural con VALI IA/i)).toBeVisible();
+
+    verifiedFlows.push("Recorrido Smart POS (/simulador): salto de pantallas reales + cambio a VALI IA");
+  });
+});

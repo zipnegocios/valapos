@@ -65,14 +65,22 @@ export function HeroSection({
       id="hero"
       className="relative overflow-hidden pb-14 pt-8 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-16"
     >
-      {/* Clean ambient radial glow strictly behind scene area, never hindering text contrast */}
+      {/* Zero-cost CSS radial-gradient halos (same soft glow, 0ms filter blur cost on mobile) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-12%] h-[420px] w-[420px] rounded-full bg-[var(--vala-violet)]/12 blur-3xl lg:h-[560px] lg:w-[560px]"
+        className="pointer-events-none absolute -top-24 right-[-12%] h-[420px] w-[420px] rounded-full lg:h-[560px] lg:w-[560px]"
+        style={{
+          background:
+            "radial-gradient(circle, oklch(0.5054 0.2552 288.49 / 0.14) 0%, transparent 68%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-10%] h-[320px] w-[320px] rounded-full bg-[var(--vala-cyan)]/14 blur-3xl"
+        className="pointer-events-none absolute bottom-0 left-[-10%] h-[320px] w-[320px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, oklch(0.7148 0.1257 215.22 / 0.16) 0%, transparent 70%)",
+        }}
       />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">

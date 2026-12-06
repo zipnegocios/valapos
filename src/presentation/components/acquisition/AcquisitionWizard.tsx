@@ -406,6 +406,8 @@ export function AcquisitionWizard({
                     <img
                       src={model.imageUrl}
                       alt={model.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain"
                     />
                   </div>

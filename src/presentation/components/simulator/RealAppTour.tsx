@@ -226,7 +226,7 @@ export function RealAppTour({ whatsappNumber }: { whatsappNumber: string }) {
                 <button
                   type="button"
                   onClick={goNext}
-                  aria-label={isLast ? "Siguiente módulo" : "Siguiente pantalla"}
+                  aria-label={`${activeScreen.actionHint} (${isLast ? "Siguiente módulo" : "Siguiente pantalla"})`}
                   className="group absolute inset-y-0 right-0 flex w-[72%] cursor-pointer items-end justify-center bg-transparent pb-4"
                 >
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#1B0E44]/85 px-3.5 py-1.5 text-[11px] font-extrabold text-[var(--vala-cyan-bright)] shadow-lg backdrop-blur transition-transform group-hover:scale-105">

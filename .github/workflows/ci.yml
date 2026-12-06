@@ -1,0 +1,315 @@
+name: CI Calidad Corporativa (ISO 25010, WCAG 2.1 AA & Lighthouse) + Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vala-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  NODE_VERSION: "22"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  repo-checks:
+    name: Verificaciones del repositorio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Ejecutar auditoría de repositorio y Clean Architecture
+        run: npm run qa:repo
+      - name: Subir evidencia de repositorio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-repo-checks
+          path: qa-results/repo-checks.json
+          retention-days: 30
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Ejecutar Vitest (Unitarias + Guardrails de Copy)
+        run: |
+          mkdir -p qa-results
+          npx vitest run --reporter=default --reporter=json --outputFile=qa-results/vitest.json
+      - name: Subir resultado Vitest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-vitest-results
+          path: qa-results/vitest.json
+          retention-days: 30
+
+  npm-audit:
+    name: npm audit frente a la línea base
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Auditar dependencias de producción
+        run: npm run qa:audit-deps
+      - name: Subir evidencia npm audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-npm-audit
+          path: qa-results/npm-audit.json
+          retention-days: 30
+
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Escaneo de secretos Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Compilar Next.js Standalone
+        run: npm run build
+      - name: Empaquetar servidor standalone para pruebas en vivo
+        run: |
+          rm -rf .next/standalone/.next/static .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-standalone-build
+          path: .next/standalone
+          retention-days: 1
+
+  e2e-wcag:
+    name: E2E & Accesibilidad WCAG 2.1 AA (Desktop + Mobile)
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Descargar build standalone
+        uses: actions/download-artifact@v4
+        with:
+          name: nextjs-standalone-build
+          path: .next/standalone
+      - name: Instalar navegador Chromium de Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Ejecutar Playwright E2E + axe-core WCAG 2.1 AA
+        env:
+          QA_BASE_URL: "http://127.0.0.1:3105"
+          PORT: "3105"
+          HOSTNAME: "127.0.0.1"
+          NEXT_PUBLIC_ENABLE_SIMULATOR: "true"
+        run: |
+          node .next/standalone/server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3105/ >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          npm run qa:e2e-a11y
+      - name: Subir evidencia Playwright + WCAG 2.1 AA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-a11y-report
+          path: |
+            qa-results/a11y-e2e.json
+            qa-results/playwright-results.json
+            qa-results/playwright-html
+          retention-days: 30
+
+  lighthouse:
+    name: Lighthouse PageSpeed (Desktop + Mobile)
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Descargar build standalone
+        uses: actions/download-artifact@v4
+        with:
+          name: nextjs-standalone-build
+          path: .next/standalone
+      - name: Ejecutar Lighthouse Desktop & Mobile contra servidor standalone
+        env:
+          QA_BASE_URL: "http://127.0.0.1:3105"
+          PORT: "3105"
+          HOSTNAME: "127.0.0.1"
+          NEXT_PUBLIC_ENABLE_SIMULATOR: "true"
+        run: |
+          node .next/standalone/server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3105/ >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          npm run qa:lighthouse
+      - name: Subir informes oficiales de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: |
+            qa-results/lighthouse.json
+            qa-results/lighthouse-desktop.html
+            qa-results/lighthouse-desktop.json
+            qa-results/lighthouse-mobile.html
+            qa-results/lighthouse-mobile.json
+          retention-days: 30
+
+  qa-audit-report:
+    name: Reporte Corporativo QA (ISO 25010)
+    needs: [repo-checks, lint, typecheck, test, npm-audit, gitleaks, build, e2e-wcag, lighthouse]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Descargar evidencias de los jobs previos
+        uses: actions/download-artifact@v4
+        with:
+          path: qa-artifacts-in
+      - name: Consolidar evidencias en qa-results/
+        run: |
+          mkdir -p qa-results
+          find qa-artifacts-in -type f -name "*.json" -exec cp {} qa-results/ \;
+      - name: Generar reporte corporativo ISO 25010 (JSON + HTML + Step Summary)
+        env:
+          QA_WRITE_PUBLIC: "false"
+          QA_GITLEAKS_STATUS: ${{ needs.gitleaks.result }}
+        run: |
+          npm run qa:report
+          cat qa-results/step-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir paquete descargable de Auditoría Corporativa
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-corporate-audit-bundle
+          path: |
+            qa-results/qa-report.json
+            qa-results/qa-audit-executive.html
+            qa-results/step-summary.md
+          retention-days: 90
+      - name: Publicar último reporte en rama dedicada qa-reports (sin tocar main)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          TMP_DIR=$(mktemp -d)
+          cp qa-results/qa-report.json "$TMP_DIR/qa-report.json"
+          cp qa-results/qa-audit-executive.html "$TMP_DIR/qa-audit-executive.html"
+          cd "$TMP_DIR"
+          git init -b qa-reports
+          git config user.name "VALA QA Reporter"
+          git config user.email "qa-reports@valapos.com"
+          git add qa-report.json qa-audit-executive.html
+          git commit -m "qa: publish audit report for ${GITHUB_SHA::7}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin qa-reports
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verificar que todos los Quality Gates pasaron
+        run: |
+          if [ "${{ needs.repo-checks.result }}" != "success" ] || \
+             [ "${{ needs.lint.result }}" != "success" ] || \
+             [ "${{ needs.typecheck.result }}" != "success" ] || \
+             [ "${{ needs.test.result }}" != "success" ] || \
+             [ "${{ needs.npm-audit.result }}" != "success" ] || \
+             [ "${{ needs.gitleaks.result }}" != "success" ] || \
+             [ "${{ needs.build.result }}" != "success" ] || \
+             [ "${{ needs.e2e-wcag.result }}" != "success" ] || \
+             [ "${{ needs.lighthouse.result }}" != "success" ]; then
+            echo "Uno o más Quality Gates fallaron. Se bloquea el despliegue automático."
+            exit 1
+          fi
+
+  deploy-easypanel:
+    name: Deploy (EasyPanel)
+    needs: [qa-audit-report]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar despliegue en EasyPanel (DEPLOYMENT_TRIGGER)
+        env:
+          DEPLOYMENT_TRIGGER: ${{ secrets.DEPLOYMENT_TRIGGER }}
+        run: |
+          if [ -z "$DEPLOYMENT_TRIGGER" ]; then
+            echo "Error: Secret DEPLOYMENT_TRIGGER no está configurado en el repositorio."
+            exit 1
+          fi
+          curl -fsSL -X POST "$DEPLOYMENT_TRIGGER"
+          echo "Despliegue en EasyPanel disparado correctamente tras aprobar todos los Quality Gates."

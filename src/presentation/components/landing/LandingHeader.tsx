@@ -26,7 +26,7 @@ export function LandingHeader({
   const waHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--vala-indigo)]/10 bg-[var(--vala-canvas)]/88 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[var(--vala-indigo)]/10 bg-[var(--vala-canvas)]/96">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"

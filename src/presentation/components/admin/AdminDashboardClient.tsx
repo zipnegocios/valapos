@@ -21,6 +21,7 @@ import {
   Save,
   Search,
   Settings,
+  ShieldCheck,
   Trash2,
   Upload,
   Users,
@@ -44,12 +45,14 @@ import {
   type LeadStatus,
 } from "@/domain/entities/lead";
 import type { ResolvedMediaSlot } from "@/domain/entities/media-asset";
+import type { QaAuditReport } from "@/domain/entities/qa-report";
 import type { SiteSettingsMap } from "@/domain/entities/site-setting";
 import type { Testimonial } from "@/domain/entities/testimonial";
 import { buildWhatsappUrl } from "@/domain/services/currency";
+import { QaAuditDashboard } from "@/presentation/components/admin/QaAuditDashboard";
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
 
-type AdminTab = "leads" | "media" | "testimonials" | "settings";
+type AdminTab = "leads" | "media" | "testimonials" | "settings" | "qa";
 
 export function AdminDashboardClient({
   admin,
@@ -105,6 +108,11 @@ export function AdminDashboardClient({
   const [settings, setSettings] = useState<SiteSettingsMap | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
   const [syncingBcv, setSyncingBcv] = useState(false);
+
+  // QA Audit Report state
+  const [qaReport, setQaReport] = useState<QaAuditReport | null>(null);
+  const [qaSource, setQaSource] = useState<"github_qa_reports" | "local_bundled" | "none">("none");
+  const [qaLoading, setQaLoading] = useState(false);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -175,6 +183,21 @@ export function AdminDashboardClient({
     }
   }, [handleUnauthorized]);
 
+  const fetchQaReport = useCallback(async () => {
+    setQaLoading(true);
+    try {
+      const res = await fetch("/api/admin/qa-report");
+      if (handleUnauthorized(res)) return;
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        setQaReport(json.data.report ?? null);
+        setQaSource(json.data.source ?? "none");
+      }
+    } finally {
+      setQaLoading(false);
+    }
+  }, [handleUnauthorized]);
+
   useEffect(() => {
     void fetchLeads();
   }, [fetchLeads]);
@@ -183,7 +206,8 @@ export function AdminDashboardClient({
     if (activeTab === "media") void fetchMedia();
     if (activeTab === "testimonials") void fetchTestimonials();
     if (activeTab === "settings") void fetchSettings();
-  }, [activeTab, fetchMedia, fetchTestimonials, fetchSettings]);
+    if (activeTab === "qa") void fetchQaReport();
+  }, [activeTab, fetchMedia, fetchTestimonials, fetchSettings, fetchQaReport]);
 
   const openLeadDetail = async (id: string) => {
     setDetailLoading(true);
@@ -493,6 +517,7 @@ export function AdminDashboardClient({
             { id: "leads", label: "Leads & Seguimiento", icon: Users },
             { id: "media", label: "Medios R2 (Slots Web)", icon: ImageIcon },
             { id: "testimonials", label: "Testimonios Reales", icon: Quote },
+            { id: "qa", label: "Calidad & Auditorías QA", icon: ShieldCheck },
             { id: "settings", label: "Configuración & API v1", icon: Settings },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -1118,6 +1143,24 @@ export function AdminDashboardClient({
                 </div>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* ===================== TAB 5: QA AUDITS ===================== */}
+        {activeTab === "qa" && (
+          <div className="mt-6">
+            {qaLoading && !qaReport ? (
+              <div className="vala-card flex min-h-[260px] items-center justify-center rounded-2xl">
+                <Loader2 className="h-7 w-7 animate-spin text-[var(--vala-violet)]" />
+              </div>
+            ) : (
+              <QaAuditDashboard
+                report={qaReport}
+                source={qaSource}
+                onRefresh={() => void fetchQaReport()}
+                refreshing={qaLoading}
+              />
+            )}
           </div>
         )}
       </main>

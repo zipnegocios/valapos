@@ -1,0 +1,15 @@
+{
+  "description": "Línea base corporativa auditada de dependencias de producción (npm audit --omit=dev). Cualquier vulnerabilidad high/critical fuera de esta lista bloquea el despliegue.",
+  "maxAllowed": {
+    "critical": 0,
+    "high": 2
+  },
+  "allowedAdvisories": [
+    "postcss",
+    "zod"
+  ],
+  "justifications": {
+    "postcss": "Empaquetado internamente en Next.js 15 (build-time CSS únicamente, sin CSS no confiable en runtime). Requiere migración mayor a Next.js 16.",
+    "zod": "Rama Zod v3 en uso; todos los DTOs aplican límites estrictos de tamaño de entrada. Pendiente de migración planificada a Zod v4."
+  }
+}

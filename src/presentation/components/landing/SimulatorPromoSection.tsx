@@ -41,14 +41,22 @@ export function SimulatorPromoSection({
     <section className="py-14 sm:py-20" aria-labelledby="simulator-promo-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-[var(--vala-indigo)] via-[#221057] to-[#0E1E3E] px-6 py-10 text-white shadow-[0_32px_80px_-24px_rgba(27,14,68,0.55)] sm:px-10 sm:py-14 lg:px-14">
-          {/* Ambient Cyan/Violet Glow */}
+          {/* Zero-cost CSS radial glows */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[var(--vala-cyan)]/20 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, oklch(0.7148 0.1257 215.22 / 0.24) 0%, transparent 70%)",
+            }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-[var(--vala-violet)]/30 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, oklch(0.5054 0.2552 288.49 / 0.34) 0%, transparent 70%)",
+            }}
           />
 
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -138,6 +146,8 @@ export function SimulatorPromoSection({
                           key={current.id}
                           src={current.imagePath}
                           alt={current.alt}
+                          loading="lazy"
+                          decoding="async"
                           className="animate-vala-pop h-full w-full object-cover object-top"
                         />
                       </div>

@@ -158,7 +158,7 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                 </div>
 
                 <div className="mt-5 space-y-3">
-                  <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur">
+                  <div className="rounded-xl border border-white/15 bg-white/12 p-3.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-[var(--vala-cyan-bright)]">Venta #1042 · Multimoneda</span>
                       <span className="inline-flex items-center gap-1 text-emerald-300">

@@ -14,25 +14,41 @@ export interface AppEnv {
   defaultBcvRate: number;
 }
 
+function cleanEnvValue(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim() || undefined;
+  }
+  return trimmed || undefined;
+}
+
 export function getAppEnv(): AppEnv {
-  const r2AccountId = process.env.R2_ACCOUNT_ID?.trim();
-  const r2AccessKeyId = process.env.R2_ACCESS_KEY_ID?.trim();
-  const r2SecretAccessKey = process.env.R2_SECRET_ACCESS_KEY?.trim();
-  const r2BucketName = process.env.R2_BUCKET_NAME?.trim();
-  const r2PublicBaseUrl = process.env.R2_PUBLIC_BASE_URL?.trim()?.replace(/\/+$/, "");
+  const r2AccountId = cleanEnvValue(process.env.R2_ACCOUNT_ID);
+  const r2AccessKeyId = cleanEnvValue(process.env.R2_ACCESS_KEY_ID);
+  const r2SecretAccessKey = cleanEnvValue(process.env.R2_SECRET_ACCESS_KEY);
+  const r2BucketName = cleanEnvValue(process.env.R2_BUCKET_NAME);
+  const r2PublicBaseUrl = (
+    cleanEnvValue(process.env.R2_PUBLIC_BASE_URL) ??
+    cleanEnvValue(process.env.R2_PUBLIC_URL)
+  )?.replace(/\/+$/, "");
 
   const hasR2 = Boolean(
     r2AccountId && r2AccessKeyId && r2SecretAccessKey && r2BucketName && r2PublicBaseUrl,
   );
 
   return {
-    nodeEnv: process.env.NODE_ENV ?? "development",
+    nodeEnv: cleanEnvValue(process.env.NODE_ENV) ?? "development",
     databaseUrl:
-      process.env.DATABASE_URL ??
+      cleanEnvValue(process.env.DATABASE_URL) ??
       "postgresql://vala:vala_dev_password@localhost:5432/vala_web",
     sessionSecret:
-      process.env.SESSION_SECRET ?? "vala-dev-session-secret-change-in-production",
-    externalApiKey: process.env.EXTERNAL_API_KEY?.trim() || undefined,
+      cleanEnvValue(process.env.SESSION_SECRET) ??
+      "vala-dev-session-secret-change-in-production",
+    externalApiKey: cleanEnvValue(process.env.EXTERNAL_API_KEY),
     r2: hasR2
       ? {
           accountId: r2AccountId!,
@@ -42,7 +58,9 @@ export function getAppEnv(): AppEnv {
           publicBaseUrl: r2PublicBaseUrl!,
         }
       : null,
-    defaultWhatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "584120000000",
-    defaultBcvRate: Number(process.env.NEXT_PUBLIC_DEFAULT_BCV_RATE ?? "64.50") || 64.5,
+    defaultWhatsappNumber:
+      cleanEnvValue(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "584120000000",
+    defaultBcvRate:
+      Number(cleanEnvValue(process.env.NEXT_PUBLIC_DEFAULT_BCV_RATE) ?? "64.50") || 64.5,
   };
 }
