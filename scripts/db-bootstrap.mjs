@@ -73,6 +73,21 @@ async function applyDrizzleMigrations(pool, migrationsFolder) {
   }
 }
 
+async function waitForDatabase(pool, maxAttempts = 8, delayMs = 2000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      await pool.query("SELECT 1");
+      return;
+    } catch (err) {
+      if (attempt === maxAttempts) throw err;
+      console.log(
+        `[bootstrap] Waiting for PostgreSQL (attempt ${attempt}/${maxAttempts})...`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 async function bootstrap() {
   const databaseUrl =
     process.env.DATABASE_URL ||
@@ -87,6 +102,7 @@ async function bootstrap() {
   });
 
   try {
+    await waitForDatabase(pool);
     const migrationsFolder = path.join(projectRoot, "drizzle");
     console.log(`[bootstrap] Applying Drizzle migrations from ${migrationsFolder}...`);
     await applyDrizzleMigrations(pool, migrationsFolder);

@@ -52,10 +52,11 @@ El proyecto es una aplicación full-stack en **Next.js (App Router, TypeScript, 
 
 ## 3. Pendientes Inmediatos (Despliegue y Producción)
 
-1. **Despliegue en Hostinger KVM2 + EasyPanel:**
-   - Configurar servicio PostgreSQL y servicio App (desde `Dockerfile`) en EasyPanel.
-   - Cargar variables de producción basadas en `.env.example` (`DATABASE_URL`, `SESSION_SECRET`, `ADMIN_SEED_*`, `EXTERNAL_API_KEY`, `R2_*`, `NEXT_PUBLIC_WHATSAPP_NUMBER`).
-   - Ejecutar `node scripts/db-bootstrap.mjs` en la consola del contenedor tras el primer despliegue.
+1. **Despliegue en Hostinger KVM2 + EasyPanel (`https://github.com/zipnegocios/valaweb.git`):**
+   - Repositorio conectado a `origin` (`https://github.com/zipnegocios/valaweb.git`, rama `main`).
+   - Configurar servicio PostgreSQL y servicio App (Build: **Dockerfile**, puerto `3000`) en EasyPanel apuntando a `zipnegocios/valaweb` rama `main`.
+   - Cargar variables de producción basadas en `.env.example` (`DATABASE_URL`, `SESSION_SECRET`, `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`, `EXTERNAL_API_KEY`, `R2_*`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`).
+   - El contenedor ejecuta automáticamente `node scripts/db-bootstrap.mjs` al iniciar (`AUTO_DB_BOOTSTRAP="true"`, con reintentos de conexión a PostgreSQL e idempotencia total).
    - Confirmar `GET /api/v1/health` (`database: "connected"`, `storageProvider: "r2"`).
 2. **Smoke test real de Cloudflare R2:**
    - Subir y restablecer un activo de prueba en `/admin` (pestaña Medios R2).
