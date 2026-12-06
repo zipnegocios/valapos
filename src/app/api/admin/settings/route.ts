@@ -8,7 +8,16 @@ export async function GET() {
     await requireAdmin();
     const container = getContainer();
     const settings = await container.useCases.getSiteSettings.execute();
-    return okJson(settings);
+    const bcv = await container.useCases.syncDailyBcvRate.execute({
+      existingSettings: settings,
+    });
+    return okJson({
+      ...settings,
+      bcvReferenceRate: bcv.rate,
+      bcvRateUpdatedAt: bcv.updatedAt,
+      bcvRateSyncedDay: bcv.syncedDay,
+      bcvRateSource: bcv.source,
+    });
   } catch (error) {
     return errorJson(error);
   }

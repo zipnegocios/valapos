@@ -1,7 +1,12 @@
+export type BcvRateSource = "dolarapi_bcv" | "manual" | "fallback";
+
 export interface SiteSettingsMap {
   whatsappNumber: string;
   whatsappDefaultMessage: string;
   bcvReferenceRate: number;
+  bcvRateUpdatedAt: string | null;
+  bcvRateSyncedDay: string | null;
+  bcvRateSource: BcvRateSource;
   companyLegalName: string;
   supportEmail: string;
 }
@@ -11,6 +16,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsMap = {
   whatsappDefaultMessage:
     "Hola equipo VALA POS, quiero solicitar una demostración para mi negocio.",
   bcvReferenceRate: Number(process.env.NEXT_PUBLIC_DEFAULT_BCV_RATE ?? "64.50") || 64.5,
+  bcvRateUpdatedAt: null,
+  bcvRateSyncedDay: null,
+  bcvRateSource: "fallback",
   companyLegalName: "Solutions Systems 2526 C.A",
   supportEmail: "contacto@valapos.com",
 };

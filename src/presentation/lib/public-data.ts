@@ -35,30 +35,44 @@ function buildDefaultMediaMap(): Record<MediaSlotKey, ResolvedMediaSlot> {
 
 export async function getPublicSiteData(): Promise<PublicSiteData> {
   const defaultMedia = buildDefaultMediaMap();
+  const container = getContainer();
+
+  let baseSettings: SiteSettingsMap = { ...DEFAULT_SITE_SETTINGS };
+  let mediaBySlot: Record<MediaSlotKey, ResolvedMediaSlot> = defaultMedia;
+  let testimonials: Testimonial[] = [];
 
   try {
-    const container = getContainer();
-    const [settings, slots, testimonials] = await Promise.all([
+    const [settings, slots, publishedTestimonials] = await Promise.all([
       container.useCases.getSiteSettings.execute(),
       container.useCases.listMediaSlots.execute(),
       container.useCases.listTestimonials.execute(true),
     ]);
 
-    const mediaBySlot = Object.fromEntries(
+    baseSettings = settings;
+    mediaBySlot = Object.fromEntries(
       slots.map((s) => [s.slot, s]),
     ) as Record<MediaSlotKey, ResolvedMediaSlot>;
-
-    return {
-      settings,
-      mediaBySlot,
-      testimonials,
-    };
+    testimonials = publishedTestimonials;
   } catch {
     // Graceful fallback when PostgreSQL is unavailable (e.g., build time or offline preview)
-    return {
-      settings: DEFAULT_SITE_SETTINGS,
-      mediaBySlot: defaultMedia,
-      testimonials: [],
-    };
   }
+
+  // Always ensure daily official BCV rate from DolarAPI (cached once per America/Caracas day)
+  const bcvQuote = await container.useCases.syncDailyBcvRate.execute({
+    existingSettings: baseSettings,
+  });
+
+  const settings: SiteSettingsMap = {
+    ...baseSettings,
+    bcvReferenceRate: bcvQuote.rate,
+    bcvRateUpdatedAt: bcvQuote.updatedAt,
+    bcvRateSyncedDay: bcvQuote.syncedDay,
+    bcvRateSource: bcvQuote.source,
+  };
+
+  return {
+    settings,
+    mediaBySlot,
+    testimonials,
+  };
 }

@@ -104,6 +104,7 @@ export function AdminDashboardClient({
   // Settings state
   const [settings, setSettings] = useState<SiteSettingsMap | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [syncingBcv, setSyncingBcv] = useState(false);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -401,6 +402,25 @@ export function AdminDashboardClient({
       }
     } finally {
       setSavingSettings(false);
+    }
+  };
+
+  const handleSyncBcv = async () => {
+    setSyncingBcv(true);
+    try {
+      const res = await fetch("/api/admin/settings/sync-bcv", { method: "POST" });
+      if (handleUnauthorized(res)) return;
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        setSettings(json.data);
+        showToast(
+          `Tasa BCV sincronizada desde DolarAPI: Bs. ${Number(json.data.bcvReferenceRate).toFixed(2)}`,
+        );
+      } else {
+        showToast(json?.error?.message || "No se pudo sincronizar desde DolarAPI");
+      }
+    } finally {
+      setSyncingBcv(false);
     }
   };
 
@@ -993,13 +1013,24 @@ export function AdminDashboardClient({
                     className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)] px-3 text-sm"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-[var(--vala-indigo)]">
-                    Tasa BCV de referencia (widgets interactivos de la web)
-                  </label>
+                <div className="rounded-xl border border-[var(--vala-indigo)]/10 bg-[var(--vala-canvas)]/70 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="block text-xs font-bold text-[var(--vala-indigo)]">
+                      Tasa oficial BCV (actualización diaria automática vía DolarAPI)
+                    </label>
+                    <button
+                      type="button"
+                      disabled={syncingBcv}
+                      onClick={handleSyncBcv}
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--vala-violet)]/25 bg-white px-2.5 text-xs font-extrabold text-[var(--vala-violet)] hover:bg-[var(--vala-violet)]/5 disabled:opacity-60"
+                    >
+                      <RefreshCw className={`h-3.5 w-3.5 ${syncingBcv ? "animate-spin" : ""}`} />
+                      {syncingBcv ? "Sincronizando..." : "Sincronizar DolarAPI"}
+                    </button>
+                  </div>
                   <input
                     type="number"
-                    step="0.01"
+                    step="0.0001"
                     value={settings.bcvReferenceRate}
                     onChange={(e) =>
                       setSettings({
@@ -1007,8 +1038,19 @@ export function AdminDashboardClient({
                         bcvReferenceRate: Number.parseFloat(e.target.value) || 0,
                       })
                     }
-                    className="tabular-nums-strict mt-1 min-h-[44px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)] px-3 text-sm"
+                    className="tabular-nums-strict mt-2 min-h-[44px] w-full rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-3 text-sm"
                   />
+                  <p className="mt-1.5 text-[11px] text-[var(--vala-muted)]">
+                    Fuente actual:{" "}
+                    <strong className="text-[var(--vala-indigo)]">
+                      {settings.bcvRateSource === "dolarapi_bcv"
+                        ? "DolarAPI BCV Oficial"
+                        : settings.bcvRateSource === "manual"
+                          ? "Ajuste manual (se resincroniza mañana)"
+                          : "Respaldo inicial"}
+                    </strong>
+                    {settings.bcvRateSyncedDay ? ` · Día: ${settings.bcvRateSyncedDay}` : ""}
+                  </p>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[var(--vala-indigo)]">

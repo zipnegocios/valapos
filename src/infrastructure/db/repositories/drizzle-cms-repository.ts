@@ -1,6 +1,10 @@
 import { asc, desc, eq } from "drizzle-orm";
 import type { BusinessType } from "@/domain/entities/lead";
-import { DEFAULT_SITE_SETTINGS, type SiteSettingsMap } from "@/domain/entities/site-setting";
+import {
+  DEFAULT_SITE_SETTINGS,
+  type BcvRateSource,
+  type SiteSettingsMap,
+} from "@/domain/entities/site-setting";
 import type { Testimonial, TestimonialStatus } from "@/domain/entities/testimonial";
 import type { ISiteSettingRepository } from "@/domain/repositories/setting-repository";
 import type {
@@ -105,6 +109,12 @@ export class DrizzleSiteSettingRepository implements ISiteSettingRepository {
     const map = new Map(rows.map((r) => [r.key, r.value]));
 
     const parsedRate = Number(map.get("bcvReferenceRate"));
+    const rawSource = map.get("bcvRateSource");
+    const bcvRateSource: BcvRateSource =
+      rawSource === "dolarapi_bcv" || rawSource === "manual" || rawSource === "fallback"
+        ? rawSource
+        : DEFAULT_SITE_SETTINGS.bcvRateSource;
+
     return {
       whatsappNumber: map.get("whatsappNumber") ?? DEFAULT_SITE_SETTINGS.whatsappNumber,
       whatsappDefaultMessage:
@@ -113,6 +123,9 @@ export class DrizzleSiteSettingRepository implements ISiteSettingRepository {
         Number.isFinite(parsedRate) && parsedRate > 0
           ? parsedRate
           : DEFAULT_SITE_SETTINGS.bcvReferenceRate,
+      bcvRateUpdatedAt: map.get("bcvRateUpdatedAt") || null,
+      bcvRateSyncedDay: map.get("bcvRateSyncedDay") || null,
+      bcvRateSource,
       companyLegalName: map.get("companyLegalName") ?? DEFAULT_SITE_SETTINGS.companyLegalName,
       supportEmail: map.get("supportEmail") ?? DEFAULT_SITE_SETTINGS.supportEmail,
     };
@@ -126,6 +139,12 @@ export class DrizzleSiteSettingRepository implements ISiteSettingRepository {
       entries.push(["whatsappDefaultMessage", partial.whatsappDefaultMessage]);
     if (partial.bcvReferenceRate !== undefined)
       entries.push(["bcvReferenceRate", String(partial.bcvReferenceRate)]);
+    if (partial.bcvRateUpdatedAt !== undefined)
+      entries.push(["bcvRateUpdatedAt", partial.bcvRateUpdatedAt ?? ""]);
+    if (partial.bcvRateSyncedDay !== undefined)
+      entries.push(["bcvRateSyncedDay", partial.bcvRateSyncedDay ?? ""]);
+    if (partial.bcvRateSource !== undefined)
+      entries.push(["bcvRateSource", partial.bcvRateSource]);
     if (partial.companyLegalName !== undefined)
       entries.push(["companyLegalName", partial.companyLegalName]);
     if (partial.supportEmail !== undefined)

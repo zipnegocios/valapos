@@ -12,6 +12,7 @@ import {
   UpdateSiteSettingsUseCase,
   UpdateTestimonialUseCase,
 } from "@/application/use-cases/cms/manage-cms";
+import { SyncDailyBcvRateUseCase } from "@/application/use-cases/cms/sync-bcv-rate";
 import { CreateLeadUseCase } from "@/application/use-cases/leads/create-lead";
 import { GetLeadDetailUseCase } from "@/application/use-cases/leads/get-lead-detail";
 import { ListLeadsUseCase } from "@/application/use-cases/leads/list-leads";
@@ -38,6 +39,7 @@ import {
 } from "./db/repositories/drizzle-cms-repository";
 import { DrizzleLeadRepository } from "./db/repositories/drizzle-lead-repository";
 import { DrizzleMediaRepository } from "./db/repositories/drizzle-media-repository";
+import { DolarApiExchangeRateProvider } from "./external/dolarapi-exchange-rate-provider";
 import { CryptoTokenService, ScryptPasswordHasher } from "./security/crypto";
 import { LocalStorageService } from "./storage/local-storage-service";
 import { R2StorageService } from "./storage/r2-storage-service";
@@ -57,6 +59,8 @@ function createContainer() {
 
   const passwordHasher = new ScryptPasswordHasher();
   const tokenService = new CryptoTokenService(env.sessionSecret);
+  const exchangeRateProvider = new DolarApiExchangeRateProvider();
+  const syncDailyBcvRate = new SyncDailyBcvRateUseCase(exchangeRateProvider, settingRepo);
 
   return {
     storageProvider: storageService.provider,
@@ -88,7 +92,10 @@ function createContainer() {
       updateTestimonial: new UpdateTestimonialUseCase(testimonialRepo),
       deleteTestimonial: new DeleteTestimonialUseCase(testimonialRepo),
       getSiteSettings: new GetSiteSettingsUseCase(settingRepo),
-      updateSiteSettings: new UpdateSiteSettingsUseCase(settingRepo),
+      updateSiteSettings: new UpdateSiteSettingsUseCase(settingRepo, () =>
+        syncDailyBcvRate.invalidateCache(),
+      ),
+      syncDailyBcvRate,
 
       // Auth & External API
       loginAdmin: new LoginAdminUseCase(authRepo, passwordHasher, tokenService),

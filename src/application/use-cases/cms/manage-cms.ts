@@ -3,6 +3,7 @@ import {
   updateSiteSettingsSchema,
   updateTestimonialSchema,
 } from "@/application/dto/cms-dto";
+import { getCaracasDateKey } from "@/application/use-cases/cms/sync-bcv-rate";
 import type { SiteSettingsMap } from "@/domain/entities/site-setting";
 import type { Testimonial } from "@/domain/entities/testimonial";
 import { NotFoundError, ValidationError } from "@/domain/errors/domain-error";
@@ -70,7 +71,10 @@ export class GetSiteSettingsUseCase {
 }
 
 export class UpdateSiteSettingsUseCase {
-  constructor(private readonly settingRepo: ISiteSettingRepository) {}
+  constructor(
+    private readonly settingRepo: ISiteSettingRepository,
+    private readonly onBcvRateManualOverride?: () => void,
+  ) {}
 
   async execute(rawInput: unknown): Promise<SiteSettingsMap> {
     const parsed = updateSiteSettingsSchema.safeParse(rawInput);
@@ -80,9 +84,22 @@ export class UpdateSiteSettingsUseCase {
       });
     }
 
-    const payload = { ...parsed.data };
+    const payload: Partial<SiteSettingsMap> = { ...parsed.data };
     if (payload.whatsappNumber) {
       payload.whatsappNumber = normalizeWhatsappNumber(payload.whatsappNumber);
+    }
+
+    // Only mark manual override if the admin actually changed the BCV rate
+    if (payload.bcvReferenceRate !== undefined) {
+      const current = await this.settingRepo.getAll();
+      if (Math.abs(current.bcvReferenceRate - payload.bcvReferenceRate) > 0.0001) {
+        payload.bcvRateSource = "manual";
+        payload.bcvRateSyncedDay = getCaracasDateKey();
+        payload.bcvRateUpdatedAt = new Date().toISOString();
+        this.onBcvRateManualOverride?.();
+      } else {
+        delete payload.bcvReferenceRate;
+      }
     }
 
     return this.settingRepo.updateMany(payload);
