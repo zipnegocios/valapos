@@ -35,6 +35,7 @@ export function HeroSection({
 }) {
   const modal = useAcquisitionModal();
   const stageRef = useRef<HTMLDivElement>(null);
+  const swipeStartX = useRef<number | null>(null);
   const [deviceMode, setDeviceMode] = useState<HeroDeviceMode>("smartpos");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [scrollShift, setScrollShift] = useState(0);
@@ -45,7 +46,7 @@ export function HeroSection({
 
     const handleScroll = () => {
       const y = Math.min(window.scrollY, 420);
-      setScrollShift(y * 0.045);
+      setScrollShift(y * 0.04);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -57,10 +58,23 @@ export function HeroSection({
     if (!rect) return;
     const relX = (e.clientX - rect.left) / rect.width - 0.5;
     const relY = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: relX * 12, y: relY * 12 });
+    setTilt({ x: relX * 10, y: relY * 10 });
   };
 
   const resetTilt = () => setTilt({ x: 0, y: 0 });
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    swipeStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (swipeStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? swipeStartX.current;
+    const delta = endX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(delta) < 42) return;
+    setDeviceMode(delta < 0 ? "mobile_tablet" : "smartpos");
+  };
 
   const waHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
   const sampleUsd = 18.5;
@@ -156,118 +170,145 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Right Interactive 360° Device Slider Stage (Smart POS <-> Smartphone / Tablet) */}
+        {/* Right Transparent Floating Device Slider Stage (Smart POS <-> Smartphone & Tablet) */}
         <div
           ref={stageRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={resetTilt}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className="relative lg:col-span-6"
         >
-          <div className="relative mx-auto max-w-xl rounded-[2rem] border border-white/80 bg-gradient-to-br from-[#EEF0FA] via-white to-[#E6F7FA] p-3.5 shadow-[0_28px_70px_-24px_rgba(27,14,68,0.28)] sm:p-5">
-            {/* Frosted Glass Device Switcher Slider */}
-            <div className="mb-3.5 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--vala-indigo)]/75">
-                Instalable donde prefieras
-              </p>
-
-              <div
-                role="tablist"
-                aria-label="Cambiar vista de dispositivo compatible con VALA POS"
-                className="vala-liquid-glass inline-grid grid-cols-2 rounded-2xl p-1 text-white"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={deviceMode === "smartpos"}
-                  onClick={() => setDeviceMode("smartpos")}
-                  className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold transition-all ${
-                    deviceMode === "smartpos"
-                      ? "bg-[var(--vala-cyan)] text-[#0F0729] shadow-sm"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  <SmartPosDeviceIcon className="h-3.5 w-3.5" />
-                  Smart POS
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={deviceMode === "mobile_tablet"}
-                  onClick={() => setDeviceMode("mobile_tablet")}
-                  className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3.5 text-xs font-extrabold transition-all ${
-                    deviceMode === "mobile_tablet"
-                      ? "bg-[var(--vala-cyan)] text-[#0F0729] shadow-sm"
-                      : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  <Tablet className="h-3.5 w-3.5" />
-                  Teléfono / Tablet
-                </button>
-              </div>
-            </div>
-
-            {/* Interactive Visual Canvas */}
+          <div className="relative mx-auto flex max-w-xl flex-col items-center">
+            {/* Frosted Glass Switcher Buttons (no range input) */}
             <div
-              className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#F3F5FC] via-[#EEF1FA] to-[#E2F5F9] p-4 sm:p-6"
-              style={{
-                transform: `translate3d(${tilt.x * 0.35}px, ${tilt.y * 0.35}px, 0)`,
-                transition: "transform 220ms ease-out",
-              }}
+              role="tablist"
+              aria-label="Cambiar vista de dispositivo compatible con VALA POS"
+              className="vala-liquid-glass relative z-20 mb-4 inline-grid grid-cols-2 rounded-2xl p-1 text-white backdrop-blur-2xl backdrop-saturate-150"
             >
-              {deviceMode === "smartpos" ? (
-                heroSlot.isCustom && heroSlot.url ? (
-                  <MediaSlotRenderer
-                    slot={heroSlot}
-                    priority
-                    className="h-full w-full rounded-xl object-cover"
-                  />
-                ) : (
-                  <HeroSmartPosMockup sampleUsd={sampleUsd} sampleBs={sampleBs} />
-                )
-              ) : (
-                <HeroMobileTabletMockup sampleUsd={sampleUsd} sampleBs={sampleBs} />
-              )}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={deviceMode === "smartpos"}
+                onClick={() => setDeviceMode("smartpos")}
+                className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold transition-all sm:text-sm ${
+                  deviceMode === "smartpos"
+                    ? "bg-[var(--vala-cyan)] text-[#0F0729] shadow-sm"
+                    : "text-white/85 hover:text-white"
+                }`}
+              >
+                <SmartPosDeviceIcon className="h-4 w-4" />
+                Smart POS
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={deviceMode === "mobile_tablet"}
+                onClick={() => setDeviceMode("mobile_tablet")}
+                className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold transition-all sm:text-sm ${
+                  deviceMode === "mobile_tablet"
+                    ? "bg-[var(--vala-cyan)] text-[#0F0729] shadow-sm"
+                    : "text-white/85 hover:text-white"
+                }`}
+              >
+                <Tablet className="h-4 w-4" />
+                Teléfono / Tablet
+              </button>
             </div>
 
-            {/* Tactile Range Slider Indicator (also lets users slide seamlessly between both modes) */}
-            <div className="mt-3 flex items-center justify-between gap-3 px-1">
-              <span
-                className={`text-[11px] font-extrabold ${
-                  deviceMode === "smartpos"
-                    ? "text-[var(--vala-indigo)]"
-                    : "text-[var(--vala-muted)]"
-                }`}
+            {/* Transparent Horizontal Slider Viewport (shows the real page background behind the devices) */}
+            <div className="relative w-full overflow-hidden">
+              <div
+                className="flex w-[200%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{
+                  transform:
+                    deviceMode === "smartpos" ? "translate3d(0%, 0, 0)" : "translate3d(-50%, 0, 0)",
+                }}
               >
-                Smart POS Newland
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={1}
-                value={deviceMode === "smartpos" ? 0 : 1}
-                onChange={(e) =>
-                  setDeviceMode(Number(e.target.value) === 0 ? "smartpos" : "mobile_tablet")
-                }
-                aria-label="Deslizar entre Smart POS y Smartphone o Tablet Android"
-                className="h-2 w-24 cursor-pointer appearance-none rounded-full bg-[var(--vala-indigo)]/15 accent-[var(--vala-violet)] sm:w-32"
-              />
-              <span
-                className={`text-[11px] font-extrabold ${
-                  deviceMode === "mobile_tablet"
-                    ? "text-[var(--vala-indigo)]"
-                    : "text-[var(--vala-muted)]"
-                }`}
-              >
-                Teléfono o Tablet Android
-              </span>
+                {/* SLIDE 1: Transparent Real Newland N950 Smart POS */}
+                <div className="relative flex h-[370px] w-1/2 items-center justify-center px-4 py-3 sm:h-[440px]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-72 w-72 rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle, oklch(0.5054 0.2552 288.49 / 0.16) 0%, transparent 70%)",
+                    }}
+                  />
+                  <div
+                    className="relative flex h-full items-center justify-center"
+                    style={{
+                      transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.45}px, 0)`,
+                      transition: "transform 220ms ease-out",
+                    }}
+                  >
+                    {heroSlot.isCustom && heroSlot.url ? (
+                      <MediaSlotRenderer
+                        slot={heroSlot}
+                        priority
+                        className="max-h-full w-auto object-contain drop-shadow-[0_26px_38px_rgba(27,14,68,0.28)]"
+                      />
+                    ) : (
+                      <img
+                        src="/visuals/hero-smartpos-real.webp"
+                        alt="Terminal Smart POS Newland N950 con VALA POS instalado"
+                        width={642}
+                        height={1016}
+                        fetchPriority="high"
+                        decoding="async"
+                        className="h-full max-h-[340px] w-auto select-none object-contain drop-shadow-[0_28px_36px_rgba(27,14,68,0.28)] sm:max-h-[410px]"
+                      />
+                    )}
+                  </div>
+                </div>
+
+                {/* SLIDE 2: Transparent Real Tablet (behind) + Real Smartphone (overlapping in front) */}
+                <div className="relative flex h-[370px] w-1/2 items-center justify-center px-2 py-3 sm:h-[440px] sm:px-4">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-72 w-72 rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(circle, oklch(0.7148 0.1257 215.22 / 0.18) 0%, transparent 72%)",
+                    }}
+                  />
+                  <div
+                    className="relative flex h-full w-full max-w-[520px] items-center justify-start"
+                    style={{
+                      transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.4}px, 0)`,
+                      transition: "transform 220ms ease-out",
+                    }}
+                  >
+                    {/* Tablet behind */}
+                    <img
+                      src="/visuals/hero-tablet-real.webp"
+                      alt="Tablet Android con la aplicación VALA POS instalada"
+                      width={880}
+                      height={773}
+                      loading="eager"
+                      decoding="async"
+                      className="relative z-10 w-[80%] max-w-[410px] select-none object-contain drop-shadow-[0_24px_34px_rgba(27,14,68,0.26)] sm:w-[82%]"
+                    />
+                    {/* Smartphone overlapping cleanly on top right */}
+                    <img
+                      src="/visuals/hero-smartphone-real.webp"
+                      alt="Teléfono inteligente Android con VALA POS instalado"
+                      width={502}
+                      height={957}
+                      loading="eager"
+                      decoding="async"
+                      className="absolute bottom-3 right-1 z-20 w-[38%] max-w-[185px] select-none object-contain drop-shadow-[0_26px_32px_rgba(15,7,41,0.42)] sm:bottom-4 sm:right-2 sm:w-[37%] sm:max-w-[205px]"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Floating Badge 1: Live Official BCV Reference Rate */}
             <div
-              className="absolute -left-2 top-20 z-10 sm:-left-5 sm:top-22"
+              className="pointer-events-none absolute -left-1 top-18 z-30 sm:-left-4 sm:top-20"
               style={{
-                transform: `translate3d(${-tilt.x * 0.65}px, ${-tilt.y * 0.55 - scrollShift}px, 0)`,
+                transform: `translate3d(${-tilt.x * 0.6}px, ${-tilt.y * 0.5 - scrollShift}px, 0)`,
                 transition: "transform 180ms ease-out",
               }}
             >
@@ -290,13 +331,13 @@ export function HeroSection({
 
             {/* Floating Badge 2: Live Dual Checkout & Validated Pago Móvil */}
             <div
-              className="absolute -bottom-4 right-2 z-10 max-w-[245px] sm:-bottom-5 sm:-right-4"
+              className="pointer-events-none absolute -bottom-2 right-0 z-30 max-w-[235px] sm:-bottom-3 sm:right-0"
               style={{
-                transform: `translate3d(${tilt.x * 0.8}px, ${tilt.y * 0.7 + scrollShift}px, 0)`,
+                transform: `translate3d(${tilt.x * 0.7}px, ${tilt.y * 0.6 + scrollShift}px, 0)`,
                 transition: "transform 180ms ease-out",
               }}
             >
-              <div className="vala-glass-pill animate-vala-float-delayed rounded-2xl px-3.5 py-3">
+              <div className="vala-glass-pill animate-vala-float-delayed rounded-2xl px-3.5 py-2.5">
                 <div className="flex items-center justify-between gap-2.5">
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -306,8 +347,8 @@ export function HeroSection({
                     Stock -1
                   </span>
                 </div>
-                <div className="mt-1.5 flex items-baseline justify-between gap-3">
-                  <span className="tabular-nums-strict text-lg font-extrabold text-[var(--vala-indigo)]">
+                <div className="mt-1 flex items-baseline justify-between gap-3">
+                  <span className="tabular-nums-strict text-base font-extrabold text-[var(--vala-indigo)]">
                     {formatUsd(sampleUsd)}
                   </span>
                   <span className="tabular-nums-strict text-xs font-bold text-[var(--vala-violet)]">
@@ -320,239 +361,5 @@ export function HeroSection({
         </div>
       </div>
     </section>
-  );
-}
-
-/**
- * Dibujo/mockup a medida de terminal Smart POS con el logotipo oficial de VALA dentro de la pantalla.
- */
-function HeroSmartPosMockup({
-  sampleUsd,
-  sampleBs,
-}: {
-  sampleUsd: number;
-  sampleBs: number;
-}) {
-  return (
-    <div
-      key="hero-smartpos-mockup"
-      className="animate-vala-pop relative flex h-full w-full items-center justify-center"
-    >
-      {/* Subtle ambient glow behind terminal */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-56 w-56 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, oklch(0.5054 0.2552 288.49 / 0.22) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Smart POS Hardware Chassis */}
-      <div className="relative w-[198px] rounded-[28px] border border-white/15 bg-gradient-to-b from-[#231942] via-[#17112E] to-[#0E0A1F] p-2.5 shadow-[0_26px_54px_-14px_rgba(16,8,44,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] sm:w-[216px]">
-        {/* Thermal Receipt Slot */}
-        <div className="mx-auto mb-1.5 h-1.5 w-16 rounded-full bg-black/75 shadow-inner" />
-
-        {/* Contactless NFC Top Cap */}
-        <div className="mb-2 flex items-center justify-between px-2">
-          <div className="flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--vala-cyan-bright)]/60" />
-            <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
-          </div>
-          <span className="text-[8px] font-extrabold uppercase tracking-[0.18em] text-white/60">
-            NFC · SMART POS
-          </span>
-        </div>
-
-        {/* Side Physical Keys */}
-        <span
-          aria-hidden="true"
-          className="absolute -right-[3px] top-20 h-9 w-[3px] rounded-r bg-[#36295F]"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute -left-[3px] top-16 h-6 w-[3px] rounded-l bg-[#36295F]"
-        />
-
-        {/* Luminous Smart POS Screen with Official VALA Logo */}
-        <div className="relative flex aspect-[9/13.5] w-full flex-col justify-between overflow-hidden rounded-[18px] border border-white/15 bg-gradient-to-br from-[#1D0F4D] via-[#2B1572] to-[#0F2447] p-3.5 text-white shadow-inner">
-          {/* Status bar */}
-          <div className="flex items-center justify-between text-[9px] font-bold text-white/70">
-            <span>4G · Wi-Fi</span>
-            <span>Dual SIM</span>
-          </div>
-
-          {/* Official VALA Brand Centerpiece inside Screen */}
-          <div className="my-auto flex flex-col items-center text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-2 shadow-[0_8px_24px_-6px_rgba(107,227,242,0.55)]">
-              <img
-                src="/brand/isotipo-vala.png"
-                alt="Isotipo oficial VALA POS en pantalla Smart POS"
-                width={36}
-                height={36}
-                className="h-8 w-8 object-contain"
-              />
-            </div>
-            <img
-              src="/brand/logo-vala.png"
-              alt="VALA POS en Smart POS Newland"
-              width={96}
-              height={28}
-              className="mt-2.5 h-5 w-auto object-contain brightness-0 invert"
-            />
-            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--vala-cyan-bright)]">
-              Solución 360° en POS
-            </span>
-          </div>
-
-          {/* Mini Live Ticket Inside Screen */}
-          <div className="rounded-xl border border-white/15 bg-white/10 p-2">
-            <div className="flex items-center justify-between text-[9px] text-white/75">
-              <span>Cobro activo</span>
-              <span className="font-bold text-emerald-300">Validado</span>
-            </div>
-            <div className="mt-0.5 flex items-baseline justify-between">
-              <span className="tabular-nums-strict text-xs font-extrabold text-white">
-                {formatUsd(sampleUsd)}
-              </span>
-              <span className="tabular-nums-strict text-[9px] font-semibold text-[var(--vala-cyan-bright)]">
-                {formatBs(sampleBs)}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom EMV Chip Card Slot */}
-        <div className="mt-2 flex flex-col items-center gap-1">
-          <div className="h-1 w-14 rounded-full bg-black/75 ring-1 ring-white/10" />
-          <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-white/45">
-            Newland · Android 12
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Dibujo/mockup a medida de Tablet + Smartphone Android con el logotipo oficial de VALA en ambas pantallas.
- */
-function HeroMobileTabletMockup({
-  sampleUsd,
-  sampleBs,
-}: {
-  sampleUsd: number;
-  sampleBs: number;
-}) {
-  return (
-    <div
-      key="hero-mobile-tablet-mockup"
-      className="animate-vala-pop relative flex h-full w-full items-center justify-center"
-    >
-      {/* Ambient cyan/violet halo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-60 w-60 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, oklch(0.7148 0.1257 215.22 / 0.24) 0%, transparent 72%)",
-        }}
-      />
-
-      {/* Landscape Android Tablet Mockup (Back-Left) */}
-      <div className="relative -ml-8 -mt-4 w-[250px] rounded-[22px] border border-white/20 bg-gradient-to-b from-[#231942] to-[#120C29] p-2 shadow-[0_24px_50px_-14px_rgba(16,8,44,0.55)] sm:w-[300px]">
-        <div className="flex aspect-[16/10.5] w-full flex-col justify-between overflow-hidden rounded-[15px] border border-white/15 bg-gradient-to-br from-[#1B0E44] via-[#28146B] to-[#0E2244] p-3.5 text-white">
-          <div className="flex items-center justify-between border-b border-white/12 pb-2">
-            <div className="flex items-center gap-2">
-              <img
-                src="/brand/isotipo-vala.png"
-                alt="Isotipo oficial VALA en Tablet Android"
-                width={22}
-                height={22}
-                className="h-5 w-5 object-contain"
-              />
-              <img
-                src="/brand/logo-vala.png"
-                alt="Logotipo oficial VALA POS en Tablet"
-                width={76}
-                height={22}
-                className="h-4 w-auto object-contain brightness-0 invert"
-              />
-            </div>
-            <span className="text-[9px] font-bold text-[var(--vala-cyan-bright)]">
-              Tablet Android
-            </span>
-          </div>
-
-          <div className="my-2 grid grid-cols-3 gap-2">
-            {[
-              { label: "Ventas", value: formatUsd(sampleUsd) },
-              { label: "Stock", value: "Activo" },
-              { label: "VALI IA", value: "En línea" },
-            ].map((tile) => (
-              <div
-                key={tile.label}
-                className="rounded-lg border border-white/12 bg-white/10 p-2"
-              >
-                <p className="text-[8px] font-semibold uppercase text-white/65">
-                  {tile.label}
-                </p>
-                <p className="tabular-nums-strict mt-0.5 text-[10px] font-extrabold text-white">
-                  {tile.value}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between rounded-lg bg-white/10 px-2.5 py-1.5 text-[9px]">
-            <span className="font-semibold text-white/80">Gastos · Fiados · Cierre</span>
-            <span className="font-extrabold text-emerald-300">Sincronizado</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Portrait Android Smartphone Mockup (Foreground Right) */}
-      <div className="absolute bottom-3 right-3 w-[118px] rounded-[24px] border border-white/25 bg-gradient-to-b from-[#2A1E52] to-[#110B26] p-1.5 shadow-[0_24px_48px_-10px_rgba(12,6,36,0.75)] sm:bottom-4 sm:right-6 sm:w-[132px]">
-        {/* Front camera dot */}
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-1 h-1 w-7 rounded-full bg-white/20"
-        />
-        <div className="flex aspect-[9/16] w-full flex-col items-center justify-between overflow-hidden rounded-[17px] border border-white/15 bg-gradient-to-b from-[#22115B] via-[#1B0E44] to-[#0D2142] p-2.5 text-center text-white">
-          <span className="text-[8px] font-bold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
-            Tu Teléfono
-          </span>
-
-          <div className="flex flex-col items-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 p-1.5">
-              <img
-                src="/brand/isotipo-vala.png"
-                alt="Isotipo oficial VALA en Smartphone Android"
-                width={28}
-                height={28}
-                className="h-7 w-7 object-contain"
-              />
-            </div>
-            <img
-              src="/brand/logo-vala.png"
-              alt="Logotipo oficial VALA POS en Smartphone"
-              width={72}
-              height={20}
-              className="mt-2 h-3.5 w-auto object-contain brightness-0 invert"
-            />
-          </div>
-
-          <div className="w-full rounded-lg border border-[var(--vala-cyan)]/35 bg-[var(--vala-cyan)]/15 px-1.5 py-1">
-            <p className="tabular-nums-strict text-[9px] font-extrabold text-white">
-              {formatUsd(sampleUsd)}
-            </p>
-            <p className="tabular-nums-strict truncate text-[8px] font-semibold text-[var(--vala-cyan-bright)]">
-              {formatBs(sampleBs)}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
