@@ -145,6 +145,8 @@ export function MobileGlassNav({
   // Spring physics state for the floating orb & liquid SVG socket
   const orbXRef = useRef<number>(356 * 0.1);
   const velocityRef = useRef<number>(0);
+  const pointerDownRef = useRef<boolean>(false);
+  const pointerStartXRef = useRef<number>(0);
   const draggingRef = useRef<boolean>(false);
   const dragMovedRef = useRef<boolean>(false);
   const [orbRender, setOrbRender] = useState({ x: 356 * 0.1, lean: 0 });
@@ -267,22 +269,31 @@ export function MobileGlassNav({
     setOpenCardTab((cur) => (cur === tabId ? null : tabId));
   };
 
-  // Dragging the orb horizontally across the dock (just like Fosted_glass_tab_bar.mp4)
+  // Dragging the orb horizontally across the dock (only captures pointer after >8px drag so taps never get swallowed)
   const handleDockPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dockRef.current) return;
-    draggingRef.current = true;
+    pointerDownRef.current = true;
+    pointerStartXRef.current = e.clientX;
+    draggingRef.current = false;
     dragMovedRef.current = false;
-    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handleDockPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current || !dockRef.current) return;
+    if (!pointerDownRef.current || !dockRef.current) return;
+    if (!draggingRef.current) {
+      if (Math.abs(e.clientX - pointerStartXRef.current) < 8) return;
+      draggingRef.current = true;
+      dragMovedRef.current = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore if pointer cannot be captured
+      }
+    }
+
     const rect = dockRef.current.getBoundingClientRect();
     const relX = Math.max(24, Math.min(rect.width - 24, e.clientX - rect.left));
     const delta = relX - orbXRef.current;
-    if (Math.abs(delta) > 4) {
-      dragMovedRef.current = true;
-    }
     const lean = Math.max(-1, Math.min(1, delta / 18));
     orbXRef.current = relX;
     setOrbRender({ x: relX, lean });
@@ -303,15 +314,21 @@ export function MobileGlassNav({
   };
 
   const handleDockPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!draggingRef.current) return;
+    if (!pointerDownRef.current) return;
+    pointerDownRef.current = false;
+    const wasDragging = draggingRef.current;
     draggingRef.current = false;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore if already released
-    }
-    if (dragMovedRef.current) {
+    if (wasDragging) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore if already released
+      }
       handleSelectTab(activeIndex, true);
+      // Reset drag flag on next frame so subsequent taps work immediately
+      window.requestAnimationFrame(() => {
+        dragMovedRef.current = false;
+      });
     }
   };
 
