@@ -56,22 +56,22 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#C4B5FD]">
             Adiós al lápiz, al papel y a los captures
           </p>
           <h2
             id="chaos-heading"
-            className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
           >
             Lo que hoy te quita tiempo en el mostrador, VALA POS lo resuelve en un solo sitio
           </h2>
-          <p className="mt-3 text-base text-[var(--vala-muted)] sm:text-lg">
-            Desliza para comparar el día a día tradicional frente a operar tu negocio con <strong className="font-semibold text-[var(--vala-indigo)]">VALA POS</strong>.
+          <p className="mt-3 text-base text-white/80 sm:text-lg">
+            Desliza para comparar el día a día tradicional frente a operar tu negocio con <strong className="font-semibold text-white">VALA POS</strong>.
           </p>
         </div>
 
-        {/* Interactive Before ↔ With VALA Tactile Slider Stage */}
-        <div className="mt-10 rounded-[2rem] border border-[var(--vala-indigo)]/10 bg-white p-4 shadow-[0_24px_60px_-28px_rgba(27,14,68,0.22)] sm:p-6">
+        {/* Interactive Before ↔ With VALA Tactile Glass Slider Stage */}
+        <div className="vala-glass-surface mt-10 rounded-[2rem] p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
@@ -79,8 +79,8 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                 onClick={() => setSliderValue(15)}
                 className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors sm:text-sm ${
                   !isValaDominant
-                    ? "bg-amber-100 text-amber-950 ring-1 ring-amber-400/60"
-                    : "bg-[var(--vala-canvas)] text-[var(--vala-muted)]"
+                    ? "bg-amber-400/20 text-amber-200 ring-1 ring-amber-400/50"
+                    : "bg-white/8 text-white/75 hover:bg-white/12"
                 }`}
               >
                 Antes (manual)
@@ -90,51 +90,51 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                 onClick={() => setSliderValue(85)}
                 className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors sm:text-sm ${
                   isValaDominant
-                    ? "bg-[var(--vala-indigo)] text-white"
-                    : "bg-[var(--vala-canvas)] text-[var(--vala-muted)]"
+                    ? "bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/30"
+                    : "bg-white/8 text-white/75 hover:bg-white/12"
                 }`}
               >
                 Con VALA POS
               </button>
             </div>
-            <span className="text-xs font-semibold text-[var(--vala-muted)]">
+            <span className="text-xs font-semibold text-white/75">
               Desliza el control para comparar
             </span>
           </div>
 
           {/* Visual Comparison Canvas */}
-          <div className="relative overflow-hidden rounded-2xl border border-[var(--vala-indigo)]/10">
+          <div className="relative overflow-hidden rounded-2xl border border-white/14">
             <div className="grid grid-cols-1 md:grid-cols-2">
-              {/* Left Panel: Chaos State */}
+              {/* Left Panel: Chaos State (Frosted Warm Dark Amber Glass) */}
               <div
-                className="relative bg-gradient-to-br from-amber-50 via-orange-50/60 to-rose-50/70 p-5 sm:p-7 transition-opacity duration-300"
-                style={{ opacity: Math.max(0.35, 1 - sliderValue / 145) }}
+                className="relative bg-gradient-to-br from-[#2B1726]/90 via-[#221226]/90 to-[#190D24]/95 p-5 sm:p-7 transition-opacity duration-300"
+                style={{ opacity: Math.max(0.38, 1 - sliderValue / 145) }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-900">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/18 px-3 py-1 text-xs font-extrabold text-amber-200">
                     <AlertTriangle className="h-3.5 w-3.5" />
                     Operación manual
                   </span>
-                  <span className="text-xs font-semibold text-amber-900/70">Sin trazabilidad</span>
+                  <span className="text-xs font-semibold text-amber-200/80">Sin trazabilidad</span>
                 </div>
 
                 <div className="mt-5 space-y-3">
-                  <div className="rounded-xl border border-amber-300/60 bg-white/85 p-3.5 shadow-sm">
-                    <p className="text-xs font-bold text-amber-900">Cuaderno de ventas — Turno tarde</p>
-                    <p className="mt-1 text-xs text-amber-950/75">
+                  <div className="rounded-xl border border-amber-300/20 bg-white/8 p-3.5">
+                    <p className="text-xs font-bold text-amber-200">Cuaderno de ventas — Turno tarde</p>
+                    <p className="mt-1 text-xs text-white/80">
                       &ldquo;2 combos + 1 refresco — pagó mitad $ y mitad Pago Móvil (ref en el teléfono del dueño)&rdquo;
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
-                    <div className="rounded-xl border border-rose-200 bg-white/85 p-3">
-                      <p className="text-[11px] font-bold text-rose-800">Pago Móvil</p>
-                      <p className="tabular-nums-strict mt-0.5 text-sm font-extrabold text-rose-950">
+                    <div className="rounded-xl border border-rose-300/20 bg-white/8 p-3">
+                      <p className="text-[11px] font-bold text-rose-200">Pago Móvil</p>
+                      <p className="tabular-nums-strict mt-0.5 text-sm font-extrabold text-white">
                         Esperando capture...
                       </p>
                     </div>
-                    <div className="rounded-xl border border-amber-200 bg-white/85 p-3">
-                      <p className="text-[11px] font-bold text-amber-800">Gastos y fiados</p>
-                      <p className="mt-0.5 text-sm font-extrabold text-amber-950">
+                    <div className="rounded-xl border border-amber-300/20 bg-white/8 p-3">
+                      <p className="text-[11px] font-bold text-amber-200">Gastos y fiados</p>
+                      <p className="mt-0.5 text-sm font-extrabold text-white">
                         Anotados en papelitos
                       </p>
                     </div>
@@ -144,8 +144,8 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
 
               {/* Right Panel: With VALA State */}
               <div
-                className="relative bg-gradient-to-br from-[var(--vala-indigo)] via-[#25135C] to-[#14294A] p-5 text-white sm:p-7 transition-opacity duration-300"
-                style={{ opacity: Math.max(0.38, sliderValue / 100) }}
+                className="relative bg-gradient-to-br from-[#2B146B]/85 via-[#1C0E4D]/90 to-[#0E2042]/90 p-5 text-white sm:p-7 transition-opacity duration-300"
+                style={{ opacity: Math.max(0.42, sliderValue / 100) }}
               >
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-extrabold text-[var(--vala-cyan-bright)]">
@@ -193,12 +193,12 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
             </div>
 
             {/* Range Slider Control */}
-            <div className="border-t border-[var(--vala-indigo)]/10 bg-[var(--vala-canvas)] px-4 py-3.5 sm:px-6">
+            <div className="border-t border-white/12 bg-black/25 px-4 py-3.5 sm:px-6">
               <label htmlFor="chaos-vala-range" className="sr-only">
                 Comparar operación manual antes frente a VALA POS
               </label>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-amber-800">Antes</span>
+                <span className="text-xs font-bold text-amber-200">Antes</span>
                 <input
                   id="chaos-vala-range"
                   type="range"
@@ -206,35 +206,35 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                   max={100}
                   value={sliderValue}
                   onChange={(e) => setSliderValue(Number(e.target.value))}
-                  className="h-3 flex-1 cursor-pointer appearance-none rounded-full bg-gradient-to-r from-amber-300 via-[var(--vala-violet)] to-[var(--vala-cyan)] accent-[var(--vala-indigo)]"
+                  className="h-3 flex-1 cursor-pointer appearance-none rounded-full bg-gradient-to-r from-amber-400 via-[#8B5CF6] to-[var(--vala-cyan)] accent-[var(--vala-cyan-bright)]"
                 />
-                <span className="text-xs font-bold text-[var(--vala-indigo)]">Con VALA</span>
+                <span className="text-xs font-bold text-[var(--vala-cyan-bright)]">Con VALA</span>
               </div>
             </div>
           </div>
 
-          {/* 4 Pain-to-Relief Cards */}
+          {/* 4 Pain-to-Relief Glass Cards */}
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PAIN_POINTS.map((item) => {
               const Icon = item.icon;
               return (
                 <article
                   key={item.chaosTitle}
-                  className="vala-hover-lift rounded-2xl border border-[var(--vala-indigo)]/10 bg-[var(--vala-canvas)]/70 p-4"
+                  className="vala-glass-subcard vala-hover-lift rounded-2xl p-4"
                 >
                   <div
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
                       isValaDominant
-                        ? "bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)]"
-                        : "bg-amber-100 text-amber-900"
+                        ? "bg-[#7C3AED]/35 text-[var(--vala-cyan-bright)] ring-1 ring-[#C4B5FD]/30"
+                        : "bg-amber-400/20 text-amber-200 ring-1 ring-amber-400/30"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold text-[var(--vala-indigo)]">
+                  <h3 className="mt-3 text-base font-extrabold text-white">
                     {isValaDominant ? item.valaTitle : item.chaosTitle}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--vala-muted)]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/78">
                     {isValaDominant ? item.valaDesc : item.chaosDesc}
                   </p>
                 </article>

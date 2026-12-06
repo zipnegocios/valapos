@@ -212,16 +212,16 @@ export function HardwareShowcaseSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#C4B5FD]">
               Flexibilidad total de equipo y banco asociado
             </p>
             <h2
               id="hardware-heading"
-              className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
             >
               Trabaja con tu banco asociado en Smart POS Newland o en tu propio Android
             </h2>
-            <p className="mt-2.5 text-base text-[var(--vala-muted)]">
+            <p className="mt-2.5 text-base text-white/80">
               Selecciona el banco de tu preferencia dentro de los bancos asociados al sistema (como Mercantil o Provincial) y elige el terminal Newland ideal, o instala VALA POS directo en tu smartphone o tablet Android.
             </p>
           </div>
@@ -244,8 +244,8 @@ export function HardwareShowcaseSection({
                   onClick={() => handleSelectModel(m.id)}
                   className={`min-h-[44px] rounded-xl px-4 text-sm font-extrabold transition-all ${
                     active
-                      ? "bg-[var(--vala-indigo)] text-white shadow-md"
-                      : "border border-[var(--vala-indigo)]/15 bg-white text-[var(--vala-indigo)] hover:bg-[var(--vala-indigo)]/5"
+                      ? "bg-[#7C3AED] text-white shadow-md shadow-[#7C3AED]/35 ring-1 ring-[#C4B5FD]/50"
+                      : "border border-white/15 bg-white/8 text-white/85 hover:bg-white/14 hover:text-white"
                   }`}
                 >
                   {m.name}
@@ -255,15 +255,15 @@ export function HardwareShowcaseSection({
           </div>
         </div>
 
-        {/* Showcase Card */}
+        {/* Showcase Frosted Glass Card */}
         <div
           id={`hardware-panel-${model.id}`}
           role="tabpanel"
-          className="vala-card mt-8 grid grid-cols-1 items-center gap-8 rounded-[2rem] p-5 sm:p-8 lg:grid-cols-12"
+          className="vala-glass-surface mt-8 grid grid-cols-1 items-center gap-8 rounded-[2rem] p-5 text-white sm:p-8 lg:grid-cols-12"
         >
           {/* Left Visual Stage with Desktop Interactive Hotspots */}
           <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-md overflow-hidden rounded-[1.75rem] border border-[var(--vala-indigo)]/10 bg-[#F6F7FB]">
+            <div className="relative mx-auto max-w-md overflow-hidden rounded-[1.75rem] border border-white/18 bg-white/95 shadow-2xl">
               <MediaSlotRenderer
                 slot={slot}
                 className="aspect-square w-full object-contain"
@@ -309,8 +309,8 @@ export function HardwareShowcaseSection({
                     onClick={() => setActiveHotspotIdx(idx)}
                     className={`min-h-[44px] shrink-0 rounded-xl px-3.5 text-xs font-extrabold ${
                       isActive
-                        ? "bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)]"
-                        : "border border-[var(--vala-indigo)]/12 bg-white text-[var(--vala-indigo)]"
+                        ? "bg-[#7C3AED] text-white ring-1 ring-[#C4B5FD]/50"
+                        : "border border-white/15 bg-white/8 text-white/85"
                     }`}
                   >
                     {idx + 1}. {spot.label}
@@ -322,20 +322,20 @@ export function HardwareShowcaseSection({
 
           {/* Right Synchronized Hotspot Detail + Verified Tech Specs */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-[#C4B5FD]">
               Terminal compatible · Ecosistema disponible
             </p>
-            <h3 className="mt-1 text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
+            <h3 className="mt-1 text-2xl font-extrabold text-white sm:text-3xl">
               {model.name}
             </h3>
-            <p className="mt-2 text-sm text-[var(--vala-muted)] sm:text-base">
+            <p className="mt-2 text-sm text-white/78 sm:text-base">
               {model.tagline}
             </p>
 
             {/* Active Hotspot Card */}
             <div
               key={`${model.id}-${activeHotspot.id}`}
-              className="animate-vala-pop mt-5 rounded-2xl border border-[var(--vala-violet)]/25 bg-[var(--vala-indigo)] p-4 text-white"
+              className="animate-vala-pop mt-5 rounded-2xl border border-[#C4B5FD]/25 bg-[#7C3AED]/20 p-4 text-white"
             >
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--vala-cyan)]/20 text-[var(--vala-cyan-bright)]">
@@ -355,16 +355,16 @@ export function HardwareShowcaseSection({
 
             {/* Verified Specs Checklist */}
             <div className="mt-5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-muted)]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-white/70">
                 Especificaciones verificadas
               </p>
               <ul className="mt-2.5 space-y-2">
                 {model.verifiedSpecs.map((spec) => (
                   <li
                     key={spec}
-                    className="flex items-start gap-2 rounded-xl bg-[var(--vala-canvas)] px-3.5 py-2 text-sm font-medium text-[var(--vala-ink)]"
+                    className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/7 px-3.5 py-2 text-sm font-medium text-white/90"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--vala-violet)]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--vala-cyan-bright)]" />
                     <span>{spec}</span>
                   </li>
                 ))}
@@ -396,13 +396,13 @@ export function HardwareShowcaseSection({
                 href={hardwareWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-4 text-sm font-bold text-[var(--vala-indigo)] hover:border-[#15803D]/40"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/18 bg-white/8 px-4 text-sm font-bold text-white hover:border-[#25D366]/50 hover:bg-white/14"
               >
-                <WhatsAppIcon className="h-4 w-4 text-[#15803D]" />
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 WhatsApp
               </a>
             </div>
-            <p className="mt-2.5 text-xs text-[var(--vala-muted)]">
+            <p className="mt-2.5 text-xs text-white/70">
               También compatible con tu smartphone o tablet Android.
             </p>
           </div>

@@ -26,7 +26,7 @@ export function SimulatorPromoSection({
   return (
     <section className="py-14 sm:py-20" aria-labelledby="simulator-promo-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-[var(--vala-indigo)] via-[#221057] to-[#0E1E3E] px-6 py-10 text-white shadow-[0_32px_80px_-24px_rgba(27,14,68,0.55)] sm:px-10 sm:py-14 lg:px-14">
+        <div className="vala-glass-surface relative overflow-hidden rounded-[2.25rem] border-[#C4B5FD]/25 px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14">
           {/* Zero-cost CSS radial glows */}
           <div
             aria-hidden="true"

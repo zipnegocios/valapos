@@ -31,13 +31,13 @@ export function FloatingWhatsApp({
   return (
     <div className="vala-safe-bottom fixed right-4 z-50 hidden flex-col items-end gap-2 sm:right-6 md:flex">
       {!nudgeDismissed && (
-        <div className="animate-vala-pop flex items-center gap-1 rounded-2xl border border-[var(--vala-indigo)]/12 bg-white py-1 pl-3.5 pr-1 text-xs font-bold text-[var(--vala-indigo)] shadow-xl">
+        <div className="vala-glass-pill animate-vala-pop flex items-center gap-1 rounded-2xl py-1 pl-3.5 pr-1 text-xs font-bold text-white shadow-xl">
           <span>¿Quieres ver VALA POS en acción?</span>
           <button
             type="button"
             onClick={() => setNudgeDismissed(true)}
             aria-label="Cerrar aviso de WhatsApp"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--vala-muted)] hover:bg-[var(--vala-canvas)]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white/75 hover:bg-white/10 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>

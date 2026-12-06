@@ -304,29 +304,33 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     await sidebar.getByRole("button", { name: /Volver al menú principal/i }).click();
     await sidebar.getByRole("button", { name: /Colapsar menú de navegación/i }).click();
 
-    // 2. Mobile Bottom Tab Bar + 2-Level Nested Bottom Sheets
+    // 2. Mobile Liquid Glass Dock (Floating Orb + Upward-Expanding Frosted Glass Cards)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
 
     const mobileBar = page.getByRole("navigation", { name: /Barra inferior móvil VALA POS/i });
     await expect(mobileBar).toBeVisible();
 
-    // Open Level 1 Sheet ("Explorar")
-    await mobileBar.getByRole("button", { name: /Explorar/i }).click();
-    await expect(page.getByRole("heading", { name: /Explorar VALA POS/i })).toBeVisible();
+    // Tap Explorar -> upward glass popover card opens above dock
+    await mobileBar.getByRole("tab", { name: /Explorar/i }).click();
+    await expect(page.getByText(/VALA POS · Explorar/i)).toBeVisible();
 
-    // Push Nested Level 2 Sheet ("Terminales Smart POS Newland")
-    await page.getByRole("button", { name: /Terminales Smart POS Newland/i }).click();
-    await expect(page.getByRole("button", { name: /Volver/i })).toBeVisible();
-    await expect(page.getByText(/Newland N950K/i).first()).toBeVisible();
+    // Switch inline sub-tab inside upward card ("Tu comercio")
+    await page.getByRole("tab", { name: /Tu comercio/i }).click();
+    await expect(page.getByText(/Bodegas, Víveres y Kioscos/i).first()).toBeVisible();
 
-    // Pop Level 2 -> back to Level 1 -> Close
-    await page.getByRole("button", { name: /Volver/i }).click();
-    await page.getByRole("button", { name: /Cerrar panel de navegación/i }).click();
+    // Tap POS directly on the live dock underneath -> card switches seamlessly to Newland models
+    await mobileBar.getByRole("tab", { name: /^POS$/i }).click();
+    await expect(page.getByText(/Smart POS Newland · 3 Modelos/i)).toBeVisible();
+    await page.getByRole("tab", { name: /N950K/i }).click();
+    await expect(page.getByRole("button", { name: /Solicitar N950K/i })).toBeVisible();
+
+    // Close upward glass card
+    await page.getByRole("button", { name: /Cerrar tarjeta de navegación/i }).click();
 
     verifiedFlows.push(
       "Desktop Glass Sidebar: morphing colapsado ↔ expandido, árbol Newland y sub-vista interna Canales/BCV",
-      "Mobile Tab Bar + Bottom Sheets anidados: nivel 1 Explorar → nivel 2 Smart POS Newland → Volver",
+      "Mobile Liquid Glass Dock: orbe flotante con socket SVG, tarjeta glass hacia arriba (Explorar ↔ POS) y cierre limpio",
     );
   });
 });

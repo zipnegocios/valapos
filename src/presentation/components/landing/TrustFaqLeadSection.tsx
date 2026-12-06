@@ -57,23 +57,23 @@ export function TrustFaqLeadSection({
       aria-labelledby="trust-faq-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Backing Banner — Solutions Systems 2526 C.A */}
-        <div className="vala-card flex flex-col items-start justify-between gap-5 rounded-[2rem] p-6 sm:flex-row sm:items-center sm:p-8">
+        {/* Backing Banner — Solutions Systems 2526 C.A (Dark Frosted Glass) */}
+        <div className="vala-glass-surface flex flex-col items-start justify-between gap-5 rounded-[2rem] p-6 text-white sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-4">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)]">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#7C3AED]/35 text-[var(--vala-cyan-bright)] ring-1 ring-[#C4B5FD]/30">
               <ShieldCheck className="h-6 w-6" />
             </span>
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#C4B5FD]">
                 Respaldo tecnológico y acompañamiento local
               </p>
               <h2
                 id="trust-faq-heading"
-                className="mt-1 text-xl font-extrabold text-[var(--vala-indigo)] sm:text-2xl"
+                className="mt-1 text-xl font-extrabold text-white sm:text-2xl"
               >
                 Desarrollado y respaldado por {companyLegalName}
               </h2>
-              <p className="mt-1 text-sm text-[var(--vala-muted)]">
+              <p className="mt-1 text-sm text-white/78">
                 Equipo venezolano enfocado en herramientas prácticas, claras y confiables para el comercio diario.
               </p>
             </div>
@@ -90,26 +90,26 @@ export function TrustFaqLeadSection({
         {/* Real Verified Testimonials Block (NEVER invented — renders published DB items only) */}
         {testimonials.length > 0 && (
           <div className="mt-12">
-            <h3 className="text-xl font-extrabold text-[var(--vala-indigo)] sm:text-2xl">
+            <h3 className="text-xl font-extrabold text-white sm:text-2xl">
               Experiencias de comercios verificados
             </h3>
             <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
               {testimonials.map((t) => (
                 <blockquote
                   key={t.id}
-                  className="vala-card flex flex-col justify-between rounded-2xl p-5"
+                  className="vala-glass-surface flex flex-col justify-between rounded-2xl p-5 text-white"
                 >
                   <div>
-                    <Quote className="h-6 w-6 text-[var(--vala-cyan)]" />
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--vala-ink)]">
+                    <Quote className="h-6 w-6 text-[var(--vala-cyan-bright)]" />
+                    <p className="mt-3 text-sm leading-relaxed text-white/85">
                       &ldquo;{t.quote}&rdquo;
                     </p>
                   </div>
-                  <footer className="mt-4 border-t border-[var(--vala-indigo)]/10 pt-3">
-                    <p className="text-sm font-extrabold text-[var(--vala-indigo)]">
+                  <footer className="mt-4 border-t border-white/12 pt-3">
+                    <p className="text-sm font-extrabold text-white">
                       {t.authorName}
                     </p>
-                    <p className="text-xs text-[var(--vala-muted)]">
+                    <p className="text-xs text-white/70">
                       {t.businessName} · {t.city}
                     </p>
                   </footer>
@@ -126,10 +126,10 @@ export function TrustFaqLeadSection({
         >
           {/* Left: FAQ Accordion */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#C4B5FD]">
               Preguntas frecuentes
             </p>
-            <h3 className="mt-2.5 text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
+            <h3 className="mt-2.5 text-2xl font-extrabold text-white sm:text-3xl">
               Respuestas claras antes de dar el paso
             </h3>
 
@@ -139,23 +139,23 @@ export function TrustFaqLeadSection({
                 return (
                   <div
                     key={item.q}
-                    className="overflow-hidden rounded-2xl border border-[var(--vala-indigo)]/10 bg-white shadow-xs"
+                    className="vala-glass-surface overflow-hidden rounded-2xl text-white"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="flex min-h-[54px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-extrabold text-[var(--vala-indigo)] sm:text-base"
+                      className="flex min-h-[54px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-extrabold text-white sm:text-base"
                     >
                       <span>{item.q}</span>
                       <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-[var(--vala-violet)] transition-transform duration-200 ${
+                        className={`h-5 w-5 shrink-0 text-[#C4B5FD] transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="border-t border-[var(--vala-indigo)]/8 px-5 py-4 text-sm leading-relaxed text-[var(--vala-muted)]">
+                      <div className="border-t border-white/12 px-5 py-4 text-sm leading-relaxed text-white/80">
                         {item.a}
                       </div>
                     )}
@@ -167,7 +167,7 @@ export function TrustFaqLeadSection({
 
           {/* Right: Interactive Multi-Step Acquisition Wizard + Direct WhatsApp */}
           <div className="lg:col-span-6">
-            <div className="rounded-[2.15rem] bg-gradient-to-br from-[var(--vala-indigo)] via-[#23125A] to-[#121D3D] p-3 shadow-[0_28px_70px_-24px_rgba(27,14,68,0.45)] sm:p-4">
+            <div className="vala-glass-surface rounded-[2.15rem] border-[#C4B5FD]/25 p-3 sm:p-4">
               <div className="mb-3 px-2 pt-1 text-white">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
                   Solicitud rápida · 30 segundos
@@ -188,7 +188,7 @@ export function TrustFaqLeadSection({
                   href={directWaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white/10 px-3.5 font-extrabold text-[var(--vala-cyan-bright)] transition-colors hover:bg-white/18"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/14 bg-white/8 px-3.5 font-extrabold text-[var(--vala-cyan-bright)] transition-colors hover:bg-white/14"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                   Ir directo a WhatsApp

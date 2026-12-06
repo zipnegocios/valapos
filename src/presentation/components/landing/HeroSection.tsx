@@ -85,39 +85,39 @@ export function HeroSection({
       id="hero"
       className="relative overflow-hidden pb-14 pt-6 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-14"
     >
-      {/* Zero-cost CSS radial-gradient halos */}
+      {/* Luminous VALA purple & cyan radial halos */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-12%] h-[420px] w-[420px] rounded-full lg:h-[560px] lg:w-[560px]"
+        className="pointer-events-none absolute -top-24 right-[-10%] h-[440px] w-[440px] rounded-full lg:h-[580px] lg:w-[580px]"
         style={{
           background:
-            "radial-gradient(circle, oklch(0.5054 0.2552 288.49 / 0.14) 0%, transparent 68%)",
+            "radial-gradient(circle, rgba(139, 92, 246, 0.32) 0%, transparent 68%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-10%] h-[320px] w-[320px] rounded-full"
+        className="pointer-events-none absolute bottom-0 left-[-10%] h-[340px] w-[340px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, oklch(0.7148 0.1257 215.22 / 0.16) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%)",
         }}
       />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Copy Column — Direct Venezuelan 360° narrative */}
+        {/* Left Copy Column — Direct Venezuelan 360° narrative on Dark Frosted Glass canvas */}
         <div className="lg:col-span-6">
-          <h1 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--vala-indigo)] sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
             Tu negocio en orden{" "}
-            <span className="bg-gradient-to-r from-[var(--vala-violet)] via-[var(--vala-indigo)] to-[var(--vala-cyan)] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#C4B5FD] via-[#A78BFA] to-[var(--vala-cyan-bright)] bg-clip-text text-transparent">
               sin lápiz ni papel
             </span>
             , en tu Smart POS o en tu teléfono.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--vala-muted)] sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
             Una solución 360° de bolsillo para comercios en Venezuela: cobra en{" "}
-            <strong className="font-semibold text-[var(--vala-indigo)]">USD y bolívares</strong> con tasa BCV al día, valida{" "}
-            <strong className="font-semibold text-[var(--vala-indigo)]">Pago Móvil automáticamente</strong> con los bancos asociados y lleva tu inventario, gastos, fiados y cierre de caja en un solo sitio.
+            <strong className="font-semibold text-white">USD y bolívares</strong> con tasa BCV al día, valida{" "}
+            <strong className="font-semibold text-white">Pago Móvil automáticamente</strong> con los bancos asociados y lleva tu inventario, gastos, fiados y cierre de caja en un solo sitio.
           </p>
 
           {/* Dual CRO CTAs + Quick Direct WhatsApp */}
@@ -134,9 +134,9 @@ export function HeroSection({
 
             <Link
               href="/simulador"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--vala-indigo)]/15 bg-white px-5 text-base font-bold text-[var(--vala-indigo)] shadow-sm transition-colors hover:border-[var(--vala-violet)]/40 hover:bg-[var(--vala-violet)]/5"
+              className="vala-glass-surface inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-base font-bold text-white transition-colors hover:border-[#C4B5FD]/45 hover:bg-white/12"
             >
-              <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-violet)]" />
+              <SmartPosDeviceIcon className="h-4 w-4 text-[#C4B5FD]" />
               Solicitar demo Smart POS
             </Link>
           </div>
@@ -146,25 +146,25 @@ export function HeroSection({
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[var(--vala-indigo)]/85 underline-offset-4 hover:text-[var(--vala-violet)] hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-white/85 underline-offset-4 hover:text-[var(--vala-cyan-bright)] hover:underline"
             >
-              <WhatsAppIcon className="h-4 w-4 text-[#15803D]" />
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
               ¿Prefieres escribir directo? Habla ahora por WhatsApp
             </a>
           </div>
 
           {/* Grounded Trust & Capability Micro-bar */}
-          <div className="mt-7 grid grid-cols-1 gap-2.5 border-t border-[var(--vala-indigo)]/10 pt-5 text-sm text-[var(--vala-ink)]/85 sm:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-2.5 border-t border-white/12 pt-5 text-sm text-white/85 sm:grid-cols-3">
             <div className="flex items-center gap-2">
-              <Smartphone className="h-4 w-4 shrink-0 text-[var(--vala-violet)]" />
+              <Smartphone className="h-4 w-4 shrink-0 text-[#C4B5FD]" />
               <span className="font-medium">Smart POS o tu Android</span>
             </div>
             <div className="flex items-center gap-2">
-              <Wifi className="h-4 w-4 shrink-0 text-[var(--vala-cyan)]" />
+              <Wifi className="h-4 w-4 shrink-0 text-[var(--vala-cyan-bright)]" />
               <span className="font-medium">Bancos asociados</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--vala-indigo)]" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#C4B5FD]" />
               <span className="font-medium">Solutions Systems 2526 C.A</span>
             </div>
           </div>
@@ -229,10 +229,10 @@ export function HeroSection({
                 <div className="relative flex h-[370px] w-1/2 items-center justify-center px-4 py-3 sm:h-[440px]">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute h-72 w-72 rounded-full"
+                    className="pointer-events-none absolute h-80 w-80 rounded-full"
                     style={{
                       background:
-                        "radial-gradient(circle, oklch(0.5054 0.2552 288.49 / 0.16) 0%, transparent 70%)",
+                        "radial-gradient(circle, rgba(139, 92, 246, 0.36) 0%, transparent 70%)",
                     }}
                   />
                   <div
@@ -266,10 +266,10 @@ export function HeroSection({
                 <div className="relative flex h-[370px] w-1/2 items-center justify-center px-2 py-3 sm:h-[440px] sm:px-4">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute h-72 w-72 rounded-full"
+                    className="pointer-events-none absolute h-80 w-80 rounded-full"
                     style={{
                       background:
-                        "radial-gradient(circle, oklch(0.7148 0.1257 215.22 / 0.18) 0%, transparent 72%)",
+                        "radial-gradient(circle, rgba(168, 85, 247, 0.32) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 74%)",
                     }}
                   />
                   <div
@@ -312,16 +312,16 @@ export function HeroSection({
                 transition: "transform 180ms ease-out",
               }}
             >
-              <div className="vala-glass-pill animate-vala-float rounded-2xl px-3.5 py-2.5">
+              <div className="vala-glass-pill animate-vala-float rounded-2xl px-3.5 py-2.5 text-white">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--vala-indigo)] text-xs font-extrabold text-[var(--vala-cyan-bright)]">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[#7C3AED] text-xs font-extrabold text-white">
                     BCV
                   </span>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--vala-muted)]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-white/75">
                       Tasa oficial hoy
                     </p>
-                    <p className="tabular-nums-strict text-sm font-extrabold text-[var(--vala-indigo)]">
+                    <p className="tabular-nums-strict text-sm font-extrabold text-white">
                       1 USD = {formatBs(bcvRate)}
                     </p>
                   </div>
@@ -337,21 +337,21 @@ export function HeroSection({
                 transition: "transform 180ms ease-out",
               }}
             >
-              <div className="vala-glass-pill animate-vala-float-delayed rounded-2xl px-3.5 py-2.5">
+              <div className="vala-glass-pill animate-vala-float-delayed rounded-2xl px-3.5 py-2.5 text-white">
                 <div className="flex items-center justify-between gap-2.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Pago Móvil OK
                   </span>
-                  <span className="text-[11px] font-semibold text-[var(--vala-muted)]">
+                  <span className="text-[11px] font-semibold text-white/75">
                     Stock -1
                   </span>
                 </div>
                 <div className="mt-1 flex items-baseline justify-between gap-3">
-                  <span className="tabular-nums-strict text-base font-extrabold text-[var(--vala-indigo)]">
+                  <span className="tabular-nums-strict text-base font-extrabold text-white">
                     {formatUsd(sampleUsd)}
                   </span>
-                  <span className="tabular-nums-strict text-xs font-bold text-[var(--vala-violet)]">
+                  <span className="tabular-nums-strict text-xs font-bold text-[var(--vala-cyan-bright)]">
                     {formatBs(sampleBs)}
                   </span>
                 </div>

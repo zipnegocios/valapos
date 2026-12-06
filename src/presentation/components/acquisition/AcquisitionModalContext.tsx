@@ -78,14 +78,14 @@ export function AcquisitionModalProvider({
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0F0729]/75 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#060214]/78 p-3 backdrop-blur-md sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="acquisition-modal-title"
           onClick={closeAcquisitionModal}
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-[2rem] border border-white/20 bg-[var(--vala-indigo)] p-3 shadow-2xl sm:p-4"
+            className="vala-dock-popover relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-[2rem] p-3 sm:p-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between px-2 pt-1 text-white">
