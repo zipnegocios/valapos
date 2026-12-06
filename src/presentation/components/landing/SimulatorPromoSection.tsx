@@ -26,7 +26,7 @@ export function SimulatorPromoSection({
   return (
     <section className="py-14 sm:py-20" aria-labelledby="simulator-promo-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="vala-glass-surface relative overflow-hidden rounded-[2.25rem] border-[#C4B5FD]/25 px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14">
+        <div className="vala-liquid-glass relative overflow-hidden rounded-[2.25rem] px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14">
           {/* Zero-cost CSS radial glows */}
           <div
             aria-hidden="true"
@@ -84,7 +84,7 @@ export function SimulatorPromoSection({
                   className="vala-btn-cyan inline-flex min-h-[54px] items-center gap-2.5 rounded-2xl px-7 text-base font-extrabold"
                 >
                   <DemoLockIcon className="h-4 w-4" />
-                  Solicitar acceso a la demo
+                  Solicitar demostración
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

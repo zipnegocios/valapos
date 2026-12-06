@@ -229,7 +229,7 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     await page.goto("/", { waitUntil: "networkidle" });
 
     // Open modal from Hero CTA
-    await page.getByRole("button", { name: /Empezar solicitud guiada/i }).first().click();
+    await page.getByRole("button", { name: /Formalizar solicitud/i }).first().click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
@@ -298,21 +298,22 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     await expect(sidebar.getByPlaceholder(/Ir a sección o modelo/i)).toBeVisible();
     await expect(sidebar.getByRole("button", { name: /Newland N950S/i })).toBeVisible();
 
-    // Drill down into Channels & BCV sub-view inside the same glass sidebar
-    await sidebar.getByRole("button", { name: /Canales y Tasa BCV/i }).click();
-    await expect(sidebar.getByText(/Tasa de referencia BCV hoy/i)).toBeVisible();
+    // Drill down into Channels & Demo sub-view inside the same glass sidebar
+    await sidebar.getByRole("button", { name: /Canales y Demostración/i }).click();
+    await expect(sidebar.getByText(/Atención comercial directa/i)).toBeVisible();
     await sidebar.getByRole("button", { name: /Volver al menú principal/i }).click();
     await sidebar.getByRole("button", { name: /Colapsar menú de navegación/i }).click();
 
-    // 2. Mobile Liquid Glass Dock (Floating Orb + Upward-Expanding Frosted Glass Cards)
+    // 2. Mobile 4-Tab Liquid Glass Dock (Inicio, Explorar, POS, Contacto — orb + upward glass cards)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
 
     const mobileBar = page.getByRole("navigation", { name: /Barra inferior móvil VALA POS/i });
     await expect(mobileBar).toBeVisible();
+    await expect(mobileBar.getByRole("tab")).toHaveCount(4);
 
     // Tap Explorar -> upward glass popover card opens above dock
-    await mobileBar.getByRole("tab", { name: /Explorar/i }).click();
+    await mobileBar.getByRole("tab", { name: "Explorar", exact: true }).click();
     const exploreCard = page.getByRole("dialog", {
       name: /Explorar secciones y comercios VALA POS/i,
     });
@@ -331,12 +332,21 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     await posCard.getByRole("tab", { name: "N950K", exact: true }).click();
     await expect(posCard.getByRole("button", { name: /Solicitar N950K/i })).toBeVisible();
 
+    // Tap Contacto -> Formalizar solicitud + Solicitar demostración + WhatsApp (sin BCV)
+    await mobileBar.getByRole("tab", { name: "Contacto", exact: true }).click();
+    const contactCard = page.getByRole("dialog", {
+      name: /Contacto, solicitud y demostración/i,
+    });
+    await expect(contactCard.getByRole("button", { name: /Formalizar solicitud/i })).toBeVisible();
+    await expect(contactCard.getByRole("link", { name: /Solicitar demostración/i })).toBeVisible();
+    await expect(contactCard.getByText(/BCV/i)).toHaveCount(0);
+
     // Close upward glass card
-    await posCard.getByRole("button", { name: /Cerrar tarjeta de navegación/i }).click();
+    await contactCard.getByRole("button", { name: /Cerrar tarjeta de navegación/i }).click();
 
     verifiedFlows.push(
-      "Desktop Glass Sidebar: morphing colapsado ↔ expandido, árbol Newland y sub-vista interna Canales/BCV",
-      "Mobile Liquid Glass Dock: orbe flotante con socket SVG, tarjeta glass hacia arriba (Explorar ↔ POS) y cierre limpio",
+      "Desktop Liquid Glass Sidebar: orbe vertical + muesca SVG, morphing colapsado ↔ expandido y sub-vista Contacto",
+      "Mobile Liquid Glass Dock (4 tabs): muesca SVG exacta, tarjetas glass hacia arriba (Explorar ↔ POS ↔ Contacto sin BCV)",
     );
   });
 });

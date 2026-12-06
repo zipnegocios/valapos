@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { buildWhatsappUrl, formatBs } from "@/domain/services/currency";
+import { buildWhatsappUrl } from "@/domain/services/currency";
 import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import {
   VALA_NAV_BUSINESS_SECTORS,
@@ -28,7 +28,7 @@ import {
   WhatsAppIcon,
 } from "@/presentation/components/shared/ValaIcons";
 
-type DockTabId = "inicio" | "explorar" | "empezar" | "pos" | "contacto";
+type DockTabId = "inicio" | "explorar" | "pos" | "contacto";
 
 interface DockTabConfig {
   id: DockTabId;
@@ -54,18 +54,11 @@ const DOCK_TABS: DockTabConfig[] = [
     glowRgba: "rgba(168, 85, 247, 0.58)",
   },
   {
-    id: "empezar",
-    label: "Empezar",
-    tone: "#22D3EE",
-    orbText: "#090418",
-    glowRgba: "rgba(34, 211, 238, 0.6)",
-  },
-  {
     id: "pos",
     label: "POS",
-    tone: "#7C3AED",
-    orbText: "#ffffff",
-    glowRgba: "rgba(124, 58, 237, 0.58)",
+    tone: "#22D3EE",
+    orbText: "#090418",
+    glowRgba: "rgba(34, 211, 238, 0.58)",
   },
   {
     id: "contacto",
@@ -77,24 +70,36 @@ const DOCK_TABS: DockTabConfig[] = [
 ];
 
 const DOCK_HEIGHT = 66;
-const DOCK_RADIUS = 24;
+const DOCK_RADIUS = 18;
+const DOCK_PAD_X = 16;
 
+function getSlotX(idx: number, width: number): number {
+  const usable = Math.max(160, width - DOCK_PAD_X * 2);
+  return DOCK_PAD_X + ((idx + 0.5) / DOCK_TABS.length) * usable;
+}
+
+/**
+ * Exact liquid socket path — notch center matches orbX 1:1 on ALL 4 tabs
+ * (including Inicio and Contacto) with zero edge clamping distortion.
+ */
 function buildLiquidSocketPath(w: number, h: number, cx: number, lean: number): string {
   const safeW = Math.max(240, w);
   const r = DOCK_RADIUS;
-  const half = 42;
-  const depth = 25;
-  const clampedCx = Math.max(r + half + 2, Math.min(safeW - r - half - 2, cx));
-  const left = clampedCx - half + lean * 5;
-  const right = clampedCx + half + lean * 5;
-  const ls = Math.max(r + 2, left);
-  const rs = Math.min(safeW - r - 2, right);
+  const half = 34;
+  const depth = 23;
+  const minCx = r + half + 1;
+  const maxCx = safeW - r - half - 1;
+  const clampedCx = Math.max(minCx, Math.min(maxCx, cx));
+  const left = clampedCx - half + lean * 4;
+  const right = clampedCx + half + lean * 4;
+  const ls = Math.max(r + 1, left);
+  const rs = Math.min(safeW - r - 1, right);
 
   return [
     `M ${r},0`,
     `L ${ls.toFixed(1)},0`,
-    `C ${(ls + 15).toFixed(1)},0 ${(clampedCx - 25).toFixed(1)},${depth} ${clampedCx.toFixed(1)},${depth}`,
-    `C ${(clampedCx + 25).toFixed(1)},${depth} ${(rs - 15).toFixed(1)},0 ${rs.toFixed(1)},0`,
+    `C ${(ls + 12).toFixed(1)},0 ${(clampedCx - 21).toFixed(1)},${depth} ${clampedCx.toFixed(1)},${depth}`,
+    `C ${(clampedCx + 21).toFixed(1)},${depth} ${(rs - 12).toFixed(1)},0 ${rs.toFixed(1)},0`,
     `L ${(safeW - r).toFixed(1)},0`,
     `A ${r},${r} 0 0 1 ${safeW},${r}`,
     `L ${safeW},${h - r}`,
@@ -113,8 +118,6 @@ function TabIcon({ id, className }: { id: DockTabId; className?: string }) {
       return <Home className={className} />;
     case "explorar":
       return <Compass className={className} />;
-    case "empezar":
-      return <ValaBoltIcon className={className} />;
     case "pos":
       return <SmartPosDeviceIcon className={className} />;
     case "contacto":
@@ -124,7 +127,6 @@ function TabIcon({ id, className }: { id: DockTabId; className?: string }) {
 
 export function MobileGlassNav({
   activeSection,
-  bcvRate,
   whatsappNumber,
   whatsappMessage,
 }: {
@@ -143,20 +145,20 @@ export function MobileGlassNav({
   const [selectedPosIdx, setSelectedPosIdx] = useState(0);
 
   // Spring physics state for the floating orb & liquid SVG socket
-  const orbXRef = useRef<number>(356 * 0.1);
+  const orbXRef = useRef<number>(getSlotX(0, 356));
   const velocityRef = useRef<number>(0);
   const pointerDownRef = useRef<boolean>(false);
   const pointerStartXRef = useRef<number>(0);
   const draggingRef = useRef<boolean>(false);
   const dragMovedRef = useRef<boolean>(false);
-  const [orbRender, setOrbRender] = useState({ x: 356 * 0.1, lean: 0 });
+  const [orbRender, setOrbRender] = useState({ x: getSlotX(0, 356), lean: 0 });
 
   const waHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
   const activeTab = DOCK_TABS[activeIndex] ?? DOCK_TABS[0];
   const selectedModel = VALA_NAV_HARDWARE_MODELS[selectedPosIdx] ?? VALA_NAV_HARDWARE_MODELS[0];
 
   const getSlotCenterX = useCallback(
-    (idx: number, width = dockWidth) => ((idx + 0.5) / DOCK_TABS.length) * width,
+    (idx: number, width = dockWidth) => getSlotX(idx, width),
     [dockWidth],
   );
 
@@ -170,7 +172,7 @@ export function MobileGlassNav({
       if (nextW > 200) {
         setDockWidth(nextW);
         if (!draggingRef.current) {
-          const cx = ((activeIndex + 0.5) / DOCK_TABS.length) * nextW;
+          const cx = getSlotX(activeIndex, nextW);
           orbXRef.current = cx;
           setOrbRender({ x: cx, lean: 0 });
         }
@@ -187,7 +189,7 @@ export function MobileGlassNav({
   useEffect(() => {
     if (openCardTab !== null || draggingRef.current) return;
     if (activeSection === "hero") setActiveIndex(0);
-    else if (activeSection === "hardware") setActiveIndex(3);
+    else if (activeSection === "hardware") setActiveIndex(2);
   }, [activeSection, openCardTab]);
 
   // Spring physics loop for orb glide & SVG curved notch morphing
@@ -265,11 +267,10 @@ export function MobileGlassNav({
       return;
     }
 
-    // Tapping an already open upward card collapses it cleanly
     setOpenCardTab((cur) => (cur === tabId ? null : tabId));
   };
 
-  // Dragging the orb horizontally across the dock (only captures pointer after >8px drag so taps never get swallowed)
+  // Dragging the orb horizontally across the dock (captures only after >8px drag)
   const handleDockPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dockRef.current) return;
     pointerDownRef.current = true;
@@ -292,16 +293,17 @@ export function MobileGlassNav({
     }
 
     const rect = dockRef.current.getBoundingClientRect();
-    const relX = Math.max(24, Math.min(rect.width - 24, e.clientX - rect.left));
+    const minX = getSlotX(0, rect.width);
+    const maxX = getSlotX(DOCK_TABS.length - 1, rect.width);
+    const relX = Math.max(minX, Math.min(maxX, e.clientX - rect.left));
     const delta = relX - orbXRef.current;
     const lean = Math.max(-1, Math.min(1, delta / 18));
     orbXRef.current = relX;
     setOrbRender({ x: relX, lean });
 
-    const hoveredIdx = Math.max(
-      0,
-      Math.min(DOCK_TABS.length - 1, Math.floor((relX / rect.width) * DOCK_TABS.length)),
-    );
+    const usable = Math.max(160, rect.width - DOCK_PAD_X * 2);
+    const norm = Math.max(0, Math.min(0.999, (relX - DOCK_PAD_X) / usable));
+    const hoveredIdx = Math.floor(norm * DOCK_TABS.length);
     if (hoveredIdx !== activeIndex) {
       setActiveIndex(hoveredIdx);
       const nextTab = DOCK_TABS[hoveredIdx];
@@ -325,7 +327,6 @@ export function MobileGlassNav({
         // ignore if already released
       }
       handleSelectTab(activeIndex, true);
-      // Reset drag flag on next frame so subsequent taps work immediately
       window.requestAnimationFrame(() => {
         dragMovedRef.current = false;
       });
@@ -336,7 +337,7 @@ export function MobileGlassNav({
 
   return (
     <>
-      {/* 1. Minimal Dark Frosted Top Brand Strip (Mobile only) */}
+      {/* 1. Minimal Light-Zinc Frosted Top Brand Strip (Mobile only) */}
       <header className="vala-liquid-glass-light sticky top-0 z-30 md:hidden">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
           <a
@@ -348,22 +349,17 @@ export function MobileGlassNav({
             aria-label="VALA POS — Inicio"
             className="inline-flex min-h-[44px] items-center"
           >
-            <ValaLogo variant="light" />
+            <ValaLogo variant="dark" />
           </a>
 
-          <div className="flex items-center gap-2.5">
-            <span className="tabular-nums-strict text-[11px] font-bold text-[#C4B5FD]">
-              BCV {formatBs(bcvRate)}
-            </span>
-            <button
-              type="button"
-              onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
-              className="vala-btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold"
-            >
-              <ValaBoltIcon className="h-3.5 w-3.5 text-[var(--vala-cyan-bright)]" />
-              Empezar
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
+            className="vala-btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
+          >
+            <ValaBoltIcon className="h-3.5 w-3.5 text-[var(--vala-cyan-bright)]" />
+            Formalizar solicitud
+          </button>
         </div>
       </header>
 
@@ -372,11 +368,11 @@ export function MobileGlassNav({
         <div
           aria-hidden="true"
           onClick={() => setOpenCardTab(null)}
-          className="fixed inset-0 z-30 bg-[#050210]/45 backdrop-blur-[2px] md:hidden"
+          className="fixed inset-0 z-30 bg-[#0F0729]/30 backdrop-blur-[2px] md:hidden"
         />
       )}
 
-      {/* 2. Floating Liquid Glass Dock + Upward-Sliding Frosted Glass Popover Card (Mobile only) */}
+      {/* 2. Floating Dark Liquid Glass Dock + Upward-Sliding Frosted Glass Popover Card (Mobile only) */}
       <div className="vala-mobile-tabbar-safe fixed inset-x-3 z-40 mx-auto max-w-[420px] md:hidden">
         {/* UPWARD FROSTED GLASS CARD ANCHORED DIRECTLY ABOVE THE DOCK */}
         {openCardTab && (
@@ -386,11 +382,9 @@ export function MobileGlassNav({
             aria-label={
               openCardTab === "explorar"
                 ? "Explorar secciones y comercios VALA POS"
-                : openCardTab === "empezar"
-                  ? "Empezar solicitud guiada VALA POS"
-                  : openCardTab === "pos"
-                    ? "Terminales Smart POS Newland"
-                    : "Canales de contacto, BCV y Demo"
+                : openCardTab === "pos"
+                  ? "Terminales Smart POS Newland"
+                  : "Contacto, solicitud y demostración"
             }
             className="vala-dock-popover animate-vala-sheet-up relative mb-6 overflow-hidden rounded-[26px] p-4 text-white"
           >
@@ -415,11 +409,9 @@ export function MobileGlassNav({
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/85">
                   {openCardTab === "explorar"
                     ? "VALA POS · Explorar"
-                    : openCardTab === "empezar"
-                      ? "VALA POS · Solicitud rápida"
-                      : openCardTab === "pos"
-                        ? "Smart POS Newland · 3 Modelos"
-                        : "Canales · Tasa BCV"}
+                    : openCardTab === "pos"
+                      ? "Smart POS Newland · 3 Modelos"
+                      : "VALA POS · Contacto"}
                 </p>
               </div>
               <button
@@ -518,35 +510,7 @@ export function MobileGlassNav({
               </div>
             )}
 
-            {/* UPWARD CARD 2: EMPEZAR */}
-            {openCardTab === "empezar" && (
-              <div className="relative mt-3 space-y-2.5">
-                <p className="text-xs leading-relaxed text-white/80">
-                  Responde 3 preguntas rápidas para elegir entre Smart POS con tu banco asociado o instalación en tu teléfono/tablet Android.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenCardTab(null);
-                    modal?.openAcquisitionModal({ source: "web_landing" });
-                  }}
-                  className="vala-btn-cyan flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-extrabold"
-                >
-                  <ValaBoltIcon className="h-4 w-4" />
-                  Empezar solicitud guiada
-                </button>
-                <Link
-                  href="/simulador"
-                  onClick={() => setOpenCardTab(null)}
-                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/8 px-4 text-xs font-bold text-white"
-                >
-                  <DemoLockIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
-                  Solicitar demo privada Smart POS
-                </Link>
-              </div>
-            )}
-
-            {/* UPWARD CARD 3: SMART POS NEWLAND (inline model tabs like Prompts card) */}
+            {/* UPWARD CARD 2: SMART POS NEWLAND */}
             {openCardTab === "pos" && (
               <div className="relative mt-3 space-y-3">
                 <div
@@ -563,7 +527,7 @@ export function MobileGlassNav({
                       onClick={() => setSelectedPosIdx(idx)}
                       className={`min-h-[40px] rounded-lg text-xs font-extrabold transition-all ${
                         selectedPosIdx === idx
-                          ? "bg-[#7C3AED] text-white shadow-sm"
+                          ? "bg-[var(--vala-cyan)] text-[#090418] shadow-sm"
                           : "text-white/75"
                       }`}
                     >
@@ -605,17 +569,29 @@ export function MobileGlassNav({
               </div>
             )}
 
-            {/* UPWARD CARD 4: CONTACTO, BCV & DEMO */}
+            {/* UPWARD CARD 3: CONTACTO (Formalizar solicitud + Solicitar demostración + WhatsApp — sin BCV) */}
             {openCardTab === "contacto" && (
               <div className="relative mt-3 space-y-2.5">
-                <div className="flex items-center justify-between rounded-2xl border border-white/12 bg-white/6 px-3.5 py-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-white/70">
-                    Tasa oficial BCV
-                  </span>
-                  <span className="tabular-nums-strict text-sm font-extrabold text-[var(--vala-cyan-bright)]">
-                    1 USD = {formatBs(bcvRate)}
-                  </span>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenCardTab(null);
+                    modal?.openAcquisitionModal({ source: "web_landing" });
+                  }}
+                  className="vala-btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-extrabold"
+                >
+                  <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                  Formalizar solicitud
+                </button>
+
+                <Link
+                  href="/simulador"
+                  onClick={() => setOpenCardTab(null)}
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-white/16 bg-white/10 px-4 text-sm font-bold text-white transition-colors hover:bg-white/16"
+                >
+                  <DemoLockIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                  Solicitar demostración
+                </Link>
 
                 <a
                   href={waHref}
@@ -626,21 +602,12 @@ export function MobileGlassNav({
                   <WhatsAppIcon className="h-5 w-5" />
                   Escribir ahora por WhatsApp
                 </a>
-
-                <Link
-                  href="/simulador"
-                  onClick={() => setOpenCardTab(null)}
-                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-white/16 bg-white/8 px-4 text-xs font-bold text-white"
-                >
-                  <DemoLockIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
-                  Solicitar demo privada Smart POS
-                </Link>
               </div>
             )}
           </div>
         )}
 
-        {/* LIQUID GLASS DOCK WITH FLOATING LUMINOUS ORB + DYNAMIC SVG SOCKET */}
+        {/* LIQUID GLASS DOCK WITH FLOATING LUMINOUS ORB + EXACT DYNAMIC SVG SOCKET */}
         <nav
           aria-label="Barra inferior móvil VALA POS"
           className="relative select-none"
@@ -648,7 +615,7 @@ export function MobileGlassNav({
           {/* Ambient dynamic glow ring behind the dock */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-2 -bottom-2 -top-4 rounded-full opacity-55 blur-2xl transition-colors duration-300"
+            className="pointer-events-none absolute -inset-x-2 -bottom-2 -top-4 rounded-full opacity-50 blur-2xl transition-colors duration-300"
             style={{
               background: `radial-gradient(circle at ${orbRender.x}px 40%, ${activeTab.glowRgba} 0%, rgba(124, 58, 237, 0.22) 55%, transparent 80%)`,
             }}
@@ -670,7 +637,7 @@ export function MobileGlassNav({
               style={{
                 clipPath: `path('${dockPath}')`,
                 background:
-                  "linear-gradient(180deg, rgba(28, 15, 70, 0.86) 0%, rgba(13, 7, 36, 0.94) 100%)",
+                  "linear-gradient(180deg, rgba(28, 15, 70, 0.88) 0%, rgba(13, 7, 36, 0.95) 100%)",
               }}
             />
 
@@ -684,9 +651,9 @@ export function MobileGlassNav({
             >
               <defs>
                 <linearGradient id="vala-dock-rim" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(255,255,255,0.42)" />
-                  <stop offset="55%" stopColor="rgba(196,181,253,0.18)" />
-                  <stop offset="100%" stopColor="rgba(255,255,255,0.08)" />
+                  <stop offset="0%" stopColor="rgba(255,255,255,0.45)" />
+                  <stop offset="55%" stopColor="rgba(196,181,253,0.22)" />
+                  <stop offset="100%" stopColor="rgba(255,255,255,0.1)" />
                 </linearGradient>
               </defs>
               <path
@@ -697,28 +664,29 @@ export function MobileGlassNav({
               />
             </svg>
 
-            {/* Floating Luminous Orb sitting inside the curved socket */}
+            {/* Floating Luminous Orb centered dead-on inside the curved socket */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[-20px] z-20 flex h-[48px] w-[48px] items-center justify-center rounded-full border border-white/40 transition-colors duration-200"
+              className="pointer-events-none absolute top-[-19px] z-20 flex h-[46px] w-[46px] items-center justify-center rounded-full border border-white/40 transition-colors duration-200"
               style={{
                 left: 0,
-                transform: `translate3d(${(orbRender.x - 24).toFixed(1)}px, 0, 0) rotate(${(
+                transform: `translate3d(${(orbRender.x - 23).toFixed(1)}px, 0, 0) rotate(${(
                   orbRender.lean * 9
                 ).toFixed(1)}deg)`,
                 background: `radial-gradient(circle at 32% 28%, rgba(255,255,255,0.45) 0%, ${activeTab.tone} 65%)`,
                 color: activeTab.orbText,
-                boxShadow: `0 12px 28px -4px ${activeTab.glowRgba}, 0 0 18px ${activeTab.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.65)`,
+                boxShadow: `0 12px 26px -4px ${activeTab.glowRgba}, 0 0 18px ${activeTab.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.65)`,
               }}
             >
               <TabIcon id={activeTab.id} className="h-5 w-5 stroke-[2.2]" />
             </div>
 
-            {/* 5 Interactive Tab Slots */}
+            {/* 4 Interactive Tab Slots (padded horizontally so first & last notch align 100%) */}
             <div
               role="tablist"
               aria-label="Secciones móviles de VALA POS"
-              className="relative z-10 grid h-full grid-cols-5 items-center"
+              style={{ paddingLeft: `${DOCK_PAD_X}px`, paddingRight: `${DOCK_PAD_X}px` }}
+              className="relative z-10 grid h-full grid-cols-4 items-center"
             >
               {DOCK_TABS.map((tab, idx) => {
                 const isActive = idx === activeIndex;

@@ -10,7 +10,7 @@ export function LandingFooter({
   supportEmail: string;
 }) {
   return (
-    <footer className="border-t border-white/12 bg-[#060312]/80 text-white backdrop-blur-xl">
+    <footer className="border-t border-[var(--vala-indigo)]/10 bg-[var(--vala-indigo)] text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -45,7 +45,7 @@ export function LandingFooter({
               </li>
               <li>
                 <Link href="/simulador" className="inline-flex min-h-[44px] items-center hover:text-[var(--vala-cyan-bright)]">
-                  Solicitar demo en Smart POS
+                  Solicitar demostración
                 </Link>
               </li>
             </ul>

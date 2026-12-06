@@ -65,38 +65,38 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
     <section id="pilares" className="py-16 sm:py-22" aria-labelledby="pillars-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#C4B5FD]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Cómo te alivia el día
           </p>
           <h2
             id="pillars-heading"
-            className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
             Cobra, registra tus gastos y cuadra tu caja sin complicaciones
           </h2>
-          <p className="mt-3 text-base text-white/80">
+          <p className="mt-3 text-base text-[var(--vala-muted)]">
             Prueba aquí mismo las tres piezas clave del día a día: cobro con tasa BCV, registro de gastos y stock, y cierre directo al correo.
           </p>
         </div>
 
-        {/* Live Interactive Dark Frosted Glass Bento Grid */}
+        {/* Live Interactive Light Frosted Glass Bento Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* PILLAR 1 — Cobro ágil multimoneda (5 cols) */}
-          <article className="vala-glass-surface flex flex-col justify-between rounded-[2rem] p-6 text-white lg:col-span-5">
+          <article className="vala-glass-surface flex flex-col justify-between rounded-[2rem] p-6 lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#C4B5FD]">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--vala-indigo)]/10 pb-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
                   01 · Cobro multimoneda
                 </span>
-                <span className="tabular-nums-strict text-xs font-bold text-[var(--vala-cyan-bright)]">
+                <span className="tabular-nums-strict text-xs font-bold text-[var(--vala-violet)]">
                   Tasa ref. {formatBs(bcvRate)}
                 </span>
               </div>
 
-              <h3 className="mt-4 text-2xl font-extrabold text-white">
+              <h3 className="mt-4 text-2xl font-extrabold text-[var(--vala-indigo)]">
                 Conversor USD ↔ Bs y Pago Móvil validado con bancos asociados
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/78">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--vala-muted)]">
                 Cobra en efectivo, transferencias, tarjetas o Pago Móvil mostrando QR y validando automáticamente con los bancos asociados al sistema.
               </p>
 
@@ -105,7 +105,7 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="pillar-amount"
-                    className="text-xs font-bold uppercase tracking-wide text-white/75"
+                    className="text-xs font-bold uppercase tracking-wide text-[var(--vala-muted)]"
                   >
                     {direction === "usd_to_bs" ? "Monto en USD ($)" : "Monto en Bolívares (Bs.)"}
                   </label>
@@ -117,9 +117,9 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                         direction === "usd_to_bs" ? bsValue.toFixed(2) : usdValue.toFixed(2),
                       );
                     }}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 text-xs font-bold text-white transition-colors hover:bg-white/16"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white/85 px-3 text-xs font-bold text-[var(--vala-indigo)] shadow-sm ring-1 ring-[var(--vala-indigo)]/10"
                   >
-                    <ArrowUpDown className="h-3.5 w-3.5 text-[var(--vala-cyan-bright)]" />
+                    <ArrowUpDown className="h-3.5 w-3.5 text-[var(--vala-violet)]" />
                     Invertir
                   </button>
                 </div>
@@ -145,7 +145,7 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                         setDirection("usd_to_bs");
                         setInputAmount(preset.toFixed(2));
                       }}
-                      className="tabular-nums-strict min-h-[44px] rounded-lg border border-white/14 bg-white/8 px-3 text-xs font-bold text-white transition-colors hover:bg-[#7C3AED]/40"
+                      className="tabular-nums-strict min-h-[44px] rounded-lg bg-white/80 px-3 text-xs font-bold text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10 transition-colors hover:bg-[var(--vala-violet)]/12"
                     >
                       {formatUsd(preset)}
                     </button>
@@ -154,17 +154,17 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
 
                 {/* Live Dual Result */}
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
-                  <div className="rounded-xl border border-[#C4B5FD]/25 bg-[#7C3AED]/30 p-3 text-white">
-                    <p className="text-[11px] font-semibold text-white/80">Equivalente USD</p>
+                  <div className="rounded-xl bg-[var(--vala-indigo)] p-3 text-white">
+                    <p className="text-[11px] font-semibold text-white/75">Equivalente USD</p>
                     <p className="tabular-nums-strict mt-0.5 text-lg font-extrabold">
                       {formatUsd(usdValue)}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-white/14 bg-white/8 p-3">
-                    <p className="text-[11px] font-semibold text-white/75">
+                  <div className="rounded-xl bg-white/85 p-3 ring-1 ring-[var(--vala-indigo)]/10">
+                    <p className="text-[11px] font-semibold text-[var(--vala-muted)]">
                       Equivalente Bs
                     </p>
-                    <p className="tabular-nums-strict mt-0.5 text-lg font-extrabold text-[var(--vala-cyan-bright)]">
+                    <p className="tabular-nums-strict mt-0.5 text-lg font-extrabold text-[var(--vala-violet)]">
                       {formatBs(bsValue)}
                     </p>
                   </div>
@@ -174,37 +174,37 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                 <button
                   type="button"
                   onClick={() => setShowQr((s) => !s)}
-                  className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#C4B5FD]/30 bg-white/8 px-4 text-xs font-bold text-white transition-colors hover:bg-white/14"
+                  className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--vala-violet)]/25 bg-white/80 px-4 text-xs font-bold text-[var(--vala-indigo)] transition-colors hover:bg-white"
                 >
-                  <QrCode className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                  <QrCode className="h-4 w-4 text-[var(--vala-violet)]" />
                   {showQr ? "Ocultar vista previa QR" : "Ver QR de Pago Móvil en pantalla"}
                 </button>
 
                 {showQr && (
-                  <div className="animate-vala-pop mt-3 flex items-center gap-3.5 rounded-xl border border-[var(--vala-cyan)]/40 bg-black/30 p-3">
+                  <div className="animate-vala-pop mt-3 flex items-center gap-3.5 rounded-xl border border-[var(--vala-cyan)]/40 bg-white/90 p-3">
                     <div
                       aria-hidden="true"
-                      className="grid h-16 w-16 shrink-0 grid-cols-5 gap-0.5 rounded-lg bg-white p-2"
+                      className="grid h-16 w-16 shrink-0 grid-cols-5 gap-0.5 rounded-lg bg-[var(--vala-indigo)] p-2"
                     >
                       {[1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1].map(
                         (cell, idx) => (
                           <span
                             key={idx}
                             className={`rounded-[1px] ${
-                              cell ? "bg-[#1B0E44]" : "bg-[#7C3AED]/20"
+                              cell ? "bg-white" : "bg-[var(--vala-cyan)]/40"
                             }`}
                           />
                         ),
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-extrabold text-white">
+                      <p className="text-xs font-extrabold text-[var(--vala-indigo)]">
                         QR listo para mostrar al cliente
                       </p>
-                      <p className="tabular-nums-strict mt-0.5 text-xs font-bold text-[var(--vala-cyan-bright)]">
+                      <p className="tabular-nums-strict mt-0.5 text-xs font-bold text-[var(--vala-violet)]">
                         Total: {formatBs(bsValue)}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-white/75">
+                      <p className="mt-0.5 text-[11px] text-[var(--vala-muted)]">
                         Confirmación automática compatible con bancos asociados.
                       </p>
                     </div>
@@ -215,15 +215,15 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
           </article>
 
           {/* PILLAR 2 — Inventario, fiados y gastos en vivo (4 cols) */}
-          <article className="vala-glass-surface flex flex-col justify-between rounded-[2rem] p-6 text-white lg:col-span-4">
+          <article className="vala-glass-surface flex flex-col justify-between rounded-[2rem] p-6 lg:col-span-4">
             <div>
-              <p className="border-b border-white/12 pb-3 text-xs font-extrabold uppercase tracking-wider text-[#C4B5FD]">
+              <p className="border-b border-[var(--vala-indigo)]/10 pb-3 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
                 02 · Stock, fiados y gastos
               </p>
-              <h3 className="mt-4 text-2xl font-extrabold text-white">
+              <h3 className="mt-4 text-2xl font-extrabold text-[var(--vala-indigo)]">
                 Inventario vivo, cuentas fiadas y módulo de registro de gastos
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/78">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--vala-muted)]">
                 Controla stock por almacén, lleva tus cuentas por cobrar (fiados) y clasifica cada gasto con foto del recibo para ver tu ganancia real.
               </p>
 
@@ -232,17 +232,17 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#4C1D95] text-white shadow-md transition-transform duration-200 ${
+                      className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--vala-violet)] to-[var(--vala-indigo)] text-white shadow-md transition-transform duration-200 ${
                         stockPulse ? "scale-90" : "scale-100"
                       }`}
                     >
                       <Box className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-extrabold text-white">
+                      <p className="text-xs font-extrabold text-[var(--vala-indigo)]">
                         Café Molido 500g
                       </p>
-                      <p className="text-[11px] text-white/70">
+                      <p className="text-[11px] text-[var(--vala-muted)]">
                         Almacén Principal · Estante A2
                       </p>
                     </div>
@@ -251,13 +251,13 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                     <span
                       className={`tabular-nums-strict inline-block rounded-xl px-2.5 py-1 text-lg font-extrabold ${
                         stockCount <= 5
-                          ? "bg-amber-400/20 text-amber-200 ring-1 ring-amber-400/40"
-                          : "bg-white/12 text-white ring-1 ring-white/18"
+                          ? "bg-amber-100 text-amber-900"
+                          : "bg-white/85 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10"
                       }`}
                     >
                       {stockCount}
                     </span>
-                    <p className="mt-0.5 text-[10px] font-bold uppercase text-white/70">
+                    <p className="mt-0.5 text-[10px] font-bold uppercase text-[var(--vala-muted)]">
                       {stockCount <= 5 ? "Stock mínimo" : "Disponibles"}
                     </p>
                   </div>
@@ -276,15 +276,15 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                     type="button"
                     onClick={() => setStockCount(14)}
                     aria-label="Restablecer stock de ejemplo"
-                    className="inline-flex min-h-[44px] w-11 items-center justify-center rounded-xl border border-white/16 bg-white/10 text-white hover:bg-white/16"
+                    className="inline-flex min-h-[44px] w-11 items-center justify-center rounded-xl border border-[var(--vala-indigo)]/15 bg-white/85 text-[var(--vala-indigo)]"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>
                 </div>
 
                 {/* Categorized Expense Module Demo */}
-                <div className="mt-3 border-t border-white/12 pt-3">
-                  <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-white/70">
+                <div className="mt-3 border-t border-[var(--vala-indigo)]/10 pt-3">
+                  <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--vala-muted)]">
                     Módulo de registro de gastos
                   </p>
                   <div className="mb-2 flex flex-wrap gap-1">
@@ -298,8 +298,8 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                         }}
                         className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-colors ${
                           selectedExpenseCat === cat && expenseLogged
-                            ? "bg-[#7C3AED] text-white ring-1 ring-[#C4B5FD]/50"
-                            : "bg-white/8 text-white/85 ring-1 ring-white/12 hover:bg-white/15"
+                            ? "bg-[var(--vala-indigo)] text-white"
+                            : "bg-white/80 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10 hover:bg-[var(--vala-violet)]/12"
                         }`}
                       >
                         {cat}
@@ -309,16 +309,16 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                   <button
                     type="button"
                     onClick={() => setExpenseLogged((v) => !v)}
-                    className="flex min-h-[44px] w-full items-center justify-between rounded-xl border border-white/14 bg-white/8 px-3 text-left text-xs font-bold text-white transition-colors hover:bg-white/14"
+                    className="flex min-h-[44px] w-full items-center justify-between rounded-xl bg-white/85 px-3 text-left text-xs font-bold text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10 transition-colors hover:bg-white"
                   >
                     <span className="tabular-nums-strict inline-flex items-center gap-2">
-                      <Receipt className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                      <Receipt className="h-4 w-4 text-[var(--vala-cyan)]" />
                       {expenseLogged
                         ? `Gasto en ${selectedExpenseCat} (${formatUsd(18)}) · Foto OK`
                         : `Registrar gasto en ${selectedExpenseCat} con foto`}
                     </span>
                     {expenseLogged && (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                     )}
                   </button>
                 </div>
@@ -326,8 +326,8 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
             </div>
           </article>
 
-          {/* PILLAR 3 — Cierre de caja y reportes (3 cols) */}
-          <article className="vala-glass-surface flex flex-col justify-between rounded-[2rem] border-[#C4B5FD]/25 p-6 text-white lg:col-span-3">
+          {/* PILLAR 3 — Cierre de caja y reportes (3 cols, Dark Purple Liquid Glass accent) */}
+          <article className="vala-liquid-glass flex flex-col justify-between rounded-[2rem] p-6 text-white lg:col-span-3">
             <div>
               <p className="border-b border-white/12 pb-3 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
                 03 · Cierre diario y alertas

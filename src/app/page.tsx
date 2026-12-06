@@ -24,7 +24,7 @@ export default async function HomePage() {
       whatsappNumber={settings.whatsappNumber}
       whatsappMessage={settings.whatsappDefaultMessage}
     >
-      <div className="vala-dark-canvas min-h-screen pb-32 text-white md:pb-0">
+      <div className="vala-zinc-glass-canvas min-h-screen pb-32 text-[var(--vala-ink)] md:pb-0">
         {/* 1. Frosted / Liquid Glass Navigation (Desktop Floating Sidebar + Mobile Tab Bar & Nested Bottom Sheets) */}
         <LandingNavigation
           bcvRate={settings.bcvReferenceRate}

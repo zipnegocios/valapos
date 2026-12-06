@@ -469,7 +469,7 @@ export function AcquisitionWizard({
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
               placeholder="Ej. 0412-1234567"
-              className="vala-glass-input tabular-nums-strict mt-1.5 min-h-[48px] w-full rounded-xl px-4 text-base font-semibold placeholder:text-white/45"
+              className="tabular-nums-strict mt-1.5 min-h-[48px] w-full rounded-xl border border-white/20 bg-white/10 px-4 text-base font-semibold text-white placeholder:text-white/55 focus:border-[var(--vala-cyan-bright)] focus:bg-white/15 focus:outline-none"
             />
           </div>
 
@@ -486,7 +486,7 @@ export function AcquisitionWizard({
               value={contactName}
               onChange={(e) => setContactName(e.target.value)}
               placeholder="Ej. María Pérez · Bodegón Central"
-              className="vala-glass-input mt-1.5 min-h-[46px] w-full rounded-xl px-4 text-sm placeholder:text-white/45"
+              className="mt-1.5 min-h-[46px] w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-white/55 focus:border-[var(--vala-cyan-bright)] focus:bg-white/15 focus:outline-none"
             />
           </div>
 

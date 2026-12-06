@@ -31,12 +31,12 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
     <section id="vali-ia" className="py-16 sm:py-22" aria-labelledby="accents-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#C4B5FD]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Tu negocio clarito a cualquier hora
           </p>
           <h2
             id="accents-heading"
-            className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
             Pregunta por tu comercio sin llamar al empleado y recibe alertas a tiempo
           </h2>
@@ -44,53 +44,53 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Card 1: Bancos asociados, Multiusuario y Alertas */}
-          <article className="vala-glass-surface vala-hover-lift rounded-[2rem] p-6 text-white">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7C3AED]/35 text-[var(--vala-cyan-bright)] ring-1 ring-[#C4B5FD]/30 shadow-md">
+          <article className="vala-glass-surface vala-hover-lift rounded-[2rem] p-6">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)] shadow-md">
               <Users className="h-6 w-6" />
             </div>
-            <h3 className="mt-5 text-xl font-extrabold text-white">
+            <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
               Tu banco asociado, equipo por roles y alertas en vivo
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/78">
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
               Trabaja con el banco asociado de tu preferencia y da acceso a tu equipo sin compartir claves bancarias. Recibe alertas oportunas de inventario bajo y actividad relevante en tu negocio.
             </p>
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
-              <span className="rounded-lg border border-white/14 bg-white/8 px-2.5 py-1 text-white/90">
+              <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
                 Bancos asociados
               </span>
-              <span className="rounded-lg border border-white/14 bg-white/8 px-2.5 py-1 text-white/90">
+              <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
                 Roles de usuario
               </span>
-              <span className="rounded-lg border border-white/14 bg-white/8 px-2.5 py-1 text-white/90">
+              <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
                 Alertas activas
               </span>
             </div>
           </article>
 
           {/* Card 2: Módulo de Gastos y Cuentas Fiadas */}
-          <article className="vala-glass-surface vala-hover-lift rounded-[2rem] p-6 text-white">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#4C1D95] text-white shadow-md ring-1 ring-white/20">
+          <article className="vala-glass-surface vala-hover-lift rounded-[2rem] p-6">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--vala-violet)] to-[var(--vala-indigo)] text-white shadow-md">
               <Layers className="h-6 w-6" />
             </div>
-            <h3 className="mt-5 text-xl font-extrabold text-white">
+            <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
               Registro de gastos por categoría y cuentas por cobrar (fiados)
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/78">
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
               Clasifica cada salida en Servicios, Alquiler, Impuestos, Insumos, Mantenimiento, Nómina, Marketing, Transporte u Otros, y mantén al día las cuentas fiadas de tus clientes para conocer tu balance real.
             </p>
             <div className="vala-glass-subcard mt-5 rounded-xl p-3">
-              <div className="flex items-center justify-between text-xs font-bold text-white">
+              <div className="flex items-center justify-between text-xs font-bold text-[var(--vala-indigo)]">
                 <span>Balance diario · Ingresos vs Gastos</span>
-                <span className="tabular-nums-strict text-emerald-300">Al día</span>
+                <span className="tabular-nums-strict text-emerald-700">Al día</span>
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/12">
-                <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[var(--vala-cyan-bright)]" />
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--vala-indigo)]/10">
+                <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[var(--vala-violet)] to-[var(--vala-cyan)]" />
               </div>
             </div>
           </article>
 
-          {/* Card 3: VALI IA Interactive Animated Chat Bubble */}
-          <article className="vala-glass-surface rounded-[2rem] border-[#C4B5FD]/28 p-6 text-white">
+          {/* Card 3: VALI IA Interactive Animated Chat Bubble (Dark Purple Liquid Glass Accent) */}
+          <article className="vala-liquid-glass rounded-[2rem] p-6 text-white">
             <div className="flex items-center justify-between border-b border-white/12 pb-4">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-cyan)]/20 text-[var(--vala-cyan-bright)]">
                 <ValiNodeIcon className="h-6 w-6" />
