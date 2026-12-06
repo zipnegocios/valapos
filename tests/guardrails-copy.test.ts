@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const PUBLIC_FILES_DIRS = [
   path.join(process.cwd(), "src", "presentation", "components", "landing"),
+  path.join(process.cwd(), "src", "presentation", "components", "navigation"),
   path.join(process.cwd(), "src", "presentation", "components", "acquisition"),
   path.join(process.cwd(), "src", "presentation", "components", "simulator"),
 ];

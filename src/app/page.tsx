@@ -5,11 +5,11 @@ import { FloatingWhatsApp } from "@/presentation/components/landing/FloatingWhat
 import { HardwareShowcaseSection } from "@/presentation/components/landing/HardwareShowcaseSection";
 import { HeroSection } from "@/presentation/components/landing/HeroSection";
 import { LandingFooter } from "@/presentation/components/landing/LandingFooter";
-import { LandingHeader } from "@/presentation/components/landing/LandingHeader";
 import { PillarsBentoSection } from "@/presentation/components/landing/PillarsBentoSection";
 import { SimulatorPromoSection } from "@/presentation/components/landing/SimulatorPromoSection";
 import { TrustFaqLeadSection } from "@/presentation/components/landing/TrustFaqLeadSection";
 import { ValueAccentsSection } from "@/presentation/components/landing/ValueAccentsSection";
+import { LandingNavigation } from "@/presentation/components/navigation/LandingNavigation";
 import { getPublicSiteData } from "@/presentation/lib/public-data";
 
 export const dynamic = "force-dynamic";
@@ -24,14 +24,15 @@ export default async function HomePage() {
       whatsappNumber={settings.whatsappNumber}
       whatsappMessage={settings.whatsappDefaultMessage}
     >
-      <div className="min-h-screen bg-[var(--vala-canvas)] text-[var(--vala-ink)]">
-        {/* 1. Sticky Header */}
-        <LandingHeader
+      <div className="min-h-screen bg-[var(--vala-canvas)] pb-24 text-[var(--vala-ink)] md:pb-0">
+        {/* 1. Frosted / Liquid Glass Navigation (Desktop Floating Sidebar + Mobile Tab Bar & Nested Bottom Sheets) */}
+        <LandingNavigation
+          bcvRate={settings.bcvReferenceRate}
           whatsappNumber={settings.whatsappNumber}
           whatsappMessage={settings.whatsappDefaultMessage}
         />
 
-        <main>
+        <main className="md:pl-[92px]">
           {/* 2. Hero Above the Fold */}
           <HeroSection
             heroSlot={mediaBySlot.hero_smartpos}
@@ -78,10 +79,12 @@ export default async function HomePage() {
           />
         </main>
 
-        <LandingFooter
-          companyLegalName={settings.companyLegalName}
-          supportEmail={settings.supportEmail}
-        />
+        <div className="md:pl-[92px]">
+          <LandingFooter
+            companyLegalName={settings.companyLegalName}
+            supportEmail={settings.supportEmail}
+          />
+        </div>
 
         {/* 10. Botón Flotante Inteligente de WhatsApp */}
         <FloatingWhatsApp

@@ -49,7 +49,7 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
   };
 
   return (
-    <section className="py-16 sm:py-22" aria-labelledby="pillars-heading">
+    <section id="pilares" className="py-16 sm:py-22" aria-labelledby="pillars-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">

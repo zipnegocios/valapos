@@ -29,7 +29,7 @@ export function FloatingWhatsApp({
   const waHref = buildWhatsappUrl(whatsappNumber, whatsappMessage);
 
   return (
-    <div className="vala-safe-bottom fixed right-4 z-50 flex flex-col items-end gap-2 sm:right-6">
+    <div className="vala-safe-bottom fixed right-4 z-50 hidden flex-col items-end gap-2 sm:right-6 md:flex">
       {!nudgeDismissed && (
         <div className="animate-vala-pop flex items-center gap-1 rounded-2xl border border-[var(--vala-indigo)]/12 bg-white py-1 pl-3.5 pr-1 text-xs font-bold text-[var(--vala-indigo)] shadow-xl">
           <span>¿Quieres ver VALA POS en acción?</span>

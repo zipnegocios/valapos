@@ -75,6 +75,72 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
+/* ============================================================================
+   VALA Frosted / Liquid Glass Navigation System
+   High-contrast deep translucent VALA indigo surface (WCAG 2.1 AA >= 8:1)
+   ============================================================================ */
+.vala-liquid-glass {
+  background: linear-gradient(
+    162deg,
+    rgba(21, 10, 56, 0.86) 0%,
+    rgba(32, 16, 86, 0.82) 52%,
+    rgba(14, 22, 54, 0.9) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 60px -14px rgba(15, 7, 41, 0.56),
+    0 6px 20px -4px rgba(15, 7, 41, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(107, 227, 242, 0.16);
+}
+
+.vala-liquid-glass-light {
+  background: rgba(248, 249, 254, 0.84);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(27, 14, 68, 0.08);
+  box-shadow:
+    0 8px 24px -16px rgba(27, 14, 68, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.vala-liquid-glass-tooltip {
+  background: linear-gradient(150deg, rgba(21, 10, 56, 0.94) 0%, rgba(14, 22, 54, 0.95) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 32px -8px rgba(10, 4, 30, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.vala-liquid-glass-active {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(107, 227, 242, 0.14) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px -4px rgba(10, 4, 30, 0.35);
+}
+
+.vala-liquid-glass-sheet {
+  background: linear-gradient(
+    172deg,
+    rgba(22, 11, 58, 0.92) 0%,
+    rgba(29, 15, 76, 0.9) 48%,
+    rgba(14, 24, 56, 0.95) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 -22px 60px -12px rgba(10, 4, 30, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
 /* Primary Electric Violet CTA with volumetric depth */
 .vala-btn-primary {
   background: linear-gradient(135deg, var(--vala-violet) 0%, oklch(0.44 0.26 286) 100%);
@@ -183,6 +249,28 @@ body {
   }
 }
 
+@keyframes vala-sheet-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes vala-slide-panel {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (min-width: 768px) {
   .animate-vala-float {
     animation: vala-float 5.5s ease-in-out infinite;
@@ -201,9 +289,21 @@ body {
   animation: vala-pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* Safe area helper for mobile floating WhatsApp button */
+.animate-vala-sheet-up {
+  animation: vala-sheet-up 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-vala-slide-panel {
+  animation: vala-slide-panel 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Safe area helper for mobile floating WhatsApp button & Glass Tab Bar */
 .vala-safe-bottom {
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.vala-mobile-tabbar-safe {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* Hide scrollbars cleanly for thumb-swipeable horizontal tabs */
@@ -223,7 +323,9 @@ body {
   .animate-vala-float,
   .animate-vala-float-delayed,
   .animate-vala-pulse-ring,
-  .animate-vala-pop {
+  .animate-vala-pop,
+  .animate-vala-sheet-up,
+  .animate-vala-slide-panel {
     animation: none !important;
   }
   *,

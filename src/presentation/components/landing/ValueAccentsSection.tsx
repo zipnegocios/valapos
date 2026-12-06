@@ -28,7 +28,7 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
   const activePrompt = VALI_PROMPTS[promptIdx] ?? VALI_PROMPTS[0];
 
   return (
-    <section className="py-16 sm:py-22" aria-labelledby="accents-heading">
+    <section id="vali-ia" className="py-16 sm:py-22" aria-labelledby="accents-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">

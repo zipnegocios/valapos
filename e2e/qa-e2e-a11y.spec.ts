@@ -280,4 +280,53 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
       "Gate Privado Smart POS (/simulador): bloquea vista pública y muestra formulario de solicitud de demo + alerta de token inválido",
     );
   });
+
+  test("Frosted Glass Navigation: Desktop Sidebar morphing + Mobile Nested Bottom Sheets", async ({
+    page,
+  }) => {
+    // 1. Desktop Floating Glass Sidebar (Collapsed Rail <-> Expanded Panel <-> Channels Drill-down)
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const sidebar = page.getByRole("complementary", {
+      name: /Navegación lateral flotante VALA POS/i,
+    });
+    const expandBtn = sidebar.getByRole("button", { name: /Expandir menú de navegación/i });
+    await expect(expandBtn).toBeVisible();
+    await expandBtn.click();
+
+    await expect(sidebar.getByPlaceholder(/Ir a sección o modelo/i)).toBeVisible();
+    await expect(sidebar.getByRole("button", { name: /Newland N950S/i })).toBeVisible();
+
+    // Drill down into Channels & BCV sub-view inside the same glass sidebar
+    await sidebar.getByRole("button", { name: /Canales y Tasa BCV/i }).click();
+    await expect(sidebar.getByText(/Tasa de referencia BCV hoy/i)).toBeVisible();
+    await sidebar.getByRole("button", { name: /Volver al menú principal/i }).click();
+    await sidebar.getByRole("button", { name: /Colapsar menú de navegación/i }).click();
+
+    // 2. Mobile Bottom Tab Bar + 2-Level Nested Bottom Sheets
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const mobileBar = page.getByRole("navigation", { name: /Barra inferior móvil VALA POS/i });
+    await expect(mobileBar).toBeVisible();
+
+    // Open Level 1 Sheet ("Explorar")
+    await mobileBar.getByRole("button", { name: /Explorar/i }).click();
+    await expect(page.getByRole("heading", { name: /Explorar VALA POS/i })).toBeVisible();
+
+    // Push Nested Level 2 Sheet ("Terminales Smart POS Newland")
+    await page.getByRole("button", { name: /Terminales Smart POS Newland/i }).click();
+    await expect(page.getByRole("button", { name: /Volver/i })).toBeVisible();
+    await expect(page.getByText(/Newland N950K/i).first()).toBeVisible();
+
+    // Pop Level 2 -> back to Level 1 -> Close
+    await page.getByRole("button", { name: /Volver/i }).click();
+    await page.getByRole("button", { name: /Cerrar panel de navegación/i }).click();
+
+    verifiedFlows.push(
+      "Desktop Glass Sidebar: morphing colapsado ↔ expandido, árbol Newland y sub-vista interna Canales/BCV",
+      "Mobile Tab Bar + Bottom Sheets anidados: nivel 1 Explorar → nivel 2 Smart POS Newland → Volver",
+    );
+  });
 });
