@@ -110,10 +110,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Escaneo de secretos Gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Escaneo de secretos Gitleaks (CLI open-source MIT)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          chmod +x /tmp/gitleaks
+          /tmp/gitleaks detect --source . --verbose --redact --exit-code 1
 
   build:
     name: build
@@ -136,6 +138,7 @@ jobs:
         with:
           name: nextjs-standalone-build
           path: .next/standalone
+          include-hidden-files: true
           retention-days: 1
 
   e2e-wcag:
@@ -166,12 +169,18 @@ jobs:
           node .next/standalone/server.js &
           SERVER_PID=$!
           trap "kill $SERVER_PID || true" EXIT
+          SERVER_READY=0
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3105/ >/dev/null 2>&1; then
+              SERVER_READY=1
               break
             fi
             sleep 1
           done
+          if [ "$SERVER_READY" -ne 1 ]; then
+            echo "ERROR: Standalone Next.js server did not start on 127.0.0.1:3105"
+            exit 1
+          fi
           npm run qa:e2e-a11y
       - name: Subir evidencia Playwright + WCAG 2.1 AA
         if: always()
@@ -210,12 +219,18 @@ jobs:
           node .next/standalone/server.js &
           SERVER_PID=$!
           trap "kill $SERVER_PID || true" EXIT
+          SERVER_READY=0
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3105/ >/dev/null 2>&1; then
+              SERVER_READY=1
               break
             fi
             sleep 1
           done
+          if [ "$SERVER_READY" -ne 1 ]; then
+            echo "ERROR: Standalone Next.js server did not start on 127.0.0.1:3105"
+            exit 1
+          fi
           npm run qa:lighthouse
       - name: Subir informes oficiales de Lighthouse
         if: always()
