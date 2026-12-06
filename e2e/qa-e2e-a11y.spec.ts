@@ -313,20 +313,26 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
 
     // Tap Explorar -> upward glass popover card opens above dock
     await mobileBar.getByRole("tab", { name: /Explorar/i }).click();
-    await expect(page.getByText(/VALA POS · Explorar/i)).toBeVisible();
+    const exploreCard = page.getByRole("dialog", {
+      name: /Explorar secciones y comercios VALA POS/i,
+    });
+    await expect(exploreCard.getByText(/VALA POS · Explorar/i)).toBeVisible();
 
     // Switch inline sub-tab inside upward card ("Tu comercio")
-    await page.getByRole("tab", { name: /Tu comercio/i }).click();
-    await expect(page.getByText(/Bodegas, Víveres y Kioscos/i).first()).toBeVisible();
+    await exploreCard.getByRole("tab", { name: "Tu comercio", exact: true }).click();
+    await expect(exploreCard.getByText(/Bodegas, Víveres y Kioscos/i)).toBeVisible();
 
     // Tap POS directly on the live dock underneath -> card switches seamlessly to Newland models
-    await mobileBar.getByRole("tab", { name: /^POS$/i }).click();
-    await expect(page.getByText(/Smart POS Newland · 3 Modelos/i)).toBeVisible();
-    await page.getByRole("tab", { name: /N950K/i }).click();
-    await expect(page.getByRole("button", { name: /Solicitar N950K/i })).toBeVisible();
+    await mobileBar.getByRole("tab", { name: "POS", exact: true }).click();
+    const posCard = page.getByRole("dialog", {
+      name: /Terminales Smart POS Newland/i,
+    });
+    await expect(posCard.getByText(/Smart POS Newland · 3 Modelos/i)).toBeVisible();
+    await posCard.getByRole("tab", { name: "N950K", exact: true }).click();
+    await expect(posCard.getByRole("button", { name: /Solicitar N950K/i })).toBeVisible();
 
     // Close upward glass card
-    await page.getByRole("button", { name: /Cerrar tarjeta de navegación/i }).click();
+    await posCard.getByRole("button", { name: /Cerrar tarjeta de navegación/i }).click();
 
     verifiedFlows.push(
       "Desktop Glass Sidebar: morphing colapsado ↔ expandido, árbol Newland y sub-vista interna Canales/BCV",
