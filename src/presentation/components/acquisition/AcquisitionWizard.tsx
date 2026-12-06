@@ -7,11 +7,9 @@ import {
   CheckCircle2,
   CreditCard,
   Loader2,
-  MessageCircle,
   RotateCcw,
   Send,
   Smartphone,
-  Sparkles,
   Tablet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -27,6 +25,7 @@ import {
   type AcquisitionSelection,
 } from "@/domain/data/acquisition-flow";
 import { buildWhatsappUrl } from "@/domain/services/currency";
+import { WhatsAppIcon } from "@/presentation/components/shared/ValaIcons";
 
 type WizardStep = "modality" | "bank" | "model" | "contact" | "success";
 
@@ -236,8 +235,7 @@ export function AcquisitionWizard({
       {step !== "success" && (
         <div className="mb-5">
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--vala-violet)]/10 px-3 py-1 text-xs font-extrabold text-[var(--vala-violet)]">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="tabular-nums-strict text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
               Paso {currentStepNumber} de {totalSteps}
             </span>
             {step !== "modality" && (
@@ -545,9 +543,9 @@ export function AcquisitionWizard({
               href={prefilledWaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="vala-btn-cyan inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl px-5 text-sm font-extrabold"
+              className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F7A43] px-5 text-sm font-extrabold text-white shadow-md transition-colors hover:bg-[#0C6537]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-5 w-5" />
               Continuar ahora por WhatsApp
             </a>
 

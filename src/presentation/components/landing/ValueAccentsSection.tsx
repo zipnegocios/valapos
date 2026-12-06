@@ -1,8 +1,9 @@
 "use client";
 
-import { Bot, Layers, Sparkles, Users } from "lucide-react";
+import { Layers, Users } from "lucide-react";
 import { useState } from "react";
 import { formatBs, formatUsd } from "@/domain/services/currency";
+import { ValiNodeIcon } from "@/presentation/components/shared/ValaIcons";
 
 const VALI_PROMPTS = [
   {
@@ -30,9 +31,9 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
     <section className="py-16 sm:py-22" aria-labelledby="accents-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full bg-[var(--vala-violet)]/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Respaldo operativo real
-          </span>
+          </p>
           <h2
             id="accents-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
@@ -90,12 +91,11 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
 
           {/* Card 3: VALI IA Interactive Animated Chat Bubble */}
           <article className="vala-card-dark rounded-[2rem] p-6 text-white">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between border-b border-white/12 pb-4">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-cyan)]/20 text-[var(--vala-cyan-bright)]">
-                <Bot className="h-6 w-6" />
+                <ValiNodeIcon className="h-6 w-6" />
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--vala-cyan)]/15 px-3 py-1 text-[11px] font-extrabold text-[var(--vala-cyan-bright)]">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
                 VALI IA · Asistente 24/7
               </span>
             </div>

@@ -158,9 +158,9 @@ export function BusinessSelectorSection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full bg-[var(--vala-indigo)]/6 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Se adapta a tu forma de vender
-          </span>
+          </p>
           <h2
             id="business-selector-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"

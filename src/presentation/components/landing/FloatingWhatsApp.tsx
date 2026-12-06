@@ -1,8 +1,9 @@
 "use client";
 
-import { MessageCircle, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buildWhatsappUrl } from "@/domain/services/currency";
+import { WhatsAppIcon } from "@/presentation/components/shared/ValaIcons";
 
 export function FloatingWhatsApp({
   whatsappNumber,
@@ -48,9 +49,9 @@ export function FloatingWhatsApp({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Solicitar demo por WhatsApp"
-        className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-emerald-600 px-5 text-sm font-extrabold text-white shadow-[0_14px_34px_-6px_rgba(5,150,105,0.6)] transition-transform active:scale-95 hover:bg-emerald-700"
+        className="inline-flex min-h-[54px] items-center gap-2.5 rounded-full bg-[#0F7A43] px-5 text-sm font-extrabold text-white shadow-[0_14px_34px_-6px_rgba(15,122,67,0.55)] transition-transform active:scale-95 hover:bg-[#0C6537]"
       >
-        <MessageCircle className="h-5 w-5" />
+        <WhatsAppIcon className="h-5 w-5" />
         <span className="hidden sm:inline">WhatsApp · Demo</span>
       </a>
     </div>

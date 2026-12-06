@@ -7,18 +7,27 @@ import {
   ChevronRight,
   Hand,
   Layers,
-  MessageCircle,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { REAL_APP_TOUR_FLOWS } from "@/domain/data/manual-vala-tours";
 import { buildWhatsappUrl } from "@/domain/services/currency";
 import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
+import {
+  SmartPosDeviceIcon,
+  ValaBoltIcon,
+  WhatsAppIcon,
+} from "@/presentation/components/shared/ValaIcons";
 import { SmartPosMockupFrame } from "@/presentation/components/simulator/SmartPosMockupFrame";
 
-export function RealAppTour({ whatsappNumber }: { whatsappNumber: string }) {
+export function RealAppTour({
+  whatsappNumber,
+  accessMode = "authorized_client",
+}: {
+  whatsappNumber: string;
+  accessMode?: "admin" | "authorized_client";
+}) {
   const modal = useAcquisitionModal();
   const [flowIdx, setFlowIdx] = useState(0);
   const [screenIdx, setScreenIdx] = useState(0);
@@ -112,9 +121,11 @@ export function RealAppTour({ whatsappNumber }: { whatsappNumber: string }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full bg-[var(--vala-violet)]/10 px-3 py-1 text-xs font-extrabold text-[var(--vala-violet)] md:inline-flex">
-              <Sparkles className="h-3.5 w-3.5" />
-              Pantallas reales de la app Android
+            <span className="hidden items-center gap-1.5 text-xs font-bold text-[var(--vala-muted)] md:inline-flex">
+              <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-violet)]" />
+              {accessMode === "admin"
+                ? "Vista interna administrativa"
+                : "Demo autorizada · Pantallas reales"}
             </span>
             <button
               type="button"
@@ -362,7 +373,7 @@ export function RealAppTour({ whatsappNumber }: { whatsappNumber: string }) {
                   }
                   className="vala-btn-cyan inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <ValaBoltIcon className="h-4 w-4" />
                   Empezar solicitud guiada
                 </button>
                 <a
@@ -371,7 +382,7 @@ export function RealAppTour({ whatsappNumber }: { whatsappNumber: string }) {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-bold text-white hover:bg-white/18"
                 >
-                  <MessageCircle className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                   Hablar por WhatsApp
                 </a>
               </div>

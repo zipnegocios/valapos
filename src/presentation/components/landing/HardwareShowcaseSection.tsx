@@ -2,10 +2,8 @@
 
 import {
   Cpu,
-  MessageCircle,
   MonitorSmartphone,
   Nfc,
-  Sparkles,
   Wifi,
 } from "lucide-react";
 import { useState } from "react";
@@ -14,6 +12,10 @@ import type { MediaSlotKey, ResolvedMediaSlot } from "@/domain/entities/media-as
 import { buildWhatsappUrl } from "@/domain/services/currency";
 import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
+import {
+  SmartPosDeviceIcon,
+  WhatsAppIcon,
+} from "@/presentation/components/shared/ValaIcons";
 
 interface NewlandHotspot {
   id: string;
@@ -210,9 +212,9 @@ export function HardwareShowcaseSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full bg-[var(--vala-indigo)]/6 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
               Ecosistema físico Smart POS Newland
-            </span>
+            </p>
             <h2
               id="hardware-heading"
               className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
@@ -387,16 +389,16 @@ export function HardwareShowcaseSection({
                 }}
                 className="vala-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm font-bold"
               >
-                <Sparkles className="h-4 w-4" />
+                <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
                 Solicitar {model.name}
               </button>
               <a
                 href={hardwareWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-4 text-sm font-bold text-[var(--vala-indigo)] hover:border-[var(--vala-violet)]/40"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-4 text-sm font-bold text-[var(--vala-indigo)] hover:border-[#15803D]/40"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                <WhatsAppIcon className="h-4 w-4 text-[#15803D]" />
                 WhatsApp
               </a>
             </div>

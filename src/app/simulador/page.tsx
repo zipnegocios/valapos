@@ -1,30 +1,80 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { getContainer } from "@/infrastructure/container";
+import { verifyDemoAccessToken } from "@/infrastructure/security/demo-access";
 import { AcquisitionModalProvider } from "@/presentation/components/acquisition/AcquisitionModalContext";
+import { DemoAccessRequestGate } from "@/presentation/components/simulator/DemoAccessRequestGate";
 import { RealAppTour } from "@/presentation/components/simulator/RealAppTour";
+import { getAuthenticatedAdmin } from "@/presentation/http/auth-helpers";
 import { getPublicSiteData } from "@/presentation/lib/public-data";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Recorrido Real en Smart POS | VALA POS",
+  title: "Demo Privada Smart POS | VALA POS",
   description:
-    "Explora pantalla por pantalla el funcionamiento real de VALA POS dentro de un Smart POS: ventas USD/Bs, mesas, cocina KDS, inventario, gastos, cierre de caja y VALI IA.",
+    "Solicita acceso autorizado al recorrido interactivo de VALA POS en Smart POS.",
+  robots: { index: false, follow: false },
 };
 
-export default async function SimuladorPage() {
-  if (process.env.NEXT_PUBLIC_ENABLE_SIMULATOR === "false") {
-    redirect("/#solicitar-demo");
+async function isAuthorizedDemoToken(rawToken: string | undefined): Promise<{
+  authorized: boolean;
+  attempted: boolean;
+}> {
+  if (!rawToken) return { authorized: false, attempted: false };
+  const verified = verifyDemoAccessToken(rawToken);
+  if (!verified) return { authorized: false, attempted: true };
+
+  try {
+    const container = getContainer();
+    const detail = await container.useCases.getLeadDetail.execute(verified.leadId);
+    const demoAccess = detail.commercialMetadata?.demoAccess as
+      | { authorized?: boolean; revoked?: boolean }
+      | undefined;
+    if (demoAccess?.authorized === true && demoAccess?.revoked !== true) {
+      return { authorized: true, attempted: true };
+    }
+    return { authorized: false, attempted: true };
+  } catch {
+    return { authorized: false, attempted: true };
+  }
+}
+
+export default async function SimuladorPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ access?: string }>;
+}) {
+  const { settings } = await getPublicSiteData();
+  const params = await searchParams;
+  const admin = await getAuthenticatedAdmin();
+
+  let hasAccess = Boolean(admin);
+  let invalidOrExpiredToken = false;
+
+  if (!hasAccess) {
+    const tokenCheck = await isAuthorizedDemoToken(params?.access);
+    hasAccess = tokenCheck.authorized;
+    invalidOrExpiredToken = tokenCheck.attempted && !tokenCheck.authorized;
   }
 
-  const { settings } = await getPublicSiteData();
+  if (!hasAccess) {
+    return (
+      <DemoAccessRequestGate
+        whatsappNumber={settings.whatsappNumber}
+        invalidOrExpiredToken={invalidOrExpiredToken}
+      />
+    );
+  }
 
   return (
     <AcquisitionModalProvider
       whatsappNumber={settings.whatsappNumber}
       whatsappMessage={settings.whatsappDefaultMessage}
     >
-      <RealAppTour whatsappNumber={settings.whatsappNumber} />
+      <RealAppTour
+        whatsappNumber={settings.whatsappNumber}
+        accessMode={admin ? "admin" : "authorized_client"}
+      />
     </AcquisitionModalProvider>
   );
 }

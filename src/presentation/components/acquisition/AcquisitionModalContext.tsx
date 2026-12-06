@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageCircle, X } from "lucide-react";
+import { X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type {
   AcquisitionBankId,
@@ -8,6 +8,7 @@ import type {
 } from "@/domain/data/acquisition-flow";
 import { buildWhatsappUrl } from "@/domain/services/currency";
 import { AcquisitionWizard } from "@/presentation/components/acquisition/AcquisitionWizard";
+import { WhatsAppIcon } from "@/presentation/components/shared/ValaIcons";
 
 export interface OpenAcquisitionOptions {
   initialWantsPos?: boolean | null;
@@ -125,9 +126,9 @@ export function AcquisitionModalProvider({
                 href={directWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 font-bold text-[var(--vala-cyan-bright)] hover:bg-white/10"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 font-bold text-[var(--vala-cyan-bright)] hover:bg-white/10"
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 Ir a WhatsApp
               </a>
             </div>

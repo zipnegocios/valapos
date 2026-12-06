@@ -1,31 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Play, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ResolvedMediaSlot } from "@/domain/entities/media-asset";
 import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
+import {
+  DemoLockIcon,
+  SmartPosDeviceIcon,
+} from "@/presentation/components/shared/ValaIcons";
 import { SmartPosMockupFrame } from "@/presentation/components/simulator/SmartPosMockupFrame";
 
-const PREVIEW_TABS = [
-  {
-    id: "pago",
-    label: "Cobro USD/Bs",
-    imagePath: "/manual-vala/09-venta-retail/procesar-pago-3-2.png",
-    alt: "Pantalla real de cobro multimoneda USD y Bolívares en VALA POS",
-  },
-  {
-    id: "cierre",
-    label: "Conciliación",
-    imagePath: "/manual-vala/08-reportes-conciliacion/cierre-y-conciliacion-1.png",
-    alt: "Pantalla real de cierre y conciliación en VALA POS",
-  },
-  {
-    id: "vali",
-    label: "VALI IA",
-    imagePath: "/manual-vala/12-vali-ia/chat-con-vali-ia-todo-referente-a-tu-negocio.png",
-    alt: "Pantalla real del asistente VALI IA en VALA POS",
-  },
+const DEMO_MODULES_OVERVIEW = [
+  { code: "01", label: "Venta rápida USD / Bs y Pago Móvil QR" },
+  { code: "02", label: "Mesas, órdenes activas y cocina KDS" },
+  { code: "03", label: "Inventario por almacén y egresos con recibo" },
+  { code: "04", label: "Cierre de caja, conciliación y VALI IA" },
 ] as const;
 
 export function SimulatorPromoSection({
@@ -34,9 +23,6 @@ export function SimulatorPromoSection({
   previewSlot: ResolvedMediaSlot;
   bcvRate?: number;
 }) {
-  const [activeTab, setActiveTab] = useState(0);
-  const current = PREVIEW_TABS[activeTab] ?? PREVIEW_TABS[0];
-
   return (
     <section className="py-14 sm:py-20" aria-labelledby="simulator-promo-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -60,31 +46,30 @@ export function SimulatorPromoSection({
           />
 
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Copy + Luminous CTA */}
+            {/* Copy + Private Demo Request CTA */}
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--vala-cyan)]/35 bg-[var(--vala-cyan)]/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                Capturas reales · Sin descargas
-              </span>
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-cyan-bright)]">
+                Demostración privada · Acceso autorizado
+              </p>
 
               <h2
                 id="simulator-promo-heading"
-                className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+                className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
               >
-                Recorre las pantallas reales de VALA POS dentro de un Smart POS
+                Solicita acceso al recorrido guiado de VALA POS en Smart POS
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-white/80">
-                Navega paso a paso por los 12 módulos reales de la aplicación: venta rápida en USD/Bs, mesas y cocina KDS, inventario por almacén, cierre de caja y el chat con{" "}
-                <strong className="font-bold text-[var(--vala-cyan-bright)]">VALI IA</strong>.
+                El entorno interactivo con los 12 módulos reales de la aplicación nativa está reservado para comercios interesados previa validación administrativa de{" "}
+                <strong className="font-semibold text-white">Solutions Systems 2526 C.A</strong>. Completa la solicitud y recibe tu enlace personalizado.
               </p>
 
-              <ul className="mt-5 grid grid-cols-1 gap-2 text-sm text-white/85 sm:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-white/85 sm:grid-cols-2">
                 {[
-                  "Interfaz 100% fiel a la app móvil",
-                  "Saltos de pantalla por módulo",
-                  "Flujos de Retail y Restaurantes",
+                  "12 módulos reales de la app nativa",
+                  "Flujos de Retail, Mesas y Cocina KDS",
                   "Conciliación, Gastos y VALI IA",
+                  "Enlace privado habilitado por asesor",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--vala-cyan-bright)]" />
@@ -94,24 +79,18 @@ export function SimulatorPromoSection({
               </ul>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <div className="relative inline-flex">
-                  <span
-                    aria-hidden="true"
-                    className="animate-vala-pulse-ring absolute inset-0 rounded-2xl bg-[var(--vala-cyan)]/45"
-                  />
-                  <Link
-                    href="/simulador"
-                    className="vala-btn-cyan relative inline-flex min-h-[54px] items-center gap-2.5 rounded-2xl px-7 text-base font-extrabold"
-                  >
-                    <Play className="h-4 w-4 fill-current" />
-                    Explorar recorrido en Smart POS
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
+                <Link
+                  href="/simulador"
+                  className="vala-btn-cyan inline-flex min-h-[54px] items-center gap-2.5 rounded-2xl px-7 text-base font-extrabold"
+                >
+                  <DemoLockIcon className="h-4 w-4" />
+                  Solicitar acceso a la demo
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
 
-            {/* Real Smart POS Mockup Displaying Real Flutter App Screenshots */}
+            {/* Right Visual: Custom R2 preview OR Locked Private Smart POS Frame (zero exposed screens) */}
             <div className="flex flex-col items-center lg:col-span-6">
               {previewSlot.url ? (
                 <div className="overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/25 shadow-2xl">
@@ -121,39 +100,47 @@ export function SimulatorPromoSection({
                   />
                 </div>
               ) : (
-                <>
-                  <div className="mb-4 flex flex-wrap justify-center gap-2">
-                    {PREVIEW_TABS.map((tab, idx) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTab(idx)}
-                        className={`min-h-[44px] rounded-xl px-3.5 text-xs font-extrabold transition-all ${
-                          idx === activeTab
-                            ? "bg-[var(--vala-cyan)] text-[#0F0729] shadow-md"
-                            : "border border-white/20 bg-white/10 text-white/85 hover:bg-white/18"
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="w-full max-w-[280px] transition-transform duration-300 lg:rotate-[1.5deg] lg:hover:rotate-0">
-                    <SmartPosMockupFrame compact modelLabel="SMART POS · VISTA REAL">
-                      <div className="aspect-[9/17] w-full overflow-hidden bg-[#141126]">
-                        <img
-                          key={current.id}
-                          src={current.imagePath}
-                          alt={current.alt}
-                          loading="lazy"
-                          decoding="async"
-                          className="animate-vala-pop h-full w-full object-cover object-top"
-                        />
+                <div className="w-full max-w-[300px]">
+                  <SmartPosMockupFrame compact modelLabel="SMART POS · ENTORNO PRIVADO">
+                    <div className="flex aspect-[9/16] w-full flex-col justify-between bg-gradient-to-b from-[#170D3B] via-[#1C1147] to-[#0E1834] p-5 text-white">
+                      <div className="flex items-center justify-between border-b border-white/12 pb-3">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--vala-cyan-bright)]">
+                          <SmartPosDeviceIcon className="h-4 w-4" />
+                          VALA POS
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/70">
+                          <DemoLockIcon className="h-3.5 w-3.5 text-[var(--vala-cyan-bright)]" />
+                          Acceso interno
+                        </span>
                       </div>
-                    </SmartPosMockupFrame>
-                  </div>
-                </>
+
+                      <div className="my-auto space-y-2.5 py-4">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
+                          Qué incluye la demo autorizada
+                        </p>
+                        {DEMO_MODULES_OVERVIEW.map((mod) => (
+                          <div
+                            key={mod.code}
+                            className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/6 px-3 py-2.5"
+                          >
+                            <span className="tabular-nums-strict text-[11px] font-extrabold text-[var(--vala-cyan-bright)]">
+                              {mod.code}
+                            </span>
+                            <span className="text-xs font-medium leading-snug text-white/90">
+                              {mod.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="rounded-xl border border-[var(--vala-cyan)]/30 bg-[var(--vala-cyan)]/10 p-3 text-center">
+                        <p className="text-[11px] font-bold text-white">
+                          Habilitación administrativa por enlace seguro
+                        </p>
+                      </div>
+                    </div>
+                  </SmartPosMockupFrame>
+                </div>
               )}
             </div>
           </div>

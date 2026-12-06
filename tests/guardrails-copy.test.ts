@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 const PUBLIC_FILES_DIRS = [
   path.join(process.cwd(), "src", "presentation", "components", "landing"),
+  path.join(process.cwd(), "src", "presentation", "components", "acquisition"),
   path.join(process.cwd(), "src", "presentation", "components", "simulator"),
 ];
 
@@ -69,5 +70,28 @@ describe("Public website copy guardrails audit", () => {
     expect(allContent).toContain("Newland N750");
     expect(allContent).toContain("Newland N950K");
     expect(allContent).toContain("VALI IA");
+  });
+
+  it("uses zero Unicode emojis, zero Sparkles icons, and replaces MessageCircle with official WhatsAppIcon", () => {
+    const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    const violations: string[] = [];
+
+    for (const filePath of files) {
+      const content = fs.readFileSync(filePath, "utf8");
+      const base = path.basename(filePath);
+      if (emojiRegex.test(content)) {
+        violations.push(`${base} contains Unicode emoji`);
+      }
+      if (/\bSparkles\b/.test(content)) {
+        violations.push(`${base} uses forbidden Sparkles icon`);
+      }
+      if (/\bMessageCircle\b/.test(content)) {
+        violations.push(`${base} uses generic MessageCircle instead of official WhatsAppIcon`);
+      }
+    }
+
+    const allContent = files.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+    expect(allContent).toContain("WhatsAppIcon");
+    expect(violations).toEqual([]);
   });
 });

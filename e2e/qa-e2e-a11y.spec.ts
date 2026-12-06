@@ -77,6 +77,7 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     expect(robotsRes.status()).toBe(200);
     const robotsText = await robotsRes.text();
     expect(robotsText).toContain("Disallow: /admin");
+    expect(robotsText).toContain("Disallow: /simulador");
     expect(robotsText).toContain("Sitemap:");
 
     const sitemapRes = await request.get("/sitemap.xml");
@@ -256,18 +257,27 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     );
   });
 
-  test("Smart POS Real-Screen Interactive Tour navigation (/simulador)", async ({ page }) => {
+  test("Private Smart POS Demo Gate blocks public tour and renders Demo Request form (/simulador)", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/simulador", { waitUntil: "networkidle" });
 
-    await expect(page.getByText(/Pantalla 1 de/i)).toBeVisible();
-    await page.getByRole("button", { name: /Siguiente/i }).first().click();
-    await expect(page.getByText(/Pantalla 2 de/i)).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Solicita acceso a la demo en Smart POS/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/Formulario de solicitud de demo/i)).toBeVisible();
+    await expect(page.getByText(/Pantalla 1 de/i)).toHaveCount(0);
 
-    // Switch to VALI IA module tab
-    await page.getByRole("tab", { name: /VALI IA/i }).click();
-    await expect(page.getByText(/Consultas en Lenguaje Natural con VALI IA/i)).toBeVisible();
+    // Invalid token must still block access and display expiration/unauthorized notice
+    await page.goto("/simulador?access=invalid.token", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("alert").filter({ hasText: /expiró o no está autorizado/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/Pantalla 1 de/i)).toHaveCount(0);
 
-    verifiedFlows.push("Recorrido Smart POS (/simulador): salto de pantallas reales + cambio a VALI IA");
+    verifiedFlows.push(
+      "Gate Privado Smart POS (/simulador): bloquea vista pública y muestra formulario de solicitud de demo + alerta de token inválido",
+    );
   });
 });

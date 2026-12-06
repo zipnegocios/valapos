@@ -52,9 +52,9 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
     <section className="py-16 sm:py-22" aria-labelledby="pillars-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--vala-violet)]/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Los 3 pilares de VALA POS
-          </span>
+          </p>
           <h2
             id="pillars-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
@@ -71,9 +71,9 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
           {/* PILLAR 1 — Cobro ágil multimoneda (5 cols) */}
           <article className="vala-card flex flex-col justify-between rounded-[2rem] p-6 lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full bg-[var(--vala-indigo)] px-3 py-1 text-xs font-bold text-white">
-                  Pilar 1 · Cobro multimoneda
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--vala-indigo)]/10 pb-3">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
+                  01 · Cobro multimoneda
                 </span>
                 <span className="tabular-nums-strict text-xs font-bold text-[var(--vala-violet)]">
                   Tasa ref. {formatBs(bcvRate)}
@@ -204,9 +204,9 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
           {/* PILLAR 2 — Inventario y gastos en vivo (3.5 -> 4 cols) */}
           <article className="vala-card flex flex-col justify-between rounded-[2rem] p-6 lg:col-span-4">
             <div>
-              <span className="rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-bold text-[var(--vala-indigo)]">
-                Pilar 2 · Stock y egresos
-              </span>
+              <p className="border-b border-[var(--vala-indigo)]/10 pb-3 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
+                02 · Stock y egresos
+              </p>
               <h3 className="mt-4 text-2xl font-extrabold text-[var(--vala-indigo)]">
                 Inventario vivo, almacenes y gastos con foto
               </h3>
@@ -294,9 +294,9 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
           {/* PILLAR 3 — Cierre de caja y reportes (3 cols) */}
           <article className="vala-card-dark flex flex-col justify-between rounded-[2rem] p-6 text-white lg:col-span-3">
             <div>
-              <span className="rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-bold text-[var(--vala-cyan-bright)]">
-                Pilar 3 · Cierre diario
-              </span>
+              <p className="border-b border-white/12 pb-3 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
+                03 · Cierre diario
+              </p>
               <h3 className="mt-4 text-2xl font-extrabold">
                 Cierre sin estrés y reporte directo al correo
               </h3>

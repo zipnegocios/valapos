@@ -28,19 +28,25 @@ export class CreateLeadUseCase {
       ? mapAcquisitionToHardwareInterest(acquisition)
       : data.hardwareInterest;
 
-    const commercialMetadata: Record<string, unknown> = acquisition
-      ? {
-          acquisition: {
-            wantsPosTerminal: acquisition.wantsPosTerminal,
-            modality: acquisition.wantsPosTerminal ? "smart_pos" : "android_tablet_phone",
-            bank: acquisition.wantsPosTerminal ? (acquisition.bank ?? null) : null,
-            newlandModel: acquisition.wantsPosTerminal
-              ? (acquisition.newlandModel ?? null)
-              : null,
-            summary: formatAcquisitionSummary(acquisition),
-          },
-        }
-      : {};
+    const commercialMetadata: Record<string, unknown> = {};
+    if (acquisition) {
+      commercialMetadata.acquisition = {
+        wantsPosTerminal: acquisition.wantsPosTerminal,
+        modality: acquisition.wantsPosTerminal ? "smart_pos" : "android_tablet_phone",
+        bank: acquisition.wantsPosTerminal ? (acquisition.bank ?? null) : null,
+        newlandModel: acquisition.wantsPosTerminal
+          ? (acquisition.newlandModel ?? null)
+          : null,
+        summary: formatAcquisitionSummary(acquisition),
+      };
+    }
+    if (data.demoAccessRequested || data.source === "web_demo_request") {
+      commercialMetadata.demoAccess = {
+        authorized: false,
+        revoked: false,
+        requestedAt: new Date().toISOString(),
+      };
+    }
 
     return this.leadRepo.create({
       fullName: data.fullName,

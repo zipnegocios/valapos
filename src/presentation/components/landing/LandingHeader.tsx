@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, MessageCircle, Play, Sparkles, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { buildWhatsappUrl } from "@/domain/services/currency";
 import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
+import {
+  SmartPosDeviceIcon,
+  ValaBoltIcon,
+  WhatsAppIcon,
+} from "@/presentation/components/shared/ValaIcons";
 
 const NAV_LINKS = [
   { href: "#como-funciona", label: "Cómo funciona" },
@@ -55,15 +60,15 @@ export function LandingHeader({
             href="/simulador"
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--vala-indigo)]/15 bg-white px-4 text-sm font-bold text-[var(--vala-indigo)] transition-colors hover:border-[var(--vala-violet)]/40 hover:bg-[var(--vala-violet)]/5"
           >
-            <Play className="h-3.5 w-3.5 fill-current" />
-            Recorrido
+            <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-violet)]" />
+            Solicitar demo
           </Link>
           <button
             type="button"
             onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
             className="vala-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-bold"
           >
-            <Sparkles className="h-4 w-4" />
+            <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
             Empezar ahora
           </button>
         </div>
@@ -75,7 +80,7 @@ export function LandingHeader({
             onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
             className="vala-btn-primary inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
           >
-            <Sparkles className="h-4 w-4" />
+            <ValaBoltIcon className="h-3.5 w-3.5 text-[var(--vala-cyan-bright)]" />
             Empezar
           </button>
           <button
@@ -114,8 +119,8 @@ export function LandingHeader({
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--vala-indigo)]/15 bg-[var(--vala-canvas)] px-4 text-sm font-bold text-[var(--vala-indigo)]"
               >
-                <Play className="h-4 w-4 fill-current" />
-                Ver recorrido en Smart POS
+                <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-violet)]" />
+                Solicitar demo Smart POS
               </Link>
               <button
                 type="button"
@@ -125,7 +130,7 @@ export function LandingHeader({
                 }}
                 className="vala-btn-primary flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold"
               >
-                <Sparkles className="h-4 w-4" />
+                <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
                 Empezar solicitud guiada
               </button>
               <a
@@ -133,9 +138,9 @@ export function LandingHeader({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-emerald-600/25 bg-emerald-50 px-4 text-sm font-bold text-emerald-900"
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#15803D]/25 bg-emerald-50 px-4 text-sm font-bold text-emerald-950"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                <WhatsAppIcon className="h-4 w-4 text-[#15803D]" />
                 Escribir por WhatsApp
               </a>
             </div>

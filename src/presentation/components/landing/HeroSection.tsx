@@ -4,11 +4,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  MessageCircle,
-  Play,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Wifi,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -16,6 +13,11 @@ import type { ResolvedMediaSlot } from "@/domain/entities/media-asset";
 import { buildWhatsappUrl, formatBs, formatUsd } from "@/domain/services/currency";
 import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
+import {
+  SmartPosDeviceIcon,
+  ValaBoltIcon,
+  WhatsAppIcon,
+} from "@/presentation/components/shared/ValaIcons";
 
 export function HeroSection({
   heroSlot,
@@ -86,11 +88,6 @@ export function HeroSection({
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Copy Column — clear reading canvas, zero floating clutter behind text */}
         <div className="lg:col-span-6">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--vala-violet)]/20 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[var(--vala-indigo)] shadow-sm">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[var(--vala-cyan)]" />
-            <span>POS móvil USD / Bs para comercios en Venezuela</span>
-          </div>
-
           <h1 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--vala-indigo)] sm:text-5xl lg:text-[3.45rem]">
             Cobra en{" "}
             <span className="bg-gradient-to-r from-[var(--vala-violet)] via-[var(--vala-indigo)] to-[var(--vala-cyan)] bg-clip-text text-transparent">
@@ -111,7 +108,7 @@ export function HeroSection({
               onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
               className="vala-btn-primary inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-2xl px-6 text-base font-bold"
             >
-              <Sparkles className="h-5 w-5" />
+              <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
               Empezar solicitud guiada
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -120,8 +117,8 @@ export function HeroSection({
               href="/simulador"
               className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-[var(--vala-indigo)]/15 bg-white px-5 text-base font-bold text-[var(--vala-indigo)] shadow-sm transition-colors hover:border-[var(--vala-violet)]/40 hover:bg-[var(--vala-violet)]/5"
             >
-              <Play className="h-4 w-4 fill-[var(--vala-violet)] text-[var(--vala-violet)]" />
-              Ver recorrido en Smart POS
+              <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-violet)]" />
+              Solicitar demo Smart POS
             </Link>
           </div>
 
@@ -130,9 +127,9 @@ export function HeroSection({
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[var(--vala-indigo)]/80 underline-offset-4 hover:text-[var(--vala-violet)] hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[var(--vala-indigo)]/85 underline-offset-4 hover:text-[var(--vala-violet)] hover:underline"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-600" />
+              <WhatsAppIcon className="h-4 w-4 text-[#15803D]" />
               ¿Prefieres escribir directo? Habla ahora por WhatsApp
             </a>
           </div>
@@ -229,12 +226,6 @@ export function HeroSection({
                   </span>
                 </div>
               </div>
-            </div>
-
-            {/* Top-right subtle VALI IA spark pill */}
-            <div className="vala-glass-pill absolute right-5 top-5 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-[var(--vala-indigo)] sm:inline-flex">
-              <Sparkles className="h-3.5 w-3.5 text-[var(--vala-violet)]" />
-              VALI IA integrada
             </div>
           </div>
         </div>

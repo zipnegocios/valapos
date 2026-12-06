@@ -1,11 +1,12 @@
 "use client";
 
-import { ChevronDown, MessageCircle, Quote, ShieldCheck } from "lucide-react";
+import { ChevronDown, Quote, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import type { Testimonial } from "@/domain/entities/testimonial";
 import { buildWhatsappUrl } from "@/domain/services/currency";
 import { useAcquisitionModal } from "@/presentation/components/acquisition/AcquisitionModalContext";
 import { AcquisitionWizard } from "@/presentation/components/acquisition/AcquisitionWizard";
+import { WhatsAppIcon } from "@/presentation/components/shared/ValaIcons";
 
 const FAQ_ITEMS = [
   {
@@ -125,10 +126,10 @@ export function TrustFaqLeadSection({
         >
           {/* Left: FAQ Accordion */}
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center rounded-full bg-[var(--vala-indigo)]/6 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
               Preguntas frecuentes
-            </span>
-            <h3 className="mt-3 text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
+            </p>
+            <h3 className="mt-2.5 text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
               Respuestas claras antes de dar el paso
             </h3>
 
@@ -187,9 +188,9 @@ export function TrustFaqLeadSection({
                   href={directWaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white/10 px-3.5 font-extrabold text-[var(--vala-cyan-bright)] transition-colors hover:bg-white/18"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-white/10 px-3.5 font-extrabold text-[var(--vala-cyan-bright)] transition-colors hover:bg-white/18"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                   Ir directo a WhatsApp
                 </a>
               </div>

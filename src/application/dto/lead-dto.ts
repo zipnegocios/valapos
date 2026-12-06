@@ -52,9 +52,10 @@ export const publicCreateLeadSchema = z.object({
   city: z.string().trim().max(100).optional().nullable(),
   hardwareInterest: z.enum(HARDWARE_INTERESTS).optional().default("por_definir"),
   acquisition: publicAcquisitionSchema.optional(),
+  demoAccessRequested: z.boolean().optional(),
   message: z.string().trim().max(1200).optional().nullable(),
   source: z
-    .enum(["web_landing", "web_simulator", "web_acquisition_wizard"])
+    .enum(["web_landing", "web_simulator", "web_acquisition_wizard", "web_demo_request"])
     .optional()
     .default("web_landing"),
   utmSource: z.string().trim().max(100).optional().nullable(),

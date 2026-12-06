@@ -1,6 +1,6 @@
 # HANDOFF — VALA POS Web (`vala-web`)
 
-> **Última actualización:** 2026-12-05
+> **Última actualización:** 2026-12-06
 > **Empresa / Respaldo:** Solutions Systems 2526 C.A
 > **Responsable / Usuario Git verificado:** Gustavo Amarista (`zipnegocios@gmail.com`)
 
@@ -38,10 +38,11 @@ El proyecto es una aplicación full-stack en **Next.js (App Router, TypeScript, 
 
 ## 2. Nuevos Módulos Implementados y Evolución a Fase 2
 
-### A. Recorrido Interactivo en Mockup Smart POS (`/simulador`) — **ACTIVO CON CAPTURAS REALES**
-- **Implementación actual:** `RealAppTour.tsx` + `SmartPosMockupFrame.tsx` + catálogo estructurado `src/domain/data/manual-vala-tours.ts` consumiendo las **112 capturas reales de la app Flutter** (`public/manual-vala/`).
-- **Experiencia:** Todas las capturas se renderizan dentro de un **mockup realista de terminal Smart POS** (cabezal NFC contactless con LEDs, ranura de ticket térmico, botones laterales, lector de chip inferior y pantalla táctil HD), con navegación por toque en pantalla, swipe táctil, flechas de teclado, salto directo entre pasos y cambio de módulo entre los 12 módulos reales.
-- **Vista previa en Landing:** `SimulatorPromoSection.tsx` muestra el Smart POS con pantallas reales intercambiables (Cobro USD/Bs, Conciliación, VALI IA) y enlace directo a `/simulador`.
+### A. Recorrido Interactivo Privado en Mockup Smart POS (`/simulador`) + Iconografía SVG Propia
+- **Acceso interno bajo autorización administrativa:** `/simulador` dejó de ser público y ahora está bloqueado por defecto mediante `DemoAccessRequestGate` (formulario de solicitud de demo que registra leads con `source: "web_demo_request"` y `demoAccessRequested: true`, además excluido de `robots.txt` y `sitemap.xml`).
+- **Autorización y revocación desde `/admin`:** Un administrador autenticado puede acceder directamente a `/simulador` y, dentro de cada lead en `/admin`, generar un enlace privado firmado HMAC-SHA256 vigente por 7 días (`POST /api/admin/leads/[id]/demo-access`), copiarlo o enviarlo por WhatsApp, y revocarlo en cualquier momento (`DELETE /api/admin/leads/[id]/demo-access`).
+- **Fidelidad nativa (cuando autorizado):** `RealAppTour.tsx` + `SmartPosMockupFrame.tsx` + `src/domain/data/manual-vala-tours.ts` muestran las **112 capturas reales de la app Flutter** (`public/manual-vala/`). `SimulatorPromoSection.tsx` ya no expone capturas internas de forma pública y presenta una invitación limpia al entorno privado.
+- **Cero emojis, cero `Sparkles` y cero chips genéricos de IA:** Se eliminaron todos los íconos `Sparkles`, chips redondeados tipo "vibe coding" en narrativas iniciales y `MessageCircle` genéricos, sustituidos por iconografía SVG a medida en `src/presentation/components/shared/ValaIcons.tsx` (`WhatsAppIcon` oficial, `ValaBoltIcon`, `SmartPosDeviceIcon`, `ValiNodeIcon`, `DemoLockIcon`), protegido por tests automáticos en `tests/guardrails-copy.test.ts`.
 - **Ruleta (aclarado):** Confirmado por el equipo que la Ruleta sí forma parte real de la app (dinámica promocional/secundaria); no se censura en las capturas reales ni se le da protagonismo comercial en el copy base.
 - **Fase 2 posterior (APK Flutter):** Si se requiere avanzar más allá de las transiciones con capturas estáticas, se podrá decompilar/inspeccionar la APK real (`*.apk` y `apk-decompiled/` permanecen ignorados en `.gitignore`).
 

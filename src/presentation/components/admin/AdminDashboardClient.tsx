@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Ban,
   CheckCircle2,
   Cloud,
   Code2,
+  Copy,
   Download,
   ExternalLink,
   FileText,
   Image as ImageIcon,
   Loader2,
   LogOut,
-  MessageCircle,
   Paperclip,
   Plus,
   Quote,
@@ -51,6 +52,11 @@ import type { Testimonial } from "@/domain/entities/testimonial";
 import { buildWhatsappUrl } from "@/domain/services/currency";
 import { QaAuditDashboard } from "@/presentation/components/admin/QaAuditDashboard";
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
+import {
+  DemoLockIcon,
+  SmartPosDeviceIcon,
+  WhatsAppIcon,
+} from "@/presentation/components/shared/ValaIcons";
 
 type AdminTab = "leads" | "media" | "testimonials" | "settings" | "qa";
 
@@ -87,6 +93,7 @@ export function AdminDashboardClient({
   const [editMetadataText, setEditMetadataText] = useState("{}");
   const [newNote, setNewNote] = useState("");
   const [savingLead, setSavingLead] = useState(false);
+  const [authorizingDemo, setAuthorizingDemo] = useState(false);
   const [uploadingAttachment, setUploadingAttachment] = useState(false);
 
   // Media R2 state
@@ -271,6 +278,59 @@ export function AdminDashboardClient({
       }
     } finally {
       setSavingLead(false);
+    }
+  };
+
+  const handleAuthorizeDemo = async (leadId: string) => {
+    setAuthorizingDemo(true);
+    try {
+      const res = await fetch(`/api/admin/leads/${leadId}/demo-access`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ validDays: 7 }),
+      });
+      if (handleUnauthorized(res)) return;
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        await openLeadDetail(leadId);
+        void fetchLeads();
+        showToast("Acceso privado a la demo Smart POS autorizado por 7 días");
+      } else {
+        showToast(json?.error?.message || "No se pudo autorizar el acceso");
+      }
+    } finally {
+      setAuthorizingDemo(false);
+    }
+  };
+
+  const handleRevokeDemo = async (leadId: string) => {
+    setAuthorizingDemo(true);
+    try {
+      const res = await fetch(`/api/admin/leads/${leadId}/demo-access`, {
+        method: "DELETE",
+      });
+      if (handleUnauthorized(res)) return;
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        await openLeadDetail(leadId);
+        void fetchLeads();
+        showToast("Acceso privado a la demo Smart POS revocado");
+      } else {
+        showToast(json?.error?.message || "No se pudo revocar el acceso");
+      }
+    } finally {
+      setAuthorizingDemo(false);
+    }
+  };
+
+  const handleCopyDemoLink = async (accessPath: string) => {
+    const fullUrl =
+      typeof window !== "undefined" ? `${window.location.origin}${accessPath}` : accessPath;
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      showToast("Enlace privado copiado al portapapeles");
+    } catch {
+      showToast("No se pudo copiar automáticamente; selecciona el enlace manualmente.");
     }
   };
 
@@ -471,6 +531,14 @@ export function AdminDashboardClient({
               <Cloud className="h-3.5 w-3.5 text-[var(--vala-cyan)]" />
               Storage: {storageProvider === "r2" ? "Cloudflare R2" : "Local fallback"}
             </span>
+            <Link
+              href="/simulador"
+              target="_blank"
+              className="hidden min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--vala-violet)]/25 bg-[var(--vala-violet)]/6 px-3 text-xs font-bold text-[var(--vala-indigo)] sm:inline-flex"
+            >
+              <SmartPosDeviceIcon className="h-3.5 w-3.5 text-[var(--vala-violet)]" />
+              Demo Smart POS
+            </Link>
             <Link
               href="/"
               target="_blank"
@@ -703,9 +771,35 @@ export function AdminDashboardClient({
                           className="transition-colors hover:bg-[var(--vala-canvas)]/60"
                         >
                           <td className="px-4 py-3">
-                            <p className="font-extrabold text-[var(--vala-indigo)]">
-                              {lead.fullName}
-                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <p className="font-extrabold text-[var(--vala-indigo)]">
+                                {lead.fullName}
+                              </p>
+                              {(() => {
+                                const demoMeta = lead.commercialMetadata?.demoAccess as
+                                  | { authorized?: boolean; revoked?: boolean }
+                                  | undefined;
+                                const demoReq = Boolean(
+                                  lead.commercialMetadata?.demoAccessRequested ||
+                                    lead.source === "web_demo_request",
+                                );
+                                if (demoMeta?.authorized && !demoMeta?.revoked) {
+                                  return (
+                                    <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900">
+                                      Demo autorizada
+                                    </span>
+                                  );
+                                }
+                                if (demoReq) {
+                                  return (
+                                    <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-900">
+                                      Solicita demo
+                                    </span>
+                                  );
+                                }
+                                return null;
+                              })()}
+                            </div>
                             <p className="text-xs text-[var(--vala-muted)]">
                               {lead.businessName || "Sin nombre comercial"} · {lead.whatsapp}
                             </p>
@@ -746,9 +840,9 @@ export function AdminDashboardClient({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`WhatsApp a ${lead.fullName}`}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-[#15803D] hover:bg-emerald-100"
                               >
-                                <MessageCircle className="h-4 w-4" />
+                                <WhatsAppIcon className="h-4 w-4" />
                               </a>
                               <button
                                 type="button"
@@ -1234,6 +1328,142 @@ export function AdminDashboardClient({
                           </span>
                         )}
                       </div>
+                    </div>
+                  );
+                })()}
+
+                {/* Private Smart POS Demo Authorization Card */}
+                {(() => {
+                  const demoMeta = selectedLead.commercialMetadata?.demoAccess as
+                    | {
+                        authorized?: boolean;
+                        revoked?: boolean;
+                        authorizedBy?: string;
+                        expiresAt?: string;
+                        accessPath?: string;
+                      }
+                    | undefined;
+                  const demoRequested = Boolean(
+                    selectedLead.commercialMetadata?.demoAccessRequested ||
+                      selectedLead.source === "web_demo_request",
+                  );
+                  const isActive = Boolean(
+                    demoMeta?.authorized &&
+                      !demoMeta?.revoked &&
+                      demoMeta?.accessPath &&
+                      (!demoMeta.expiresAt ||
+                        new Date(demoMeta.expiresAt).getTime() > Date.now()),
+                  );
+                  const fullDemoUrl =
+                    demoMeta?.accessPath && typeof window !== "undefined"
+                      ? `${window.location.origin}${demoMeta.accessPath}`
+                      : demoMeta?.accessPath || "";
+                  const sendDemoWaHref = fullDemoUrl
+                    ? buildWhatsappUrl(
+                        selectedLead.whatsapp,
+                        `Hola ${selectedLead.fullName}, ya autorizamos tu acceso privado a la demo interactiva de VALA POS en Smart POS. Ingresa desde este enlace (vigente por 7 días): ${fullDemoUrl}`,
+                      )
+                    : "";
+
+                  return (
+                    <div className="rounded-2xl border border-[var(--vala-indigo)]/15 bg-white p-4 shadow-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)]">
+                            <DemoLockIcon className="h-4 w-4" />
+                          </span>
+                          <div>
+                            <p className="text-xs font-extrabold text-[var(--vala-indigo)]">
+                              Demo Privada Smart POS
+                            </p>
+                            <p className="text-[11px] text-[var(--vala-muted)]">
+                              Autorización administrativa de enlace temporal
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold ${
+                            isActive
+                              ? "bg-emerald-100 text-emerald-900"
+                              : demoMeta?.revoked
+                                ? "bg-rose-100 text-rose-900"
+                                : demoRequested
+                                  ? "bg-amber-100 text-amber-900"
+                                  : "bg-[var(--vala-canvas)] text-[var(--vala-muted)]"
+                          }`}
+                        >
+                          {isActive
+                            ? "Autorizada"
+                            : demoMeta?.revoked
+                              ? "Revocada"
+                              : demoRequested
+                                ? "Solicitada"
+                                : "Sin autorizar"}
+                        </span>
+                      </div>
+
+                      {isActive && demoMeta?.accessPath && (
+                        <div className="mt-3 space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs">
+                          <p className="text-[11px] font-bold text-emerald-950">
+                            Vigente hasta:{" "}
+                            {demoMeta.expiresAt
+                              ? new Date(demoMeta.expiresAt).toLocaleString("es-VE")
+                              : "7 días"}
+                            {demoMeta.authorizedBy ? ` · Por ${demoMeta.authorizedBy}` : ""}
+                          </p>
+                          <p className="break-all rounded-lg bg-white px-2.5 py-1.5 font-mono text-[11px] text-[var(--vala-indigo)]">
+                            {fullDemoUrl}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() => void handleCopyDemoLink(demoMeta.accessPath!)}
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--vala-indigo)]/15 bg-white px-3 text-xs font-bold text-[var(--vala-indigo)] hover:bg-[var(--vala-canvas)]"
+                            >
+                              <Copy className="h-3.5 w-3.5" />
+                              Copiar enlace
+                            </button>
+                            <a
+                              href={sendDemoWaHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0F7A43] px-3 text-xs font-bold text-white hover:bg-[#0C6537]"
+                            >
+                              <WhatsAppIcon className="h-3.5 w-3.5" />
+                              Enviar por WhatsApp
+                            </a>
+                            <button
+                              type="button"
+                              disabled={authorizingDemo}
+                              onClick={() => void handleRevokeDemo(selectedLead.id)}
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 text-xs font-bold text-rose-800 hover:bg-rose-50 disabled:opacity-60"
+                            >
+                              <Ban className="h-3.5 w-3.5" />
+                              Revocar
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {!isActive && (
+                        <div className="mt-3">
+                          <button
+                            type="button"
+                            disabled={authorizingDemo}
+                            onClick={() => void handleAuthorizeDemo(selectedLead.id)}
+                            className="vala-btn-primary inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-extrabold disabled:opacity-60"
+                          >
+                            {authorizingDemo ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <SmartPosDeviceIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                            )}
+                            {authorizingDemo
+                              ? "Generando enlace autorizado..."
+                              : "Autorizar acceso a demo Smart POS (7 días)"}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   );
                 })()}
