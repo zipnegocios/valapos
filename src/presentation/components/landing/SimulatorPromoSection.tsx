@@ -11,10 +11,10 @@ import {
 import { SmartPosMockupFrame } from "@/presentation/components/simulator/SmartPosMockupFrame";
 
 const DEMO_MODULES_OVERVIEW = [
-  { code: "01", label: "Venta rápida USD / Bs y Pago Móvil QR" },
-  { code: "02", label: "Mesas, órdenes activas y cocina KDS" },
-  { code: "03", label: "Inventario por almacén y egresos con recibo" },
-  { code: "04", label: "Cierre de caja, conciliación y VALI IA" },
+  { code: "01", label: "Cobro USD/Bs y Pago Móvil validado con banco asociado" },
+  { code: "02", label: "Mesas, comandas y chat interno mesonero-cocina" },
+  { code: "03", label: "Stock por depósito, fiados y gastos por categoría" },
+  { code: "04", label: "Cierre de caja, alertas y consultas con VALI IA" },
 ] as const;
 
 export function SimulatorPromoSection({
@@ -56,12 +56,12 @@ export function SimulatorPromoSection({
                 id="simulator-promo-heading"
                 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
               >
-                Solicita acceso al recorrido guiado de VALA POS en Smart POS
+                ¿Quieres ver VALA POS por dentro? Solicita acceso a la demo privada
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-white/80">
-                El entorno interactivo con los 12 módulos reales de la aplicación nativa está reservado para comercios interesados previa validación administrativa de{" "}
-                <strong className="font-semibold text-white">Solutions Systems 2526 C.A</strong>. Completa la solicitud y recibe tu enlace personalizado.
+                Para cuidar cada detalle de la experiencia, el recorrido interactivo en Smart POS está reservado bajo autorización administrativa de{" "}
+                <strong className="font-semibold text-white">Solutions Systems 2526 C.A</strong>. Pide tu acceso aquí y te enviamos tu enlace personal.
               </p>
 
               <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-white/85 sm:grid-cols-2">

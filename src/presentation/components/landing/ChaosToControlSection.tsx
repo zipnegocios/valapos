@@ -15,31 +15,31 @@ import { ValaBoltIcon } from "@/presentation/components/shared/ValaIcons";
 const PAIN_POINTS = [
   {
     icon: Calculator,
-    chaosTitle: "Calculadora en mano en cada cobro",
-    chaosDesc: "Sacar cuentas entre USD y Bolívares en hora pico frena la fila y genera errores al dar vuelto.",
-    valaTitle: "Conversión dual instantánea",
-    valaDesc: "Muestra el total en USD y Bs con la tasa de referencia BCV y acepta pagos combinados sin enredos.",
+    chaosTitle: "Esperando el capture de Pago Móvil",
+    chaosDesc: "Pegado al teléfono revisando el banco en plena cola, o sin poder darle claves bancarias a quien atiende caja.",
+    valaTitle: "Pago Móvil validado con tu banco asociado",
+    valaDesc: "Validación automática compatible con los bancos asociados al sistema: confirmas al instante sin compartir claves.",
   },
   {
     icon: NotebookPen,
-    chaosTitle: "Cuadernos y notas sueltas de inventario",
-    chaosDesc: "Te enteras que se acabó un producto estrella justo cuando el cliente ya lo pidió en mostrador.",
-    valaTitle: "Descuento vivo y alerta de stock mínimo",
-    valaDesc: "Cada venta rebaja el inventario al instante por almacén y te avisa antes de quedarte sin mercancía.",
+    chaosTitle: "Lápiz, papel y sistemas por separado",
+    chaosDesc: "El punto de venta por un lado, el cuaderno de inventario por otro y la calculadora sacando cuentas a tasa de ayer.",
+    valaTitle: "Solución 360° integrada en un solo equipo",
+    valaDesc: "Ventas USD/Bs a tasa BCV, descuento vivo de stock y alertas de inventario bajo en un mismo flujo ágil.",
   },
   {
     icon: Receipt,
-    chaosTitle: "Gastos del día sin respaldo claro",
-    chaosDesc: "Sacas efectivo de la caja para hielo, insumos o delivery y al cerrar nadie recuerda dónde quedó.",
-    valaTitle: "Egresos registrados con foto del comprobante",
-    valaDesc: "Anota gastos en USD o Bs en segundos y guarda la foto del recibo para que el balance cuadre.",
+    chaosTitle: "Gastos del negocio regados sin soporte",
+    chaosDesc: "Pagas servicios, alquiler, insumos, transporte o nómina en efectivo y al final del mes no sabes dónde quedó la ganancia.",
+    valaTitle: "Módulo de registro de gastos por categoría",
+    valaDesc: "Registra Servicios, Alquiler, Impuestos, Insumos, Mantenimiento, Nómina, Marketing o Transporte con foto del recibo.",
   },
   {
     icon: ClipboardList,
-    chaosTitle: "Horas perdidas cuadrando al final del turno",
-    chaosDesc: "Sumar capturas de Pago Móvil, vouchers y billetes a las 10 de la noche agota a cualquiera.",
-    valaTitle: "Cierre convencional ordenado al correo",
-    valaDesc: "Concilia por método de pago, impuestos, propinas y usuario responsable con reporte PDF y Excel.",
+    chaosTitle: "Fiados en papelitos y cierres eternos",
+    chaosDesc: "Cuentas por cobrar anotadas en cuadernos sueltos y horas perdidas cuadrando la caja al terminar la jornada.",
+    valaTitle: "Fiados claros y cierre directo al correo",
+    valaDesc: "Lleva el control de clientes con saldo pendiente y recibe tu cierre diario conciliado en PDF y Excel.",
   },
 ];
 
@@ -57,16 +57,16 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
-            Del caos diario al control real
+            Adiós al lápiz, al papel y a los captures
           </p>
           <h2
             id="chaos-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
-            Deja atrás el cuaderno, la calculadora y las cuentas a última hora
+            Lo que hoy te quita tiempo en el mostrador, VALA POS lo resuelve en un solo sitio
           </h2>
           <p className="mt-3 text-base text-[var(--vala-muted)] sm:text-lg">
-            Desliza para ver cómo cambia el mostrador de un comercio venezolano cuando pasa de procesos manuales a <strong className="font-semibold text-[var(--vala-indigo)]">VALA POS</strong>.
+            Desliza para comparar el día a día tradicional frente a operar tu negocio con <strong className="font-semibold text-[var(--vala-indigo)]">VALA POS</strong>.
           </p>
         </div>
 
@@ -127,15 +127,15 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="rounded-xl border border-rose-200 bg-white/85 p-3">
-                      <p className="text-[11px] font-bold text-rose-800">Calculadora</p>
+                      <p className="text-[11px] font-bold text-rose-800">Pago Móvil</p>
                       <p className="tabular-nums-strict mt-0.5 text-sm font-extrabold text-rose-950">
-                        ¿Tasa de ayer o hoy?
+                        Esperando capture...
                       </p>
                     </div>
                     <div className="rounded-xl border border-amber-200 bg-white/85 p-3">
-                      <p className="text-[11px] font-bold text-amber-800">Gastos en caja</p>
+                      <p className="text-[11px] font-bold text-amber-800">Gastos y fiados</p>
                       <p className="mt-0.5 text-sm font-extrabold text-amber-950">
-                        3 recibos perdidos
+                        Anotados en papelitos
                       </p>
                     </div>
                   </div>
@@ -158,10 +158,10 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                 <div className="mt-5 space-y-3">
                   <div className="rounded-xl border border-white/15 bg-white/12 p-3.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[var(--vala-cyan-bright)]">Venta #1042 · Multimoneda</span>
+                      <span className="font-bold text-[var(--vala-cyan-bright)]">Venta #1042 · Pago Móvil</span>
                       <span className="inline-flex items-center gap-1 text-emerald-300">
                         <CheckCircle2 className="h-3.5 w-3.5" />
-                        Stock descontado
+                        Validado con banco
                       </span>
                     </div>
                     <div className="mt-2 flex items-baseline justify-between">

@@ -10,28 +10,28 @@ import { WhatsAppIcon } from "@/presentation/components/shared/ValaIcons";
 
 const FAQ_ITEMS = [
   {
-    q: "¿Necesito comprar un terminal Newland obligatorio para empezar con VALA POS?",
-    a: "No es obligatorio. Puedes operar VALA POS desde tu smartphone o tablet Android, y si prefieres un punto de venta físico todo-en-uno con lector NFC/contactless y Dual SIM, contamos con ecosistema compatible en terminales Smart POS Newland (N950S, N750 y N950K).",
+    q: "¿Necesito comprar un punto de venta Newland obligatorio para empezar?",
+    a: "No. Puedes instalar VALA POS directamente en tu smartphone o tablet Android, o elegir un terminal físico Smart POS Newland (N950S, N750 o N950K) trabajando con el banco de tu preferencia dentro de los bancos asociados al sistema.",
   },
   {
-    q: "¿Cómo funciona el cobro con Pago Móvil y tasa de referencia BCV?",
-    a: "VALA POS calcula automáticamente la conversión entre USD y Bolívares usando la tasa de referencia BCV configurada. Para Pago Móvil muestra un código QR en pantalla para tu cliente y te permite registrar de forma ordenada la referencia y el banco en la venta para facilitar tu conciliación diaria.",
+    q: "¿Cómo funciona la validación automática de Pago Móvil y la tasa BCV?",
+    a: "VALA POS calcula al instante el monto en USD y bolívares con la tasa oficial BCV del día y ofrece validación automática de Pago Móvil compatible con los bancos asociados al sistema, eliminando la espera del capture y sin tener que dar claves bancarias a tus empleados.",
   },
   {
-    q: "¿Puedo usar VALA POS en varios dispositivos para mi comercio?",
-    a: "Sí. Puedes usar VALA POS con múltiples usuarios y en varios dispositivos asociados a una misma empresa, manteniendo trazabilidad de quién registra cada venta, gasto o cierre convencional de caja.",
+    q: "¿Qué gastos puedo registrar para ver mis ganancias y pérdidas reales?",
+    a: "El módulo de registro de gastos te permite clasificar cada salida en Servicios, Alquiler, Impuestos, Insumos, Mantenimiento, Nómina, Marketing, Transporte y Otros, adjuntando la foto del comprobante para obtener balances claros.",
   },
   {
-    q: "¿Cómo funciona el cierre de caja y qué reportes llegan al correo?",
-    a: "Al finalizar la jornada realizas el cierre de caja convencional conciliando cada método de pago (efectivo, Pago Móvil, transferencias y tarjetas), impuestos, propinas y usuario responsable. Recibes reportes de cierre, balances generales, resumen ejecutivo en PDF, Excel contable y el Top 5 de productos.",
+    q: "¿Sirve para bodegas, kioscos, mini-boutiques, restaurantes o servicios?",
+    a: "Sí. Se adapta tanto a bodegas, kioscos y mini-boutiques (con ventas rápidas, inventario y control de fiados) como a restaurantes (mesas, comandas y chat interno entre mesonero y cocina) y profesionales de libre actividad como abogados, contadores o talleres.",
   },
   {
     q: "¿Qué puede responder VALI IA sobre mi negocio?",
-    a: "VALI IA analiza la información operativa que tu comercio procesa en el Smart POS o aplicativo para responder preguntas en lenguaje natural sobre ventas, métodos de pago, inventario o gastos, siempre con base en los datos registrados en el sistema.",
+    a: "VALI IA explora la operación registrada en tu negocio para responderte en lenguaje natural a cualquier hora sin llamar al empleado —por ejemplo mesas abiertas, ventas del turno, gastos o stock bajo— e incluso enviar reportes directo a tu correo.",
   },
   {
-    q: "¿Cómo solicito VALA POS para mi comercio?",
-    a: "Solo responde las preguntas rápidas aquí al lado indicando si prefieres punto de venta (con Mercantil o Provincial y el modelo Newland) o tablet/teléfono Android, deja tu teléfono y un asesor de Solutions Systems 2526 C.A te contactará de inmediato.",
+    q: "¿Cómo solicito VALA POS o el acceso a la demo privada?",
+    a: "Completa la solicitud rápida aquí al lado indicando si prefieres punto de venta (con tu banco asociado y modelo Newland) o tu tablet/teléfono Android, o solicita acceso en el formulario de demo privada y un asesor de Solutions Systems 2526 C.A te habilitará el enlace.",
   },
 ];
 

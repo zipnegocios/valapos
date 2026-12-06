@@ -7,19 +7,19 @@ import { ValiNodeIcon } from "@/presentation/components/shared/ValaIcons";
 
 const VALI_PROMPTS = [
   {
-    q: "¿Cuánto vendí hoy en Pago Móvil?",
+    q: "¿Qué está pasando en mi restaurante ahora?",
     a: (rate: number) =>
-      `Según las ventas registradas hoy en tu VALA POS, el total por Pago Móvil suma ${formatUsd(184.0)} (${formatBs(184.0 * rate)}) en 19 transacciones con referencia anotada.`,
+      `Tienes 4 mesas abiertas, 2 pedidos despachados en cocina y ventas del día por ${formatUsd(268.0)} (${formatBs(268.0 * rate)}). ¿Deseas que envíe el resumen detallado a tu correo?`,
   },
   {
-    q: "¿Qué productos están cerca de stock mínimo?",
+    q: "¿Cuánto llevo en gastos de Servicios e Insumos?",
+    a: (rate: number) =>
+      `Esta semana registraste ${formatUsd(92.0)} (${formatBs(92.0 * rate)}) en Servicios, Insumos y Transporte con comprobantes guardados, dejando un balance positivo de ${formatUsd(418.5)}.`,
+  },
+  {
+    q: "¿Qué productos están bajos y qué fiados faltan?",
     a: () =>
-      "En tu inventario actual hay 2 productos cerca del mínimo configurado: Café Molido 500g (4 und. en Estante A2) y Vaso Térmico 12oz (12 und.).",
-  },
-  {
-    q: "¿Cuál fue el balance entre ingresos y gastos?",
-    a: (rate: number) =>
-      `Hoy registraste ${formatUsd(412.5)} en ventas y ${formatUsd(38.0)} en gastos con recibo adjunto, dejando un balance operativo diario de ${formatUsd(374.5)} (${formatBs(374.5 * rate)}).`,
+      "Alerta de stock mínimo en Café Molido 500g (4 und.) y Refresco 1.5L (6 und.). Además hay 3 cuentas por cobrar (fiados) pendientes por un total de $34,50.",
   },
 ];
 
@@ -32,56 +32,56 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
-            Respaldo operativo real
+            Tu negocio clarito a cualquier hora
           </p>
           <h2
             id="accents-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
-            Más visibilidad sobre tu equipo, tus márgenes y tus datos del día
+            Pregunta por tu comercio sin llamar al empleado y recibe alertas a tiempo
           </h2>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* Card 1: Multiusuario, Multibanco y Trazabilidad */}
+          {/* Card 1: Bancos asociados, Multiusuario y Alertas */}
           <article className="vala-card vala-hover-lift rounded-[2rem] p-6">
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)] shadow-md">
               <Users className="h-6 w-6" />
             </div>
             <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
-              Multiusuario, multibanco y trazabilidad por turno
+              Tu banco asociado, equipo por roles y alertas en vivo
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
-              Asigna accesos diferenciados para tu equipo y utiliza tu misma empresa en varios dispositivos Android o Smart POS Newland. Cada cobro, gasto y cierre queda asociado al usuario responsable y al banco utilizado.
+              Trabaja con el banco asociado de tu preferencia y da acceso a tu equipo sin compartir claves bancarias. Recibe alertas oportunas de inventario bajo y actividad relevante en tu negocio.
             </p>
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
               <span className="rounded-lg bg-[var(--vala-canvas)] px-2.5 py-1 text-[var(--vala-indigo)]">
-                Roles por usuario
+                Bancos asociados
               </span>
               <span className="rounded-lg bg-[var(--vala-canvas)] px-2.5 py-1 text-[var(--vala-indigo)]">
-                Multibanco
+                Roles de usuario
               </span>
               <span className="rounded-lg bg-[var(--vala-canvas)] px-2.5 py-1 text-[var(--vala-indigo)]">
-                Varios dispositivos
+                Alertas activas
               </span>
             </div>
           </article>
 
-          {/* Card 2: Inventario, Almacenes y Márgenes */}
+          {/* Card 2: Módulo de Gastos y Cuentas Fiadas */}
           <article className="vala-card vala-hover-lift rounded-[2rem] p-6">
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--vala-violet)] to-[var(--vala-indigo)] text-white shadow-md">
               <Layers className="h-6 w-6" />
             </div>
             <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
-              Almacenes, estanterías y márgenes claros desde el catálogo
+              Registro de gastos por categoría y cuentas por cobrar (fiados)
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
-              Organiza tus entradas y salidas de mercancía por almacén y estantería, define alertas de stock mínimo y configura costos y precios en tu catálogo para conocer qué productos impulsan realmente tu negocio.
+              Clasifica cada salida en Servicios, Alquiler, Impuestos, Insumos, Mantenimiento, Nómina, Marketing, Transporte u Otros, y mantén al día las cuentas fiadas de tus clientes para conocer tu balance real.
             </p>
             <div className="mt-5 rounded-xl border border-[var(--vala-indigo)]/10 bg-[var(--vala-canvas)] p-3">
               <div className="flex items-center justify-between text-xs font-bold text-[var(--vala-indigo)]">
-                <span>Top rotación · Café Especial</span>
-                <span className="tabular-nums-strict text-emerald-700">Stock activo</span>
+                <span>Balance diario · Ingresos vs Gastos</span>
+                <span className="tabular-nums-strict text-emerald-700">Al día</span>
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--vala-indigo)]/10">
                 <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[var(--vala-violet)] to-[var(--vala-cyan)]" />
@@ -101,10 +101,10 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
             </div>
 
             <h3 className="mt-5 text-xl font-extrabold">
-              Pregunta por tu negocio en lenguaje natural
+              Pregúntale a VALI IA qué pasa en tu local a cualquier hora
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-white/75">
-              VALI IA es un motor de inteligencia artificial que analiza la información que procesas en tu Smart POS o aplicativo para responder consultas del día a día con base en los datos registrados en el sistema.
+              VALI IA explora toda la operación registrada en tu negocio para responderte en lenguaje natural sin tener que llamar al empleado, e incluso enviarte el reporte al correo electrónico.
             </p>
 
             {/* Interactive prompt chips */}

@@ -33,7 +33,7 @@ export default async function HomePage() {
         />
 
         <main className="md:pl-[92px]">
-          {/* 2. Hero Above the Fold */}
+          {/* 1. Hero Directo: Solución 360° sin lápiz ni papel + Slider Smart POS / Smartphone-Tablet */}
           <HeroSection
             heroSlot={mediaBySlot.hero_smartpos}
             bcvRate={settings.bcvReferenceRate}
@@ -41,19 +41,28 @@ export default async function HomePage() {
             whatsappMessage={settings.whatsappDefaultMessage}
           />
 
-          {/* 3. Agitación del Problema ("Del caos diario al control real") */}
+          {/* 2. Dolores Reales ("Del caos diario al orden en vivo") */}
           <ChaosToControlSection bcvRate={settings.bcvReferenceRate} />
 
-          {/* 4. Los 3 Pilares en Bento Grid Vivo */}
-          <PillarsBentoSection bcvRate={settings.bcvReferenceRate} />
-
-          {/* 5. Selector "Camaleón" por Tipo de Negocio */}
+          {/* 3. Eje 1 — Identificación por Tipo de Comercio */}
           <BusinessSelectorSection
             mediaBySlot={mediaBySlot}
             bcvRate={settings.bcvReferenceRate}
           />
 
-          {/* 6. Bloque Recorrido Interactivo en Smart POS (Capturas reales de public/manual-vala/) */}
+          {/* 4. Eje 2 — Cómo te alivia el día (3 Pilares interactivos simplificados) */}
+          <PillarsBentoSection bcvRate={settings.bcvReferenceRate} />
+
+          {/* 5. VALI IA en lenguaje criollo, Alertas y Respaldo Operativo */}
+          <ValueAccentsSection bcvRate={settings.bcvReferenceRate} />
+
+          {/* 6. Flexibilidad de Equipo: Smart POS Newland (N950S, N750, N950K) o tu Android */}
+          <HardwareShowcaseSection
+            mediaBySlot={mediaBySlot}
+            whatsappNumber={settings.whatsappNumber}
+          />
+
+          {/* 7. Filtro Exclusivo: Solicitud de Acceso a Demo Privada en Smart POS */}
           {SIMULATOR_ENABLED && (
             <SimulatorPromoSection
               previewSlot={mediaBySlot.simulator_preview}
@@ -61,16 +70,7 @@ export default async function HomePage() {
             />
           )}
 
-          {/* 7. Vitrina Hardware Newland (N950S, N750, N950K) */}
-          <HardwareShowcaseSection
-            mediaBySlot={mediaBySlot}
-            whatsappNumber={settings.whatsappNumber}
-          />
-
-          {/* 8. Acentos de Valor y Respaldo Operativo (incluye VALI IA) */}
-          <ValueAccentsSection bcvRate={settings.bcvReferenceRate} />
-
-          {/* 9. Confianza, FAQ y Flujo Interactivo de Adquisición */}
+          {/* 8. Confianza, Preguntas Frecuentes y Solicitud Rápida Multipasos */}
           <TrustFaqLeadSection
             testimonials={testimonials}
             whatsappNumber={settings.whatsappNumber}

@@ -5,8 +5,8 @@ import {
   CheckCircle2,
   Flame,
   ShoppingBag,
+  Store,
   UtensilsCrossed,
-  Wrench,
 } from "lucide-react";
 import { useState } from "react";
 import type { MediaSlotKey, ResolvedMediaSlot } from "@/domain/entities/media-asset";
@@ -29,40 +29,83 @@ interface SectorConfig {
 
 const SECTORS: SectorConfig[] = [
   {
+    id: "bodegas_kioscos",
+    tabLabel: "Bodegas y Kioscos",
+    title: "Bodegas, Víveres y Kioscos",
+    subtitle:
+      "Ideal para el kiosquito de chucherías, refrescos, jugos, cigarrillos, revistas y la bodega de víveres: cobra rápido por unidad o peso/kilo, descuenta tu mercancía y lleva al día las cuentas de clientes fiados.",
+    slotKey: "sector_retail",
+    icon: Store,
+    accentGradient: "from-[var(--vala-cyan)] to-[var(--vala-indigo)]",
+    bullets: [
+      "Ventas ágiles por unidad o peso/kilo con conversión automática USD/Bs",
+      "Control claro de inventario, alertas de stock bajo y cuentas por cobrar (fiados)",
+      "Validación automática de Pago Móvil con bancos asociados sin depender del capture",
+    ],
+    previewHeader: "Mostrador · Bodega / Kiosco",
+    previewBadge: "Venta rápida",
+    previewRows: [
+      { label: "Queso blanco duro (0.75 kg)", meta: "Por peso · $6.40/kg", amountUsd: 4.8 },
+      { label: "Refresco 1.5L + Chucherías", meta: "Estante A1 · Stock descontado", amountUsd: 3.5 },
+      { label: "Abono cuenta cliente fiado", meta: "Cuenta por cobrar al día", amountUsd: 5.0 },
+    ],
+  },
+  {
+    id: "mini_boutiques",
+    tabLabel: "Mini-Boutiques y Tiendas",
+    title: "Mini-Boutiques, Locales y Comercios de Pueblo",
+    subtitle:
+      "Pensado para boutiques en centros comerciales pequeños, tiendas de ropa, ferreterías y locales en todo el país: todo tu punto de venta, inventario por depósito y registro de gastos sin necesitar una computadora.",
+    slotKey: "sector_talleres",
+    icon: ShoppingBag,
+    accentGradient: "from-[var(--vala-indigo)] to-[var(--vala-violet)]",
+    bullets: [
+      "Punto de venta, inventario por almacén/estantería y balance en un solo equipo",
+      "Registro de gastos del local (Alquiler, Servicios, Insumos, Nómina, Marketing)",
+      "Control multiusuario en varios dispositivos de tu misma empresa sin compartir claves",
+    ],
+    previewHeader: "Local 12 · Mini-Boutique",
+    previewBadge: "Depósito + Caja",
+    previewRows: [
+      { label: "Blusa lino talla M", meta: "Estante B2 · Stock -1", amountUsd: 22.0 },
+      { label: "Cartera cuero sintético", meta: "Vitrina · Pago Móvil validado", amountUsd: 18.0 },
+    ],
+  },
+  {
     id: "restaurantes",
-    tabLabel: "Restaurantes",
+    tabLabel: "Restaurantes y Cafés",
     title: "Restaurantes, Cafés y Bares",
     subtitle:
-      "Atiende salón y barra sin perder pedidos: mesas abiertas, edición ágil de órdenes, pantalla de cocina (KDS) y cálculo claro de propinas.",
+      "Atiende salón y barra sin enredos: mesas abiertas, edición en vivo de comandas, chat interno entre el mesonero y la cocina, despacho KDS y cierre ordenado por mesa.",
     slotKey: "sector_restaurantes",
     icon: UtensilsCrossed,
     accentGradient: "from-[var(--vala-violet)] to-[var(--vala-indigo)]",
     bullets: [
-      "Mapa de mesas activas con órdenes abiertas editables en vivo",
-      "Envío de ítems con preparación directo a pantalla de cocina (KDS)",
-      "Cálculo ordenado de propinas y división de pagos USD/Bs al cerrar",
+      "Mapa de mesas activas con comandas editables en vivo",
+      "Chat interno entre mesonero y cocina + pantalla de despacho (KDS)",
+      "Pregunta a VALI IA cuántas mesas hay abiertas sin llamar al encargado",
     ],
     previewHeader: "Mesa 04 · Terraza",
-    previewBadge: "En cocina (KDS)",
+    previewBadge: "Chat Cocina + KDS",
     previewRows: [
-      { label: "2x Burger Artesanal", meta: "Sin cebolla · Cocina", amountUsd: 18.0 },
-      { label: "2x Papelón con limón", meta: "Barra · Listo", amountUsd: 5.0 },
+      { label: "2x Burger Artesanal", meta: "Nota cocina: sin cebolla · Listo", amountUsd: 18.0 },
+      { label: "2x Papelón con limón", meta: "Barra · Despachado", amountUsd: 5.0 },
       { label: "Propina sugerida (10%)", meta: "Servicio", amountUsd: 2.3 },
     ],
   },
   {
     id: "comida_rapida",
     tabLabel: "Comida Rápida",
-    title: "Comida Rápida y Ambulante",
+    title: "Comida Rápida, Carritos y Food Trucks",
     subtitle:
-      "Atiende filas en segundos con modo Venta Rápida, combos de un toque y portabilidad con Wi-Fi/4G e impresora integrada según modelo en ecosistema Newland.",
+      "Despacha filas en segundos con modo Venta Rápida, combos de un toque y portabilidad con Wi-Fi/4G en tu Smart POS Newland o directamente en tu teléfono Android.",
     slotKey: "sector_comida_rapida",
     icon: Flame,
     accentGradient: "from-orange-500 to-[var(--vala-violet)]",
     bullets: [
-      "Modo Venta Rápida y combos listos en un toque para horas pico",
-      "Cobro multimoneda ágil en mostrador, food truck o feria",
-      "Portabilidad con conectividad Wi-Fi/4G en Android y Smart POS Newland",
+      "Modo Venta Rápida y combos en un toque para horas pico",
+      "Cobro multimoneda y validación de Pago Móvil al instante en mostrador o calle",
+      "Portabilidad con Dual SIM 4G/Wi-Fi en Smart POS Newland o smartphone Android",
     ],
     previewHeader: "Venta Rápida #219",
     previewBadge: "Mostrador",
@@ -72,66 +115,24 @@ const SECTORS: SectorConfig[] = [
     ],
   },
   {
-    id: "retail",
-    tabLabel: "Retail y Tiendas",
-    title: "Retail, Ferreterías, Víveres y Licorerías",
+    id: "libre_actividad",
+    tabLabel: "Servicios y Libre Actividad",
+    title: "Profesionales, Talleres y Prestadores de Servicios",
     subtitle:
-      "Catálogos amplios por unidad o por peso/kilo, almacenes y estanterías, descuento automático de inventario y control por usuario responsable.",
-    slotKey: "sector_retail",
-    icon: ShoppingBag,
-    accentGradient: "from-[var(--vala-cyan)] to-[var(--vala-indigo)]",
-    bullets: [
-      "Venta por unidad o peso/kilo con cálculo exacto USD/Bs",
-      "Inventario de entradas y salidas con almacenes, estanterías y stock mínimo",
-      "Control multiusuario en varios dispositivos de tu misma empresa",
-    ],
-    previewHeader: "Mostrador · Catálogo",
-    previewBadge: "Almacén Central",
-    previewRows: [
-      { label: "Queso blanco duro (0.75 kg)", meta: "Por peso · $6.40/kg", amountUsd: 4.8 },
-      { label: "Harina de maíz 1kg x2", meta: "Estante B1 · Stock -2", amountUsd: 3.2 },
-    ],
-  },
-  {
-    id: "talleres",
-    tabLabel: "Talleres y Especializados",
-    title: "Comercios Especializados y Talleres",
-    subtitle:
-      "Para mascotas, caucheras, viveros y talleres: combina productos físicos con servicios intangibles, arma combos de servicio y respalda cada gasto.",
-    slotKey: "sector_talleres",
-    icon: Wrench,
-    accentGradient: "from-[var(--vala-indigo)] to-[var(--vala-cyan)]",
-    bullets: [
-      "Catálogo mixto de repuestos/insumos físicos y mano de obra o servicios",
-      "Combos de servicio listos para cotizar y cobrar en un flujo limpio",
-      "Registro inmediato de gastos operativos con foto del recibo",
-    ],
-    previewHeader: "Orden de Servicio #084",
-    previewBadge: "Producto + Servicio",
-    previewRows: [
-      { label: "Alineación y balanceo", meta: "Servicio intangible", amountUsd: 20.0 },
-      { label: "Válvula reforzada x2", meta: "Stock almacén -2", amountUsd: 6.0 },
-    ],
-  },
-  {
-    id: "emprendedores",
-    tabLabel: "Emprendedores",
-    title: "Servicios y Emprendedores",
-    subtitle:
-      "Empieza desde tu propio smartphone Android: emite recibos digitales, cobra ordenado en USD/Bs y ten claridad real entre lo que entra y lo que sale.",
+      "Para abogados, contadores, consultorios, talleres, caucheras y emprendedores de libre actividad: cobra desde tu propio smartphone o tablet Android, combina productos con servicios y registra cada gasto.",
     slotKey: "sector_emprendedores",
     icon: Briefcase,
     accentGradient: "from-[var(--vala-violet)] to-[var(--vala-cyan)]",
     bullets: [
-      "Arranque ágil desde tu teléfono o tablet Android sin complicaciones",
-      "Recibos digitales limpios para enviar por WhatsApp o correo",
-      "Visibilidad real diaria entre ingresos multimoneda y gastos del negocio",
+      "Instálalo en tu propio teléfono o tablet Android sin trámites complicados",
+      "Combina honorarios o servicios intangibles con repuestos o materiales",
+      "Recibos digitales limpios y balance real entre ingresos y gastos operativos",
     ],
-    previewHeader: "Recibo Digital #038",
+    previewHeader: "Honorarios / Servicio #038",
     previewBadge: "Android Móvil",
     previewRows: [
-      { label: "Sesión de asesoría / servicio", meta: "Servicio", amountUsd: 35.0 },
-      { label: "Material incluido", meta: "Catálogo", amountUsd: 5.0 },
+      { label: "Asesoría / Servicio profesional", meta: "Servicio intangible", amountUsd: 35.0 },
+      { label: "Insumos o recaudo incluido", meta: "Catálogo", amountUsd: 5.0 },
     ],
   },
 ];
@@ -159,16 +160,16 @@ export function BusinessSelectorSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
-            Se adapta a tu forma de vender
+            Pensado para tu tipo de comercio
           </p>
           <h2
             id="business-selector-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
-            Un mismo VALA POS, ajustado al ritmo de tu comercio
+            Desde el kiosco y la bodega hasta el restaurante o tu oficina
           </h2>
           <p className="mt-3 text-base text-[var(--vala-muted)]">
-            Toca tu giro de negocio para ver cómo VALA POS organiza tus ventas, inventario y cierre sin complicarte.
+            Elige el perfil más parecido a tu negocio y mira cómo VALA POS se ajusta a tu manera real de trabajar.
           </p>
         </div>
 

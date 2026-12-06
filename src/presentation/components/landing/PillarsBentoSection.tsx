@@ -18,6 +18,17 @@ import { useState } from "react";
 import { bsToUsd, formatBs, formatUsd, usdToBs } from "@/domain/services/currency";
 
 const PRESETS_USD = [5, 12.5, 25, 48];
+const EXPENSE_CATEGORIES = [
+  "Servicios",
+  "Alquiler",
+  "Impuestos",
+  "Insumos",
+  "Mantenimiento",
+  "Nómina",
+  "Marketing",
+  "Transporte",
+  "Otros",
+] as const;
 
 export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
   // Pillar 1: Interactive USD <-> Bs Converter + QR view
@@ -29,9 +40,11 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
   const usdValue = direction === "usd_to_bs" ? numericVal : bsToUsd(numericVal, bcvRate);
   const bsValue = direction === "usd_to_bs" ? usdToBs(numericVal, bcvRate) : numericVal;
 
-  // Pillar 2: Interactive Stock -1 & Expense receipt
+  // Pillar 2: Interactive Stock -1 & Categorized Expense registration
   const [stockCount, setStockCount] = useState(14);
   const [stockPulse, setStockPulse] = useState(false);
+  const [selectedExpenseCat, setSelectedExpenseCat] =
+    useState<(typeof EXPENSE_CATEGORIES)[number]>("Servicios");
   const [expenseLogged, setExpenseLogged] = useState(false);
 
   const handleSimulateSale = () => {
@@ -53,16 +66,16 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
-            Los 3 pilares de VALA POS
+            Cómo te alivia el día
           </p>
           <h2
             id="pillars-heading"
             className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
-            Toca, prueba y comprueba lo simple que es tu operación diaria
+            Cobra, registra tus gastos y cuadra tu caja sin complicaciones
           </h2>
           <p className="mt-3 text-base text-[var(--vala-muted)]">
-            Cada tarjeta es interactiva: calcula un cobro USD/Bs, simula una venta que rebaja stock y envía un cierre diario de ejemplo.
+            Prueba aquí mismo las tres piezas clave del día a día: cobro con tasa BCV, registro de gastos y stock, y cierre directo al correo.
           </p>
         </div>
 
@@ -81,10 +94,10 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
               </div>
 
               <h3 className="mt-4 text-2xl font-extrabold text-[var(--vala-indigo)]">
-                Conversor USD ↔ Bs y Pago Móvil con QR en pantalla
+                Conversor USD ↔ Bs y Pago Móvil validado con bancos asociados
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--vala-muted)]">
-                Cobra en efectivo, transferencias, tarjetas o Pago Móvil mostrando tu QR al cliente y registrando el número de referencia ordenadamente.
+                Cobra en efectivo, transferencias, tarjetas o Pago Móvil mostrando QR y validando automáticamente con los bancos asociados al sistema.
               </p>
 
               {/* Playable Converter Widget */}
@@ -192,7 +205,7 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                         Total: {formatBs(bsValue)}
                       </p>
                       <p className="mt-0.5 text-[11px] text-[var(--vala-muted)]">
-                        Luego registras la referencia y el banco en la venta.
+                        Confirmación automática compatible con bancos asociados.
                       </p>
                     </div>
                   </div>
@@ -205,13 +218,13 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
           <article className="vala-card flex flex-col justify-between rounded-[2rem] p-6 lg:col-span-4">
             <div>
               <p className="border-b border-[var(--vala-indigo)]/10 pb-3 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-indigo)]">
-                02 · Stock y egresos
+                02 · Stock, fiados y gastos
               </p>
               <h3 className="mt-4 text-2xl font-extrabold text-[var(--vala-indigo)]">
-                Inventario vivo, almacenes y gastos con foto
+                Inventario vivo, cuentas fiadas y módulo de registro de gastos
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--vala-muted)]">
-                Vende por unidad, peso/kilo, servicios o combos. Controla entradas, salidas, estanterías, alertas de stock mínimo y egresos diarios.
+                Controla stock por almacén, lleva tus cuentas por cobrar (fiados) y clasifica cada gasto con foto del recibo para ver tu ganancia real.
               </p>
 
               {/* Playable Stock Box Widget */}
@@ -269,8 +282,30 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                   </button>
                 </div>
 
-                {/* Expense Receipt Toggle */}
+                {/* Categorized Expense Module Demo */}
                 <div className="mt-3 border-t border-[var(--vala-indigo)]/10 pt-3">
+                  <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--vala-muted)]">
+                    Módulo de registro de gastos
+                  </p>
+                  <div className="mb-2 flex flex-wrap gap-1">
+                    {EXPENSE_CATEGORIES.map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          setSelectedExpenseCat(cat);
+                          setExpenseLogged(true);
+                        }}
+                        className={`rounded-lg px-2 py-1 text-[11px] font-bold transition-colors ${
+                          selectedExpenseCat === cat && expenseLogged
+                            ? "bg-[var(--vala-indigo)] text-white"
+                            : "bg-white text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10 hover:bg-[var(--vala-violet)]/10"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
                     onClick={() => setExpenseLogged((v) => !v)}
@@ -279,8 +314,8 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
                     <span className="tabular-nums-strict inline-flex items-center gap-2">
                       <Receipt className="h-4 w-4 text-[var(--vala-cyan)]" />
                       {expenseLogged
-                        ? `Gasto registrado: Hielo + bolsas (${formatUsd(8)})`
-                        : "Simular registro de gasto con foto"}
+                        ? `Gasto en ${selectedExpenseCat} (${formatUsd(18)}) · Foto OK`
+                        : `Registrar gasto en ${selectedExpenseCat} con foto`}
                     </span>
                     {expenseLogged && (
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -295,13 +330,13 @@ export function PillarsBentoSection({ bcvRate }: { bcvRate: number }) {
           <article className="vala-card-dark flex flex-col justify-between rounded-[2rem] p-6 text-white lg:col-span-3">
             <div>
               <p className="border-b border-white/12 pb-3 text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
-                03 · Cierre diario
+                03 · Cierre diario y alertas
               </p>
               <h3 className="mt-4 text-2xl font-extrabold">
-                Cierre sin estrés y reporte directo al correo
+                Cierre sin estrés y alertas en tu teléfono
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/75">
-                Concilia cada turno por método de pago, impuestos, propinas y usuario. Recibe cada día tu PDF ejecutivo, Excel y Top 5 de productos.
+                Concilia por método de pago, banco y usuario. Recibe alertas de stock bajo y actividad del negocio, además de tu PDF y Excel al correo.
               </p>
 
               {/* Daily Report Dispatch Interactive Demo */}

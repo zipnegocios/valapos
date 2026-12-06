@@ -213,16 +213,16 @@ export function HardwareShowcaseSection({
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
-              Ecosistema físico Smart POS Newland
+              Flexibilidad total de equipo y banco asociado
             </p>
             <h2
               id="hardware-heading"
               className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
             >
-              Úsalo en tu Android o en terminales Smart POS Newland
+              Trabaja con tu banco asociado en Smart POS Newland o en tu propio Android
             </h2>
             <p className="mt-2.5 text-base text-[var(--vala-muted)]">
-              VALA POS funciona en smartphones y tablets Android y está diseñado para operar también en equipos físicos Newland verificados. Explora los 3 modelos disponibles según tu operación.
+              Selecciona el banco de tu preferencia dentro de los bancos asociados al sistema (como Mercantil o Provincial) y elige el terminal Newland ideal, o instala VALA POS directo en tu smartphone o tablet Android.
             </p>
           </div>
 
