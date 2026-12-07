@@ -7,6 +7,7 @@ export type ValaBoltTone = "brand" | "cyan" | "white" | "current";
 
 export interface ValaBoltLottieProps {
   tone?: ValaBoltTone;
+  loop?: boolean;
   className?: string;
 }
 
@@ -158,6 +159,7 @@ export function ValaBoltSvg({
  */
 export function ValaBoltLottie({
   tone = "current",
+  loop = false,
   className = "h-4 w-4",
 }: ValaBoltLottieProps) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -211,7 +213,7 @@ export function ValaBoltLottie({
         const anim = lottie.loadAnimation({
           container: hostRef.current,
           renderer: "svg",
-          loop: false,
+          loop,
           autoplay: false,
           animationData: tintedData,
           rendererSettings: {
@@ -234,7 +236,7 @@ export function ValaBoltLottie({
       }
     };
 
-    // 1. Viewport Observer: lazy-loads on first entry & re-energizes every time it leaves and re-enters on scroll
+    // 1. Viewport Observer: lazy-loads on first entry & re-energizes (or resumes loop) every time it enters on scroll
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -242,12 +244,20 @@ export function ValaBoltLottie({
         if (entry.isIntersecting) {
           if (!wasVisibleRef.current) {
             wasVisibleRef.current = true;
-            void ensureMountedAndPlay();
+            if (mountedLottieRef.current && loop && animRef.current) {
+              animRef.current.play();
+            } else {
+              void ensureMountedAndPlay();
+            }
           }
         } else {
           wasVisibleRef.current = false;
           if (animRef.current) {
-            animRef.current.goToAndStop(0, true);
+            if (loop) {
+              animRef.current.pause();
+            } else {
+              animRef.current.goToAndStop(0, true);
+            }
           }
         }
       },
@@ -304,7 +314,7 @@ export function ValaBoltLottie({
       }
       mountedLottieRef.current = false;
     };
-  }, [tone]);
+  }, [tone, loop]);
 
   return (
     <span

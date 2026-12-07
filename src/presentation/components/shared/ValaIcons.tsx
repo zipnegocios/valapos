@@ -20,6 +20,10 @@ export interface ValaBoltIconProps {
    * Por defecto true; con prefers-reduced-motion siempre muestra el SVG estático oficial.
    */
   animated?: boolean;
+  /**
+   * Reproduce la animación Lottie en bucle infinito mientras es visible en el viewport.
+   */
+  loop?: boolean;
   className?: string;
 }
 
@@ -46,12 +50,13 @@ export function WhatsAppIcon({ className = "h-5 w-5", ...props }: IconProps) {
 export function ValaBoltIcon({
   tone = "current",
   animated = true,
+  loop = false,
   className = "h-4 w-4",
 }: ValaBoltIconProps) {
   if (!animated) {
     return <ValaBoltSvg tone={tone} className={className} />;
   }
-  return <ValaBoltLottie tone={tone} className={className} />;
+  return <ValaBoltLottie tone={tone} loop={loop} className={className} />;
 }
 
 /**

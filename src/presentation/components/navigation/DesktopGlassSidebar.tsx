@@ -548,7 +548,7 @@ export function DesktopGlassSidebar({
                 aria-label="Formalizar solicitud"
                 className="group vala-btn-cyan relative inline-flex h-10 w-10 items-center justify-center rounded-full"
               >
-                <ValaBoltIcon tone="brand" className="h-[18px] w-[18px]" />
+                <ValaBoltIcon tone="brand" loop className="h-[92%] w-[92%]" />
                 <span className="vala-liquid-glass-tooltip pointer-events-none absolute left-[calc(100%+14px)] whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                   Formalizar solicitud
                 </span>
