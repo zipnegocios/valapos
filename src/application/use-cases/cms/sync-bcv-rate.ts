@@ -9,6 +9,7 @@ import type { ISiteSettingRepository } from "@/domain/repositories/setting-repos
 
 export interface DailyBcvRateResult {
   rate: number;
+  euroRate: number | null;
   updatedAt: string | null;
   syncedDay: string | null;
   source: BcvRateSource;
@@ -72,10 +73,13 @@ export class SyncDailyBcvRateUseCase {
       !forceRefresh &&
       persisted &&
       persisted.bcvRateSyncedDay === todayCaracas &&
-      persisted.bcvReferenceRate > 0
+      persisted.bcvReferenceRate > 0 &&
+      (persisted.bcvRateSource !== "dolarapi_bcv" ||
+        (persisted.bcvEuroReferenceRate !== null && persisted.bcvEuroReferenceRate > 0))
     ) {
       const fromDb: DailyBcvRateResult = {
         rate: persisted.bcvReferenceRate,
+        euroRate: persisted.bcvEuroReferenceRate,
         updatedAt: persisted.bcvRateUpdatedAt,
         syncedDay: persisted.bcvRateSyncedDay,
         source: persisted.bcvRateSource,
@@ -119,8 +123,14 @@ export class SyncDailyBcvRateUseCase {
   ): Promise<DailyBcvRateResult> {
     try {
       const quote = await this.provider.fetchOfficialBcvRate();
+      const resolvedEuroRate =
+        typeof quote.euroRate === "number" && Number.isFinite(quote.euroRate) && quote.euroRate > 0
+          ? quote.euroRate
+          : persisted?.bcvEuroReferenceRate ?? null;
+
       const result: DailyBcvRateResult = {
         rate: quote.rate,
+        euroRate: resolvedEuroRate,
         updatedAt: quote.updatedAt,
         syncedDay: todayCaracas,
         source: "dolarapi_bcv",
@@ -130,6 +140,7 @@ export class SyncDailyBcvRateUseCase {
       try {
         await this.settingRepo.updateMany({
           bcvReferenceRate: result.rate,
+          bcvEuroReferenceRate: result.euroRate,
           bcvRateUpdatedAt: result.updatedAt,
           bcvRateSyncedDay: result.syncedDay,
           bcvRateSource: "dolarapi_bcv",
@@ -160,6 +171,7 @@ export class SyncDailyBcvRateUseCase {
     if (persisted && persisted.bcvReferenceRate > 0) {
       return {
         rate: persisted.bcvReferenceRate,
+        euroRate: persisted.bcvEuroReferenceRate,
         updatedAt: persisted.bcvRateUpdatedAt,
         syncedDay: persisted.bcvRateSyncedDay,
         source: persisted.bcvRateSource,
@@ -168,6 +180,7 @@ export class SyncDailyBcvRateUseCase {
 
     return {
       rate: DEFAULT_SITE_SETTINGS.bcvReferenceRate,
+      euroRate: DEFAULT_SITE_SETTINGS.bcvEuroReferenceRate,
       updatedAt: null,
       syncedDay: null,
       source: "fallback",

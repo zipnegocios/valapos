@@ -38,6 +38,7 @@ export default async function HomePage() {
           <HeroSection
             heroSlot={mediaBySlot.hero_smartpos}
             bcvRate={settings.bcvReferenceRate}
+            bcvEuroRate={settings.bcvEuroReferenceRate}
             whatsappNumber={settings.whatsappNumber}
             whatsappMessage={settings.whatsappDefaultMessage}
           />

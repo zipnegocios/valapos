@@ -65,6 +65,7 @@ export async function getPublicSiteData(): Promise<PublicSiteData> {
   const settings: SiteSettingsMap = {
     ...baseSettings,
     bcvReferenceRate: bcvQuote.rate,
+    bcvEuroReferenceRate: bcvQuote.euroRate,
     bcvRateUpdatedAt: bcvQuote.updatedAt,
     bcvRateSyncedDay: bcvQuote.syncedDay,
     bcvRateSource: bcvQuote.source,

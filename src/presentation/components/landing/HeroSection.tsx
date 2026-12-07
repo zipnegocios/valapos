@@ -24,13 +24,16 @@ const HERO_ROTATING_PHRASES: ReadonlyArray<{
 ];
 
 const ROTATOR_INTERVAL_MS = 3500;
+const BCV_CURRENCY_INTERVAL_MS = 3800;
 
 export function HeroSection({
   heroSlot,
   bcvRate,
+  bcvEuroRate = null,
 }: {
   heroSlot: ResolvedMediaSlot;
   bcvRate: number;
+  bcvEuroRate?: number | null;
   whatsappNumber?: string;
   whatsappMessage?: string;
 }) {
@@ -38,9 +41,44 @@ export function HeroSection({
   const swipeStartX = useRef<number | null>(null);
   const [deviceMode, setDeviceMode] = useState<HeroDeviceMode>("smartpos");
   const [phraseIndex, setPhraseIndex] = useState(0);
+  const [bcvCurrency, setBcvCurrency] = useState<"USD" | "EUR">("USD");
   const [paused, setPaused] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [scrollShift, setScrollShift] = useState(0);
+
+  const hasEuroRate =
+    typeof bcvEuroRate === "number" && Number.isFinite(bcvEuroRate) && bcvEuroRate > 0;
+
+  // Alternate official BCV USD & EUR display inside the floating chip (never both at once; respects reduced motion)
+  useEffect(() => {
+    if (!hasEuroRate) return;
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mediaQuery.matches) return;
+
+    let timer: number | undefined;
+    const startTimer = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        setBcvCurrency((prev) => (prev === "USD" ? "EUR" : "USD"));
+      }, BCV_CURRENCY_INTERVAL_MS);
+    };
+
+    const handlePreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        if (timer !== undefined) window.clearInterval(timer);
+        setBcvCurrency("USD");
+      } else {
+        startTimer();
+      }
+    };
+
+    startTimer();
+    mediaQuery.addEventListener("change", handlePreferenceChange);
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      mediaQuery.removeEventListener("change", handlePreferenceChange);
+    };
+  }, [hasEuroRate]);
 
   // Smooth rotating Hero H1 every 3.5s (strictly respects prefers-reduced-motion)
   useEffect(() => {
@@ -355,7 +393,7 @@ export function HeroSection({
                     height={773}
                     loading="eager"
                     decoding="async"
-                    className="relative z-10 w-[80%] max-w-[430px] select-none object-contain drop-shadow-[0_24px_38px_rgba(27,14,68,0.26)] sm:w-[82%]"
+                    className="animate-vala-device-down relative z-10 w-[80%] max-w-[430px] select-none object-contain drop-shadow-[0_24px_38px_rgba(27,14,68,0.26)] sm:w-[82%]"
                   />
                   <img
                     src="/visuals/hero-smartphone-real.webp"
@@ -364,7 +402,7 @@ export function HeroSection({
                     height={957}
                     loading="eager"
                     decoding="async"
-                    className="absolute bottom-3 right-1 z-20 w-[37%] max-w-[190px] select-none object-contain drop-shadow-[0_26px_36px_rgba(15,7,41,0.42)] sm:bottom-4 sm:right-2 sm:w-[36%] sm:max-w-[210px]"
+                    className="animate-vala-device-up absolute bottom-3 right-1 z-20 w-[37%] max-w-[190px] select-none object-contain drop-shadow-[0_26px_36px_rgba(15,7,41,0.42)] sm:bottom-4 sm:right-2 sm:w-[36%] sm:max-w-[210px]"
                   />
                 </div>
               </div>
@@ -425,9 +463,34 @@ export function HeroSection({
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--vala-muted)]">
                     Actualización automática
                   </p>
-                  <p className="tabular-nums-strict text-sm font-extrabold text-[var(--vala-indigo)]">
-                    1 USD = {formatBs(bcvRate)}
-                  </p>
+                  {hasEuroRate ? (
+                    <div className="tabular-nums-strict grid items-center text-sm font-extrabold text-[var(--vala-indigo)]">
+                      <span
+                        aria-hidden={bcvCurrency !== "USD"}
+                        className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                          bcvCurrency === "USD"
+                            ? "visible translate-y-0 opacity-100"
+                            : "invisible -translate-y-2 opacity-0"
+                        }`}
+                      >
+                        1 USD = {formatBs(bcvRate)}
+                      </span>
+                      <span
+                        aria-hidden={bcvCurrency !== "EUR"}
+                        className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                          bcvCurrency === "EUR"
+                            ? "visible translate-y-0 opacity-100"
+                            : "invisible translate-y-2 opacity-0"
+                        }`}
+                      >
+                        1 EUR = {formatBs(bcvEuroRate)}
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="tabular-nums-strict whitespace-nowrap text-sm font-extrabold text-[var(--vala-indigo)]">
+                      1 USD = {formatBs(bcvRate)}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

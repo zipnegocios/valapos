@@ -54,11 +54,13 @@ describe("DolarAPI Venezuela BCV exchange rate integration", () => {
       .fn()
       .mockResolvedValueOnce({
         rate: 935.4819,
+        euroRate: 1012.0698,
         updatedAt: "2026-12-05T00:00:00-04:00",
         providerName: "dolarapi_bcv" as const,
       })
       .mockResolvedValueOnce({
         rate: 941.25,
+        euroRate: 1020.45,
         updatedAt: "2026-12-06T00:00:00-04:00",
         providerName: "dolarapi_bcv" as const,
       });
@@ -69,9 +71,11 @@ describe("DolarAPI Venezuela BCV exchange rate integration", () => {
     // Day 1: fetches live from DolarAPI and persists to PostgreSQL settings
     const first = await useCase.execute();
     expect(first.rate).toBe(935.4819);
+    expect(first.euroRate).toBe(1012.0698);
     expect(first.syncedDay).toBe("2026-12-05");
     expect(first.source).toBe("dolarapi_bcv");
     expect(repo.state.bcvReferenceRate).toBe(935.4819);
+    expect(repo.state.bcvEuroReferenceRate).toBe(1012.0698);
     expect(repo.state.bcvRateSyncedDay).toBe("2026-12-05");
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
@@ -79,6 +83,7 @@ describe("DolarAPI Venezuela BCV exchange rate integration", () => {
     currentTime = new Date("2026-12-05T21:30:00-04:00");
     const second = await useCase.execute();
     expect(second.rate).toBe(935.4819);
+    expect(second.euroRate).toBe(1012.0698);
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     // Next day in Caracas timezone: automatically refreshes from DolarAPI
@@ -86,6 +91,7 @@ describe("DolarAPI Venezuela BCV exchange rate integration", () => {
     expect(getCaracasDateKey(currentTime)).toBe("2026-12-06");
     const third = await useCase.execute();
     expect(third.rate).toBe(941.25);
+    expect(third.euroRate).toBe(1020.45);
     expect(third.syncedDay).toBe("2026-12-06");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });

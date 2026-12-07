@@ -4,6 +4,7 @@ export interface SiteSettingsMap {
   whatsappNumber: string;
   whatsappDefaultMessage: string;
   bcvReferenceRate: number;
+  bcvEuroReferenceRate: number | null;
   bcvRateUpdatedAt: string | null;
   bcvRateSyncedDay: string | null;
   bcvRateSource: BcvRateSource;
@@ -16,6 +17,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsMap = {
   whatsappDefaultMessage:
     "Hola equipo VALA POS, quiero solicitar una demostración para mi negocio.",
   bcvReferenceRate: Number(process.env.NEXT_PUBLIC_DEFAULT_BCV_RATE ?? "64.50") || 64.5,
+  bcvEuroReferenceRate: null,
   bcvRateUpdatedAt: null,
   bcvRateSyncedDay: null,
   bcvRateSource: "fallback",

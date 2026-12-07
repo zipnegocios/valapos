@@ -4,6 +4,7 @@ import type {
 } from "@/domain/repositories/exchange-rate-provider";
 
 const DEFAULT_DOLARAPI_URL = "https://ve.dolarapi.com/v1/dolares/oficial";
+const DEFAULT_DOLARAPI_EURO_URL = "https://ve.dolarapi.com/v1/euros/oficial";
 
 interface DolarApiVenezuelaResponse {
   moneda?: string;
@@ -41,18 +42,22 @@ export function parseDolarApiOfficialPayload(
 
 export class DolarApiExchangeRateProvider implements IExchangeRateProvider {
   private readonly endpointUrl: string;
+  private readonly euroEndpointUrl: string;
   private readonly timeoutMs: number;
 
   constructor(
     endpointUrl = process.env.DOLARAPI_OFFICIAL_URL?.trim() || DEFAULT_DOLARAPI_URL,
     timeoutMs = 5000,
+    euroEndpointUrl =
+      process.env.DOLARAPI_EURO_OFFICIAL_URL?.trim() || DEFAULT_DOLARAPI_EURO_URL,
   ) {
     this.endpointUrl = endpointUrl;
+    this.euroEndpointUrl = euroEndpointUrl;
     this.timeoutMs = timeoutMs;
   }
 
-  async fetchOfficialBcvRate(): Promise<BcvExchangeRateQuote> {
-    const response = await fetch(this.endpointUrl, {
+  private async fetchSingleQuote(url: string): Promise<BcvExchangeRateQuote> {
+    const response = await fetch(url, {
       method: "GET",
       headers: { Accept: "application/json" },
       cache: "no-store",
@@ -65,5 +70,27 @@ export class DolarApiExchangeRateProvider implements IExchangeRateProvider {
 
     const json: unknown = await response.json();
     return parseDolarApiOfficialPayload(json);
+  }
+
+  async fetchOfficialBcvRate(): Promise<BcvExchangeRateQuote> {
+    const [usdResult, eurResult] = await Promise.allSettled([
+      this.fetchSingleQuote(this.endpointUrl),
+      this.fetchSingleQuote(this.euroEndpointUrl),
+    ]);
+
+    if (usdResult.status === "rejected") {
+      throw usdResult.reason;
+    }
+
+    const usdQuote = usdResult.value;
+    const euroRate =
+      eurResult.status === "fulfilled" && eurResult.value.rate > 0
+        ? eurResult.value.rate
+        : null;
+
+    return {
+      ...usdQuote,
+      euroRate,
+    };
   }
 }

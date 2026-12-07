@@ -304,6 +304,27 @@ body {
   }
 }
 
+/* Synchronized counter-phase floating for Hero Tablet (down) & Smartphone (up) */
+@keyframes vala-device-float-down {
+  0%,
+  100% {
+    transform: translate3d(0, -13px, 0);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@keyframes vala-device-float-up {
+  0%,
+  100% {
+    transform: translate3d(0, 14px, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
 @keyframes vala-pulse-ring {
   0% {
     transform: scale(0.95);
@@ -362,6 +383,16 @@ body {
   }
 }
 
+.animate-vala-device-down {
+  animation: vala-device-float-down 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-vala-device-up {
+  animation: vala-device-float-up 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 .animate-vala-pulse-ring {
   animation: vala-pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
@@ -403,6 +434,8 @@ body {
   }
   .animate-vala-float,
   .animate-vala-float-delayed,
+  .animate-vala-device-down,
+  .animate-vala-device-up,
   .animate-vala-pulse-ring,
   .animate-vala-pop,
   .animate-vala-sheet-up,

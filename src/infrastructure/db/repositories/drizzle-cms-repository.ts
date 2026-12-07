@@ -109,6 +109,7 @@ export class DrizzleSiteSettingRepository implements ISiteSettingRepository {
     const map = new Map(rows.map((r) => [r.key, r.value]));
 
     const parsedRate = Number(map.get("bcvReferenceRate"));
+    const parsedEuroRate = Number(map.get("bcvEuroReferenceRate"));
     const rawSource = map.get("bcvRateSource");
     const bcvRateSource: BcvRateSource =
       rawSource === "dolarapi_bcv" || rawSource === "manual" || rawSource === "fallback"
@@ -123,6 +124,8 @@ export class DrizzleSiteSettingRepository implements ISiteSettingRepository {
         Number.isFinite(parsedRate) && parsedRate > 0
           ? parsedRate
           : DEFAULT_SITE_SETTINGS.bcvReferenceRate,
+      bcvEuroReferenceRate:
+        Number.isFinite(parsedEuroRate) && parsedEuroRate > 0 ? parsedEuroRate : null,
       bcvRateUpdatedAt: map.get("bcvRateUpdatedAt") || null,
       bcvRateSyncedDay: map.get("bcvRateSyncedDay") || null,
       bcvRateSource,
@@ -139,6 +142,11 @@ export class DrizzleSiteSettingRepository implements ISiteSettingRepository {
       entries.push(["whatsappDefaultMessage", partial.whatsappDefaultMessage]);
     if (partial.bcvReferenceRate !== undefined)
       entries.push(["bcvReferenceRate", String(partial.bcvReferenceRate)]);
+    if (partial.bcvEuroReferenceRate !== undefined)
+      entries.push([
+        "bcvEuroReferenceRate",
+        partial.bcvEuroReferenceRate !== null ? String(partial.bcvEuroReferenceRate) : "",
+      ]);
     if (partial.bcvRateUpdatedAt !== undefined)
       entries.push(["bcvRateUpdatedAt", partial.bcvRateUpdatedAt ?? ""]);
     if (partial.bcvRateSyncedDay !== undefined)
