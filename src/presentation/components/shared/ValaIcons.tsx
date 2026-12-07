@@ -1,6 +1,27 @@
 import type { SVGProps } from "react";
+import {
+  ValaBoltLottie,
+  ValaBoltSvg,
+  type ValaBoltTone,
+} from "./ValaBoltLottie";
 
 type IconProps = SVGProps<SVGSVGElement>;
+
+export interface ValaBoltIconProps {
+  /**
+   * "brand": índigo oficial de VALA (#261183 / --vala-indigo)
+   * "cyan": cian brillante VALA (#6BE3F2) ideal sobre fondos morados oscuros
+   * "white": blanco puro
+   * "current": hereda el color del texto padre
+   */
+  tone?: ValaBoltTone;
+  /**
+   * Habilita la animación Lottie energizada (viewport + hover + touch).
+   * Por defecto true; con prefers-reduced-motion siempre muestra el SVG estático oficial.
+   */
+  animated?: boolean;
+  className?: string;
+}
 
 /**
  * Oficial WhatsApp brand logo SVG (trazado vectorial limpio, sin librerías genéricas).
@@ -20,20 +41,17 @@ export function WhatsAppIcon({ className = "h-5 w-5", ...props }: IconProps) {
 }
 
 /**
- * Rayo geométrico a medida inspirado en el isotipo oficial V-rayo de VALA POS.
+ * Isotipo vectorial oficial V-rayo de VALA POS (con animación Lottie energizada controlada).
  */
-export function ValaBoltIcon({ className = "h-4 w-4", ...props }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <path d="M13.6 2L4.5 13.4h6.3L9.4 22l10.1-12h-6.4L13.6 2Z" />
-    </svg>
-  );
+export function ValaBoltIcon({
+  tone = "current",
+  animated = true,
+  className = "h-4 w-4",
+}: ValaBoltIconProps) {
+  if (!animated) {
+    return <ValaBoltSvg tone={tone} className={className} />;
+  }
+  return <ValaBoltLottie tone={tone} className={className} />;
 }
 
 /**

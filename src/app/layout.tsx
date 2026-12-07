@@ -19,7 +19,10 @@ export const metadata: Metadata = {
   description:
     "Cobra en USD y Bolívares con tasa de referencia BCV, descuenta tu inventario al instante, registra gastos diarios y cierra tu caja sin estrés. Respaldado por Solutions Systems 2526 C.A.",
   icons: {
-    icon: "/brand/favicon.png",
+    icon: [
+      { url: "/brand/vala-bolt.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon.png", type: "image/png" },
+    ],
     apple: "/brand/app-icon-vala.png",
   },
   openGraph: {

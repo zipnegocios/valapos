@@ -357,7 +357,7 @@ export function MobileGlassNav({
             onClick={() => modal?.openAcquisitionModal({ source: "web_landing" })}
             className="vala-btn-primary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold"
           >
-            <ValaBoltIcon className="h-3.5 w-3.5 text-[var(--vala-cyan-bright)]" />
+            <ValaBoltIcon tone="cyan" className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
             Formalizar solicitud
           </button>
         </div>
@@ -580,7 +580,7 @@ export function MobileGlassNav({
                   }}
                   className="vala-btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-extrabold"
                 >
-                  <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+                  <ValaBoltIcon tone="cyan" className="h-[18px] w-[18px] text-[var(--vala-cyan-bright)]" />
                   Formalizar solicitud
                 </button>
 

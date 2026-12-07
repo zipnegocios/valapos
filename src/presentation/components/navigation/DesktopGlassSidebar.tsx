@@ -386,7 +386,7 @@ export function DesktopGlassSidebar({
                 aria-label="VALA POS — Inicio"
                 className="group relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[var(--vala-cyan)] via-[var(--vala-cyan)] to-[var(--vala-violet)] text-[#0F0729] shadow-[0_0_22px_-4px_rgba(107,227,242,0.75)] transition-transform hover:scale-105"
               >
-                <ValaBoltIcon className="h-5 w-5" />
+                <ValaBoltIcon tone="brand" className="h-6 w-6" />
                 <span className="vala-liquid-glass-tooltip pointer-events-none absolute left-[calc(100%+14px)] whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                   VALA POS
                 </span>
@@ -548,7 +548,7 @@ export function DesktopGlassSidebar({
                 aria-label="Formalizar solicitud"
                 className="group vala-btn-cyan relative inline-flex h-10 w-10 items-center justify-center rounded-full"
               >
-                <ValaBoltIcon className="h-4 w-4" />
+                <ValaBoltIcon tone="brand" className="h-[18px] w-[18px]" />
                 <span className="vala-liquid-glass-tooltip pointer-events-none absolute left-[calc(100%+14px)] whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                   Formalizar solicitud
                 </span>
@@ -830,7 +830,7 @@ export function DesktopGlassSidebar({
                     }}
                     className="vala-btn-cyan flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-xs font-extrabold"
                   >
-                    <ValaBoltIcon className="h-4 w-4" />
+                    <ValaBoltIcon tone="brand" className="h-4 w-4" />
                     Formalizar solicitud
                   </button>
                   <p className="mt-2 text-center text-[10px] font-medium text-white/55">
@@ -919,7 +919,7 @@ export function DesktopGlassSidebar({
                     }}
                     className="vala-btn-cyan flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-xs font-extrabold"
                   >
-                    <ValaBoltIcon className="h-4 w-4" />
+                    <ValaBoltIcon tone="brand" className="h-4 w-4" />
                     Formalizar solicitud
                   </button>
                 </div>

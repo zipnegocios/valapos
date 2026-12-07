@@ -373,7 +373,7 @@ export function RealAppTour({
                   }
                   className="vala-btn-cyan inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold"
                 >
-                  <ValaBoltIcon className="h-4 w-4" />
+                  <ValaBoltIcon tone="brand" className="h-4 w-4" />
                   Empezar solicitud guiada
                 </button>
                 <a

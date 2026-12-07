@@ -253,7 +253,7 @@ export function HeroSection({
               style={{ fontSize: "clamp(0.9375rem, 0.9rem + 0.2vw, 1.02rem)" }}
               className="vala-btn-primary inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-2xl px-6 font-bold sm:min-h-[54px] sm:px-7"
             >
-              <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
+              <ValaBoltIcon tone="cyan" className="h-[18px] w-[18px] text-[var(--vala-cyan-bright)]" />
               Ver cómo resuelve mi día
               <ArrowDown className="h-4 w-4" />
             </button>
