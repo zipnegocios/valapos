@@ -14,6 +14,17 @@ const HERO_SLIDES: Array<{ id: HeroDeviceMode; label: string }> = [
   { id: "mobile_tablet", label: "Ver Teléfono y Tablet Android" },
 ];
 
+const HERO_ROTATING_PHRASES: ReadonlyArray<{
+  id: string;
+  lead: string;
+  accent: string;
+}> = [
+  { id: "ordena", lead: "Ordena", accent: "tu negocio" },
+  { id: "despacha", lead: "Despacha,", accent: "cobra y cuadra" },
+];
+
+const ROTATOR_INTERVAL_MS = 3500;
+
 export function HeroSection({
   heroSlot,
   bcvRate,
@@ -26,9 +37,40 @@ export function HeroSection({
   const stageRef = useRef<HTMLDivElement>(null);
   const swipeStartX = useRef<number | null>(null);
   const [deviceMode, setDeviceMode] = useState<HeroDeviceMode>("smartpos");
+  const [phraseIndex, setPhraseIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [scrollShift, setScrollShift] = useState(0);
+
+  // Smooth rotating Hero H1 every 3.5s (strictly respects prefers-reduced-motion)
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mediaQuery.matches) return;
+
+    let timer: number | undefined;
+    const startTimer = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        setPhraseIndex((prev) => (prev + 1) % HERO_ROTATING_PHRASES.length);
+      }, ROTATOR_INTERVAL_MS);
+    };
+
+    const handlePreferenceChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        if (timer !== undefined) window.clearInterval(timer);
+        setPhraseIndex(0);
+      } else {
+        startTimer();
+      }
+    };
+
+    startTimer();
+    mediaQuery.addEventListener("change", handlePreferenceChange);
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      mediaQuery.removeEventListener("change", handlePreferenceChange);
+    };
+  }, []);
 
   // Parallax scroll shift (respects prefers-reduced-motion)
   useEffect(() => {
@@ -100,7 +142,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative overflow-x-clip pb-10 pt-4 sm:pb-14 sm:pt-7 lg:pb-16 lg:pt-10"
+      className="relative overflow-x-clip pb-10 pt-3 sm:pb-14 sm:pt-7 lg:pb-16 lg:pt-10"
     >
       {/* Soft VALA purple & cyan halos refracted through the Frosted Glass cards */}
       <div
@@ -120,11 +162,12 @@ export function HeroSection({
         }}
       />
 
-      <div className="relative grid w-full grid-cols-1 items-center gap-10 px-4 sm:px-6 md:px-0 lg:grid-cols-12 lg:gap-12">
-        {/* Left Copy Column — Clean single-CTA discovery Hero with animated VALA logo */}
-        <div className="lg:col-span-6">
-          <div className="mb-2 sm:mb-3">
-            <picture>
+      <div className="relative grid w-full grid-cols-1 items-center gap-8 px-4 sm:px-6 md:gap-10 md:px-0 lg:grid-cols-12 lg:gap-12">
+        {/* Left Copy Column — Mobile-First Hero Header with animated VALA logo, zero-CLS fluid Text Rotator, and fixed subtitle */}
+        <div className="min-w-0 lg:col-span-6">
+          {/* Brand Lockup: Animated VALA mark + clean VALA POS reaffirmation */}
+          <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mb-3 sm:gap-x-4">
+            <picture className="shrink-0">
               <source
                 media="(prefers-reduced-motion: reduce)"
                 srcSet="/brand/logo-vala.png"
@@ -136,25 +179,79 @@ export function HeroSection({
                 height={321}
                 fetchPriority="high"
                 decoding="async"
-                className="-ml-3 -mt-2 h-[108px] w-auto select-none object-contain sm:-ml-4 sm:h-[126px] lg:-ml-5 lg:h-[144px]"
+                style={{ height: "clamp(4.5rem, 9vw, 8.25rem)" }}
+                className="-ml-2 -mt-1.5 w-auto select-none object-contain sm:-ml-3.5"
               />
             </picture>
+            <div className="flex items-center gap-2.5 pt-2 sm:pt-3">
+              <span
+                aria-hidden="true"
+                className="h-5 w-px bg-[var(--vala-indigo)]/15 sm:h-6"
+              />
+              <span
+                style={{ fontSize: "clamp(0.75rem, 0.68rem + 0.35vw, 0.92rem)" }}
+                className="font-extrabold uppercase tracking-[0.2em] text-[var(--vala-indigo)]"
+              >
+                VALA{" "}
+                <span className="text-[var(--vala-primary,var(--vala-violet))]">
+                  POS
+                </span>
+              </span>
+            </div>
           </div>
 
-          <h1 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--vala-indigo)] sm:text-5xl lg:text-[3.45rem] xl:text-[3.75rem]">
-            Tu negocio en orden{" "}
-            <span className="bg-gradient-to-r from-[var(--vala-violet)] via-[var(--vala-indigo)] to-[var(--vala-cyan)] bg-clip-text text-transparent">
-              sin lápiz ni papel
+          {/* Fluid H1 with zero-CLS single-cell CSS Grid Text Rotator (fade + vertical slide + subtle blur-in) */}
+          <h1
+            style={{ fontSize: "clamp(2rem, 1.25rem + 2.5vw, 3.55rem)" }}
+            className="max-w-full font-extrabold leading-[1.08] tracking-tight text-[var(--vala-indigo)]"
+          >
+            <span className="sr-only">
+              VALA POS: Ordena tu negocio. Despacha, cobra y cuadra.
             </span>
-            , en tu Smart POS o en tu teléfono.
+            <span
+              aria-hidden="true"
+              className="grid w-full items-center"
+            >
+              {HERO_ROTATING_PHRASES.map((phrase, idx) => {
+                const isActive = idx === phraseIndex;
+                return (
+                  <span
+                    key={phrase.id}
+                    className={`col-start-1 row-start-1 block break-words will-change-[transform,opacity,filter] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none ${
+                      isActive
+                        ? "visible translate-y-0 opacity-100 blur-0 transition-all delay-150 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        : "pointer-events-none invisible -translate-y-2.5 select-none opacity-0 blur-[4px] transition-all duration-300 ease-out"
+                    }`}
+                  >
+                    {phrase.lead}{" "}
+                    <span className="bg-gradient-to-r from-[var(--vala-primary,var(--vala-violet))] via-[var(--vala-indigo)] to-[var(--vala-accent,var(--vala-cyan))] bg-clip-text text-transparent">
+                      {phrase.accent}
+                    </span>
+                  </span>
+                );
+              })}
+            </span>
           </h1>
 
+          {/* Static Fluid Subtitle below H1 (never shifts when H1 rotates) */}
+          <p
+            style={{ fontSize: "clamp(0.975rem, 0.85rem + 0.55vw, 1.25rem)" }}
+            className="mt-3 max-w-[34ch] font-medium leading-[1.45] text-[var(--vala-muted)] sm:mt-4"
+          >
+            Úsalo en nuestro{" "}
+            <strong className="font-semibold text-[var(--vala-indigo)]">
+              punto todo-en-uno
+            </strong>{" "}
+            o empieza ya desde tu celular.
+          </p>
+
           {/* Single Discovery CTA scrolling smoothly to #como-funciona */}
-          <div className="mt-7 flex items-center">
+          <div className="mt-5 flex items-center sm:mt-7">
             <button
               type="button"
               onClick={scrollToSolution}
-              className="vala-btn-primary inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-7 text-base font-bold"
+              style={{ fontSize: "clamp(0.9375rem, 0.9rem + 0.2vw, 1.02rem)" }}
+              className="vala-btn-primary inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-2xl px-6 font-bold sm:min-h-[54px] sm:px-7"
             >
               <ValaBoltIcon className="h-4 w-4 text-[var(--vala-cyan-bright)]" />
               Ver cómo resuelve mi día
@@ -163,7 +260,7 @@ export function HeroSection({
           </div>
 
           {/* Clean 2-Item Capability Micro-bar (Smart POS o tu Android + Bancos asociados) */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[var(--vala-indigo)]/10 pt-5 text-sm text-[var(--vala-ink)]/85">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[var(--vala-indigo)]/10 pt-4 text-sm text-[var(--vala-ink)]/85 sm:mt-7 sm:gap-x-7 sm:pt-5">
             <div className="flex items-center gap-2">
               <Smartphone className="h-4 w-4 shrink-0 text-[var(--vala-violet)]" />
               <span className="font-semibold">Smart POS o tu Android</span>
