@@ -100,7 +100,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative overflow-x-clip pb-14 pt-6 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-14"
+      className="relative overflow-x-clip pb-10 pt-4 sm:pb-14 sm:pt-7 lg:pb-16 lg:pt-10"
     >
       {/* Soft VALA purple & cyan halos refracted through the Frosted Glass cards */}
       <div
@@ -121,8 +121,26 @@ export function HeroSection({
       />
 
       <div className="relative grid w-full grid-cols-1 items-center gap-10 px-4 sm:px-6 md:px-0 lg:grid-cols-12 lg:gap-12">
-        {/* Left Copy Column — Clean single-CTA discovery Hero */}
+        {/* Left Copy Column — Clean single-CTA discovery Hero with animated VALA logo */}
         <div className="lg:col-span-6">
+          <div className="mb-2 sm:mb-3">
+            <picture>
+              <source
+                media="(prefers-reduced-motion: reduce)"
+                srcSet="/brand/logo-vala.png"
+              />
+              <img
+                src="/brand/logo-vala-animated.webp"
+                alt="VALA POS"
+                width={594}
+                height={321}
+                fetchPriority="high"
+                decoding="async"
+                className="-ml-3 -mt-2 h-[108px] w-auto select-none object-contain sm:-ml-4 sm:h-[126px] lg:-ml-5 lg:h-[144px]"
+              />
+            </picture>
+          </div>
+
           <h1 className="text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--vala-indigo)] sm:text-5xl lg:text-[3.45rem] xl:text-[3.75rem]">
             Tu negocio en orden{" "}
             <span className="bg-gradient-to-r from-[var(--vala-violet)] via-[var(--vala-indigo)] to-[var(--vala-cyan)] bg-clip-text text-transparent">
@@ -130,12 +148,6 @@ export function HeroSection({
             </span>
             , en tu Smart POS o en tu teléfono.
           </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--vala-muted)] sm:text-lg">
-            Una solución 360° de bolsillo para comercios en Venezuela: cobra en{" "}
-            <strong className="font-semibold text-[var(--vala-indigo)]">USD y bolívares</strong> con tasa BCV al día, valida{" "}
-            <strong className="font-semibold text-[var(--vala-indigo)]">Pago Móvil automáticamente</strong> con los bancos asociados y lleva tu inventario, gastos, fiados y cierre de caja en un solo sitio.
-          </p>
 
           {/* Single Discovery CTA scrolling smoothly to #como-funciona */}
           <div className="mt-7 flex items-center">

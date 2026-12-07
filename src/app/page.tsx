@@ -33,13 +33,37 @@ export default async function HomePage() {
         />
 
         <main className="md:pl-[104px] md:pr-8 lg:pl-[112px] lg:pr-12 xl:pr-16">
-          {/* 1. Hero Directo: Solución 360° sin lápiz ni papel + Slider Smart POS / Smartphone-Tablet */}
+          {/* 1. Hero Directo: Logo animado + Titular + Slider Smart POS / Smartphone-Tablet */}
           <HeroSection
             heroSlot={mediaBySlot.hero_smartpos}
             bcvRate={settings.bcvReferenceRate}
             whatsappNumber={settings.whatsappNumber}
             whatsappMessage={settings.whatsappDefaultMessage}
           />
+
+          {/* 1b. Banda editorial centrada — Propuesta 360° sin saturar el Hero */}
+          <section
+            aria-label="Propuesta de valor VALA POS"
+            className="relative px-4 py-10 sm:px-6 sm:py-14 md:px-0 lg:py-16"
+          >
+            <div className="mx-auto max-w-4xl border-y border-[var(--vala-indigo)]/10 py-8 text-center sm:py-10">
+              <p className="text-xl font-medium leading-relaxed tracking-tight text-[var(--vala-ink)]/85 sm:text-2xl lg:text-[1.7rem] lg:leading-[1.45]">
+                Una{" "}
+                <strong className="font-bold text-[var(--vala-indigo)]">
+                  solución 360° de bolsillo
+                </strong>{" "}
+                para comercios en Venezuela: cobra en{" "}
+                <strong className="font-bold text-[var(--vala-indigo)]">
+                  USD y bolívares
+                </strong>{" "}
+                con tasa BCV al día, valida{" "}
+                <strong className="font-bold text-[var(--vala-indigo)]">
+                  Pago Móvil automáticamente
+                </strong>{" "}
+                con los bancos asociados y lleva tu inventario, gastos, fiados y cierre de caja en un solo sitio.
+              </p>
+            </div>
+          </section>
 
           {/* 2. Dolores Reales ("Del caos diario al orden en vivo") */}
           <ChaosToControlSection bcvRate={settings.bcvReferenceRate} />
