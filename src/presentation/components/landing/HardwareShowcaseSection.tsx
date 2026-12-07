@@ -209,7 +209,7 @@ export function HardwareShowcaseSection({
       className="py-16 sm:py-22"
       aria-labelledby="hardware-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 md:px-0">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">

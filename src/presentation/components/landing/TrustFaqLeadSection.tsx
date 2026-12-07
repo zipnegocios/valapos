@@ -56,7 +56,7 @@ export function TrustFaqLeadSection({
       className="py-16 sm:py-22"
       aria-labelledby="trust-faq-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 md:px-0">
         {/* Backing Banner — Solutions Systems 2526 C.A (Light Frosted Glass) */}
         <div className="vala-glass-surface flex flex-col items-start justify-between gap-5 rounded-[2rem] p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-4">

@@ -228,7 +228,18 @@ test.describe("VALA POS Corporate E2E & WCAG 2.1 AA Suite", () => {
     await page.setViewportSize({ width: 1280, height: 840 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Open modal from Hero CTA
+    // Verify Hero clean single discovery CTA and rotating device dots
+    await expect(
+      page.getByRole("button", { name: /Ver cómo resuelve mi día/i }),
+    ).toBeVisible();
+    const mobileTabletDot = page.getByRole("tab", {
+      name: /Ver Teléfono y Tablet Android/i,
+    });
+    await expect(mobileTabletDot).toBeVisible();
+    await mobileTabletDot.click();
+    await expect(mobileTabletDot).toHaveAttribute("aria-selected", "true");
+
+    // Open modal from Desktop Glass Sidebar CTA ("Formalizar solicitud")
     await page.getByRole("button", { name: /Formalizar solicitud/i }).first().click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();

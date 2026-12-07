@@ -157,7 +157,7 @@ export function BusinessSelectorSection({
       className="py-16 sm:py-22"
       aria-labelledby="business-selector-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 md:px-0">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Pensado para tu tipo de comercio

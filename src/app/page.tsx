@@ -32,7 +32,7 @@ export default async function HomePage() {
           whatsappMessage={settings.whatsappDefaultMessage}
         />
 
-        <main className="md:pl-[92px]">
+        <main className="md:pl-[104px] md:pr-8 lg:pl-[112px] lg:pr-12 xl:pr-16">
           {/* 1. Hero Directo: Solución 360° sin lápiz ni papel + Slider Smart POS / Smartphone-Tablet */}
           <HeroSection
             heroSlot={mediaBySlot.hero_smartpos}
@@ -79,12 +79,10 @@ export default async function HomePage() {
           />
         </main>
 
-        <div className="md:pl-[92px]">
-          <LandingFooter
-            companyLegalName={settings.companyLegalName}
-            supportEmail={settings.supportEmail}
-          />
-        </div>
+        <LandingFooter
+          companyLegalName={settings.companyLegalName}
+          supportEmail={settings.supportEmail}
+        />
 
         {/* 10. Botón Flotante Inteligente de WhatsApp */}
         <FloatingWhatsApp

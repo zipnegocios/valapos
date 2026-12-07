@@ -11,7 +11,7 @@ export function LandingFooter({
 }) {
   return (
     <footer className="border-t border-[var(--vala-indigo)]/10 bg-[var(--vala-indigo)] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-12 sm:px-6 md:pl-[104px] md:pr-8 lg:pl-[112px] lg:pr-12 xl:pr-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <ValaLogo variant="light" />

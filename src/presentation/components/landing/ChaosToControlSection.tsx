@@ -54,7 +54,7 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
       className="relative py-16 sm:py-22 lg:py-24"
       aria-labelledby="chaos-heading"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 md:px-0">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Adiós al lápiz, al papel y a los captures
