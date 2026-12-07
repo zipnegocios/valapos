@@ -10,6 +10,7 @@ import { SimulatorPromoSection } from "@/presentation/components/landing/Simulat
 import { TrustFaqLeadSection } from "@/presentation/components/landing/TrustFaqLeadSection";
 import { ValueAccentsSection } from "@/presentation/components/landing/ValueAccentsSection";
 import { LandingNavigation } from "@/presentation/components/navigation/LandingNavigation";
+import { ValaBoltIcon } from "@/presentation/components/shared/ValaIcons";
 import { getPublicSiteData } from "@/presentation/lib/public-data";
 
 export const dynamic = "force-dynamic";
@@ -41,12 +42,29 @@ export default async function HomePage() {
             whatsappMessage={settings.whatsappDefaultMessage}
           />
 
-          {/* 1b. Banda editorial centrada — Propuesta 360° sin saturar el Hero */}
+          {/* 1b. Banda editorial centrada — Propuesta 360° con rayo Lottie intersectando la línea superior */}
           <section
             aria-label="Propuesta de valor VALA POS"
             className="relative px-4 py-10 sm:px-6 sm:py-14 md:px-0 lg:py-16"
           >
-            <div className="mx-auto max-w-4xl border-y border-[var(--vala-indigo)]/10 py-8 text-center sm:py-10">
+            <div className="mx-auto max-w-4xl border-b border-[var(--vala-indigo)]/10 pb-8 text-center sm:pb-10">
+              <div className="mb-7 flex items-center justify-center gap-4 sm:mb-8">
+                <span
+                  aria-hidden="true"
+                  className="h-px flex-1 bg-gradient-to-r from-transparent via-[var(--vala-indigo)]/15 to-[var(--vala-indigo)]/20"
+                />
+                <span
+                  data-vala-bolt-trigger
+                  className="vala-glass-pill inline-flex h-12 w-12 items-center justify-center rounded-full p-2 shadow-[0_10px_24px_-8px_rgba(38,17,131,0.24)]"
+                >
+                  <ValaBoltIcon tone="brand" loop className="h-7 w-7" />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-px flex-1 bg-gradient-to-l from-transparent via-[var(--vala-indigo)]/15 to-[var(--vala-indigo)]/20"
+                />
+              </div>
+
               <p className="text-xl font-medium leading-relaxed tracking-tight text-[var(--vala-ink)]/85 sm:text-2xl lg:text-[1.7rem] lg:leading-[1.45]">
                 Una{" "}
                 <strong className="font-bold text-[var(--vala-indigo)]">

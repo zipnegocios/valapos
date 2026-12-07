@@ -120,7 +120,7 @@ function cloneWithPalette(
   return cloned as unknown as Record<string, unknown>;
 }
 
-const SURGE_COOLDOWN_MS = 450;
+const TOUCH_GROW_HOLD_MS = 520;
 
 export function ValaBoltSvg({
   tone = "current",
@@ -153,22 +153,24 @@ export function ValaBoltSvg({
 
 /**
  * Isotipo vectorial oficial de VALA potenciado con Lottie (lottie_light SVG).
- * - Carga lazy al entrar en viewport y dispara el pulso energizado cada vez que vuelve a entrar.
- * - Reacciona a mouse hover y touch (pointerdown) sobre el icono o su botón/enlace padre.
+ * - Bucle infinito mientras es visible en el viewport (pausa automáticamente fuera de pantalla).
+ * - Carga diferida fuera del hilo crítico inicial (requestIdleCallback) para proteger TBT/Lighthouse.
+ * - Hover y touch/clic en el icono o en su botón/enlace padre activan estado "grow" suave sin interrumpir el bucle Lottie.
  * - Renderiza el SVG oficial estático en SSR y con prefers-reduced-motion (CLS = 0).
  */
 export function ValaBoltLottie({
   tone = "current",
-  loop = false,
+  loop = true,
   className = "h-4 w-4",
 }: ValaBoltLottieProps) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const hostRef = useRef<HTMLSpanElement>(null);
   const animRef = useRef<AnimationItem | null>(null);
-  const lastTriggerRef = useRef(0);
-  const wasVisibleRef = useRef(false);
+  const isVisibleRef = useRef(false);
   const mountedLottieRef = useRef(false);
+  const growTimeoutRef = useRef<number | null>(null);
   const [lottieReady, setLottieReady] = useState(false);
+  const [isGrown, setIsGrown] = useState(false);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -180,21 +182,28 @@ export function ValaBoltLottie({
 
     let cancelled = false;
     let loading = false;
+    let idleTimer: number | null = null;
+    let idleCallbackId: number | null = null;
 
-    const triggerSurge = (bypassCooldown = false) => {
-      const anim = animRef.current;
-      if (!anim) return;
-      const now = performance.now();
-      if (!bypassCooldown && now - lastTriggerRef.current < SURGE_COOLDOWN_MS) {
-        return;
+    const clearIdleHandles = () => {
+      if (idleTimer !== null) {
+        window.clearTimeout(idleTimer);
+        idleTimer = null;
       }
-      lastTriggerRef.current = now;
-      anim.goToAndPlay(0, true);
+      if (
+        idleCallbackId !== null &&
+        typeof window.cancelIdleCallback === "function"
+      ) {
+        window.cancelIdleCallback(idleCallbackId);
+        idleCallbackId = null;
+      }
     };
 
     const ensureMountedAndPlay = async () => {
       if (mountedLottieRef.current) {
-        triggerSurge(true);
+        if (animRef.current && isVisibleRef.current) {
+          animRef.current.play();
+        }
         return;
       }
       if (loading || cancelled) return;
@@ -226,9 +235,9 @@ export function ValaBoltLottie({
         mountedLottieRef.current = true;
         setLottieReady(true);
 
-        // Fire energized surge right as it becomes ready in the viewport
-        lastTriggerRef.current = performance.now();
-        anim.goToAndPlay(0, true);
+        if (isVisibleRef.current) {
+          anim.play();
+        }
       } catch {
         // Keep crisp static SVG fallback silently if asset fails
       } finally {
@@ -236,66 +245,122 @@ export function ValaBoltLottie({
       }
     };
 
-    // 1. Viewport Observer: lazy-loads on first entry & re-energizes (or resumes loop) every time it enters on scroll
+    const scheduleIdleMount = () => {
+      if (mountedLottieRef.current || loading || idleTimer !== null || idleCallbackId !== null) {
+        return;
+      }
+      // Defer Lottie hydration slightly off the critical initial paint window so Mobile Lighthouse TBT stays ~0ms
+      idleTimer = window.setTimeout(() => {
+        idleTimer = null;
+        if (typeof window.requestIdleCallback === "function") {
+          idleCallbackId = window.requestIdleCallback(
+            () => {
+              idleCallbackId = null;
+              if (!cancelled && isVisibleRef.current) {
+                void ensureMountedAndPlay();
+              }
+            },
+            { timeout: 1400 },
+          );
+        } else if (!cancelled && isVisibleRef.current) {
+          void ensureMountedAndPlay();
+        }
+      }, 850);
+    };
+
+    // 1. Viewport Observer: mounts lazily off critical path & pauses/resumes infinite loop when leaving/re-entering viewport
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
         if (entry.isIntersecting) {
-          if (!wasVisibleRef.current) {
-            wasVisibleRef.current = true;
-            if (mountedLottieRef.current && loop && animRef.current) {
+          isVisibleRef.current = true;
+          if (mountedLottieRef.current && animRef.current) {
+            if (loop) {
               animRef.current.play();
             } else {
-              void ensureMountedAndPlay();
+              animRef.current.goToAndPlay(0, true);
             }
+          } else {
+            scheduleIdleMount();
           }
         } else {
-          wasVisibleRef.current = false;
+          isVisibleRef.current = false;
           if (animRef.current) {
-            if (loop) {
-              animRef.current.pause();
-            } else {
-              animRef.current.goToAndStop(0, true);
-            }
+            animRef.current.pause();
           }
         }
       },
-      { threshold: 0.2, rootMargin: "24px" },
+      { threshold: 0.15, rootMargin: "24px" },
     );
     observer.observe(wrapper);
 
-    // 2. Mouse Hover & Touch listeners bound automatically to closest interactive parent (<button> / <a>) or wrapper
+    // 2. Grow reaction on hover & touch/click bound to closest interactive parent (<button> / <a>) or wrapper
+    //    Keeps the infinite Lottie animation running seamlessly inside the grown state!
     const interactiveTarget =
-      wrapper.closest<HTMLElement>("button, a, [role='button']") ?? wrapper;
+      wrapper.closest<HTMLElement>(
+        "button, a, [role='button'], [data-vala-bolt-trigger]",
+      ) ?? wrapper;
 
-    const handlePointerEnter = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      if (mountedLottieRef.current) {
-        triggerSurge();
-      } else {
-        void ensureMountedAndPlay();
+    const clearGrowTimeout = () => {
+      if (growTimeoutRef.current !== null) {
+        window.clearTimeout(growTimeoutRef.current);
+        growTimeoutRef.current = null;
       }
     };
 
-    const handlePointerDown = () => {
-      if (mountedLottieRef.current) {
-        triggerSurge();
-      } else {
+    const handlePointerEnter = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      clearGrowTimeout();
+      setIsGrown(true);
+      if (!mountedLottieRef.current) {
+        clearIdleHandles();
         void ensureMountedAndPlay();
+      } else if (animRef.current) {
+        animRef.current.play();
+      }
+    };
+
+    const handlePointerLeave = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      clearGrowTimeout();
+      setIsGrown(false);
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      clearGrowTimeout();
+      setIsGrown(true);
+      if (!mountedLottieRef.current) {
+        clearIdleHandles();
+        void ensureMountedAndPlay();
+      } else if (animRef.current) {
+        animRef.current.play();
+      }
+      // On touch or click, hold the energized grow smoothly then ease back
+      if (event.pointerType !== "mouse") {
+        growTimeoutRef.current = window.setTimeout(() => {
+          setIsGrown(false);
+          growTimeoutRef.current = null;
+        }, TOUCH_GROW_HOLD_MS);
       }
     };
 
     interactiveTarget.addEventListener("pointerenter", handlePointerEnter);
+    interactiveTarget.addEventListener("pointerleave", handlePointerLeave);
     interactiveTarget.addEventListener("pointerdown", handlePointerDown, {
       passive: true,
     });
 
     // 3. Respect live reduced-motion OS toggles
     const handleMotionChange = (event: MediaQueryListEvent) => {
-      if (event.matches && animRef.current) {
-        animRef.current.destroy();
-        animRef.current = null;
+      if (event.matches) {
+        clearIdleHandles();
+        clearGrowTimeout();
+        setIsGrown(false);
+        if (animRef.current) {
+          animRef.current.destroy();
+          animRef.current = null;
+        }
         mountedLottieRef.current = false;
         setLottieReady(false);
       }
@@ -304,8 +369,11 @@ export function ValaBoltLottie({
 
     return () => {
       cancelled = true;
+      clearIdleHandles();
+      clearGrowTimeout();
       observer.disconnect();
       interactiveTarget.removeEventListener("pointerenter", handlePointerEnter);
+      interactiveTarget.removeEventListener("pointerleave", handlePointerLeave);
       interactiveTarget.removeEventListener("pointerdown", handlePointerDown);
       motionQuery.removeEventListener("change", handleMotionChange);
       if (animRef.current) {
@@ -320,7 +388,9 @@ export function ValaBoltLottie({
     <span
       ref={wrapperRef}
       aria-hidden="true"
-      className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transform-none motion-reduce:transition-none ${
+        isGrown ? "scale-[1.24]" : "scale-100"
+      } ${className}`}
     >
       {/* Static official SVG always reserves exact dimensions (zero CLS) and acts as instant SSR/reduced-motion layer */}
       <span

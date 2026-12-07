@@ -148,7 +148,10 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
                 style={{ opacity: Math.max(0.42, sliderValue / 100) }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-extrabold text-[var(--vala-cyan-bright)]">
+                  <span
+                    data-vala-bolt-trigger
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-extrabold text-[var(--vala-cyan-bright)]"
+                  >
                     <ValaBoltIcon tone="cyan" className="h-4 w-4" />
                     Con VALA POS
                   </span>

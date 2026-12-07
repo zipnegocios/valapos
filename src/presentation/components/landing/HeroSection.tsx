@@ -175,9 +175,8 @@ export function HeroSection({
               <img
                 src="/brand/logo-vala-animated.webp"
                 alt="VALA POS"
-                width={594}
-                height={321}
-                fetchPriority="high"
+                width={360}
+                height={195}
                 decoding="async"
                 style={{ height: "clamp(4.5rem, 9vw, 8.25rem)" }}
                 className="-ml-2 -mt-1.5 w-auto select-none object-contain sm:-ml-3.5"
@@ -403,27 +402,32 @@ export function HeroSection({
               })}
             </div>
 
-            {/* Floating Badge 1: Live Official BCV Reference Rate */}
+            {/* Floating Badge 1: Live Official BCV Reference Rate with oversized overlapping BCV seal */}
             <div
-              className="pointer-events-none absolute -left-1 top-6 z-30 sm:left-0 sm:top-8"
+              className="pointer-events-none absolute left-3 top-6 z-30 sm:left-4 sm:top-8"
               style={{
                 transform: `translate3d(${-tilt.x * 0.6}px, ${-tilt.y * 0.5 - scrollShift}px, 0)`,
                 transition: "transform 180ms ease-out",
               }}
             >
-              <div className="vala-glass-pill animate-vala-float rounded-2xl px-3.5 py-2.5 text-[var(--vala-indigo)]">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[var(--vala-indigo)] text-xs font-extrabold text-[var(--vala-cyan-bright)]">
-                    BCV
-                  </span>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--vala-muted)]">
-                      Tasa oficial hoy
-                    </p>
-                    <p className="tabular-nums-strict text-sm font-extrabold text-[var(--vala-indigo)]">
-                      1 USD = {formatBs(bcvRate)}
-                    </p>
-                  </div>
+              <div className="vala-glass-pill animate-vala-float relative flex items-center rounded-2xl py-2.5 pl-[54px] pr-4 text-[var(--vala-indigo)] sm:pl-[62px] sm:pr-4">
+                <span className="absolute -left-3.5 top-1/2 inline-flex h-[58px] w-[58px] -translate-y-1/2 items-center justify-center rounded-full border border-white/95 bg-white/95 p-1 shadow-[0_12px_28px_-6px_rgba(27,14,68,0.34)] sm:-left-4 sm:h-[66px] sm:w-[66px]">
+                  <img
+                    src="/brand/bcv_logo.svg"
+                    alt="Banco Central de Venezuela (BCV)"
+                    width={66}
+                    height={66}
+                    decoding="async"
+                    className="h-full w-full select-none object-contain"
+                  />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--vala-muted)]">
+                    Actualización automática
+                  </p>
+                  <p className="tabular-nums-strict text-sm font-extrabold text-[var(--vala-indigo)]">
+                    1 USD = {formatBs(bcvRate)}
+                  </p>
                 </div>
               </div>
             </div>

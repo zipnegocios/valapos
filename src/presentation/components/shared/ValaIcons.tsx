@@ -50,7 +50,7 @@ export function WhatsAppIcon({ className = "h-5 w-5", ...props }: IconProps) {
 export function ValaBoltIcon({
   tone = "current",
   animated = true,
-  loop = false,
+  loop = true,
   className = "h-4 w-4",
 }: ValaBoltIconProps) {
   if (!animated) {
