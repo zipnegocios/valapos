@@ -6,6 +6,7 @@ import { QaExecutiveReport } from "@/presentation/components/admin/QaExecutiveRe
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
 import { getAuthenticatedAdmin } from "@/presentation/http/auth-helpers";
 import { loadLatestQaReport } from "@/presentation/lib/qa-report-loader";
+import { loadQaTechnicalDetails } from "@/presentation/lib/qa-technical-details";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ export default async function AdminCalidadPage() {
   }
 
   const { report, source } = await loadLatestQaReport({ bypassCache: true });
+  const techDetails = loadQaTechnicalDetails();
 
   return (
     <div className="min-h-screen bg-[var(--vala-canvas)] text-[var(--vala-ink)] print:bg-white">
@@ -43,7 +45,7 @@ export default async function AdminCalidadPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 print:max-w-none print:p-0">
-        <QaExecutiveReport report={report} source={source} />
+        <QaExecutiveReport report={report} source={source} techDetails={techDetails} />
       </main>
     </div>
   );
