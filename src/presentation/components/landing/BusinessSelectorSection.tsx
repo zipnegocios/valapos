@@ -17,6 +17,7 @@ interface SectorConfig {
   id: string;
   tabLabel: string;
   mobileTabLabel: string;
+  bgImage: string;
   title: string;
   subtitle: string;
   slotKey: MediaSlotKey;
@@ -33,6 +34,7 @@ const SECTORS: SectorConfig[] = [
     id: "bodegas_kioscos",
     tabLabel: "Bodegas y Kioscos",
     mobileTabLabel: "Bodegas",
+    bgImage: "/tabs/bodegas-kioscos.jpeg",
     title: "Bodegas, Víveres y Kioscos",
     subtitle:
       "Para bodegas, abastos y kioscos de barrio o formales con alta rotación diaria.",
@@ -56,6 +58,7 @@ const SECTORS: SectorConfig[] = [
     id: "mini_boutiques",
     tabLabel: "Mini-Boutiques y Tiendas",
     mobileTabLabel: "Tiendas",
+    bgImage: "/tabs/boutiques-tiendas.jpeg",
     title: "Mini-Boutiques, Tiendas y Comercios",
     subtitle:
       "Para tiendas de ropa, ferreterías y locales que quieren controlar todo sin necesitar una computadora.",
@@ -79,6 +82,7 @@ const SECTORS: SectorConfig[] = [
     id: "restaurantes",
     tabLabel: "Restaurantes y Cafés",
     mobileTabLabel: "Restaurantes",
+    bgImage: "/tabs/rest-cafes.jpeg",
     title: "Restaurantes, Cafés y Bares",
     subtitle:
       "Para restaurantes, cafés y tascas que necesitan coordinar salón, barra y cocina sin papelitos.",
@@ -102,6 +106,7 @@ const SECTORS: SectorConfig[] = [
     id: "comida_rapida",
     tabLabel: "Comida Rápida",
     mobileTabLabel: "Comida rápida",
+    bgImage: "/tabs/comida-rapida.jpeg",
     title: "Comida Rápida, Carritos y Food Trucks",
     subtitle:
       "Para carritos de perros, hamburguesas, arepas y food trucks — contrata como persona natural o empresa.",
@@ -125,6 +130,7 @@ const SECTORS: SectorConfig[] = [
     id: "libre_actividad",
     tabLabel: "Servicios y Libre Actividad",
     mobileTabLabel: "Servicios",
+    bgImage: "/tabs/prestadores-servicios.jpeg",
     title: "Profesionales, Talleres y Prestadores de Servicios",
     subtitle:
       "Para independientes, talleres y prestadores de servicios — contrata como persona natural o jurídica.",
@@ -248,10 +254,28 @@ export function BusinessSelectorSection({
           id={`sector-panel-${current.id}`}
           role="tabpanel"
           key={current.id}
-          className="vala-glass-surface animate-vala-pop mt-6 grid grid-cols-1 items-center gap-8 rounded-[2rem] p-6 sm:p-8 lg:grid-cols-12"
+          className="vala-glass-surface animate-vala-pop relative mt-6 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:grid-cols-12"
         >
-          {/* Left Benefit Story */}
-          <div className="lg:col-span-6">
+          {/* Capa 1 — Imagen de fondo */}
+          <img
+            src={current.bgImage}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center select-none"
+          />
+
+          {/* Capa 2 — Overlay gradient morado en CSS directo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1]"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(38, 17, 131, 0.88) 0%, rgba(76, 29, 149, 0.80) 52%, rgba(26, 11, 94, 0.90) 100%)",
+            }}
+          />
+
+          {/* Capa 3 — Left Benefit Story */}
+          <div className="relative z-10 lg:col-span-6">
             <div className="flex items-center gap-3.5">
               <div
                 className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${current.accentGradient} text-white shadow-lg`}
@@ -259,31 +283,31 @@ export function BusinessSelectorSection({
                 <Icon className="h-7 w-7" />
               </div>
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
                   Perfil comercial
                 </p>
-                <h3 className="text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
+                <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
                   {current.title}
                 </h3>
               </div>
             </div>
 
-            <p className="mt-4 text-base leading-relaxed text-[var(--vala-muted)]">
+            <p className="mt-4 text-base leading-relaxed text-white/85">
               {current.subtitle}
             </p>
 
             <ul className="mt-6 space-y-3">
               {current.bullets.map((bullet) => (
-                <li key={bullet} className="flex items-start gap-2.5 text-sm font-medium text-[var(--vala-ink)]">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--vala-violet)]" />
+                <li key={bullet} className="flex items-start gap-2.5 text-sm font-medium text-white/95">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--vala-cyan-bright)]" />
                   <span>{bullet}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Right Contextual App Preview OR Custom R2 Media Slot */}
-          <div className="lg:col-span-6">
+          {/* Capa 3 — Right Contextual App Preview OR Custom R2 Media Slot */}
+          <div className="relative z-10 lg:col-span-6">
             {customSlot.url ? (
               <div className="overflow-hidden rounded-[1.5rem] border border-white/60 bg-white/70 shadow-lg">
                 <MediaSlotRenderer
@@ -292,7 +316,7 @@ export function BusinessSelectorSection({
                 />
               </div>
             ) : (
-              <div className="vala-liquid-glass relative overflow-hidden rounded-[1.75rem] p-5 text-white shadow-2xl sm:p-6">
+              <div className="vala-liquid-glass relative overflow-hidden rounded-[1.75rem] border border-white/15 p-5 text-white shadow-2xl sm:p-6">
                 <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
                   <div>
                     <p className="text-xs font-semibold text-white/65">Vista contextual VALA POS</p>
