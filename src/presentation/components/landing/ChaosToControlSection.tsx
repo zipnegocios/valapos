@@ -92,7 +92,7 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
         "Calculando precios a tasa BCV y validando capturas —hasta por WhatsApp— mientras el cliente espera impaciente",
       manualTag: "Sin trazabilidad",
       valaHeadline: "Venta #1042 · $24.00",
-      valaText: "Conversión automática a Bs (tasa BCV) y pago registrado al instante.",
+      valaText: "Tasa BCV automática y conciliación inmediata de Pago Móvil y punto.",
       valaTag: "Orden en vivo",
       valaMeta: formatBs(24.0 * bcvRate),
     },
