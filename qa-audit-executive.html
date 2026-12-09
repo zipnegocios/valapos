@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Auditoría Corporativa QA — VALA POS (923601a)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; color: #1b0e44; background: #f6f7fb; margin: 0; padding: 24px; }
+  .wrap { max-width: 980px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 16px 40px rgba(27,14,68,.08); }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .meta { color: #5b5475; font-size: 13px; margin-bottom: 24px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+  .pass { background: #dcfce7; color: #166534; }
+  .fail { background: #fee2e2; color: #991b1b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
+  .kpi { border: 1px solid #e7e5f2; border-radius: 14px; padding: 14px; background: #fafafe; }
+  .kpi b { display: block; font-size: 26px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  th, td { border: 1px solid #e7e5f2; padding: 10px; text-align: left; vertical-align: top; }
+  th { background: #1b0e44; color: #fff; }
+  @media print { body { background: #fff; padding: 0; } .wrap { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge pass">CERTIFICADO QA APROBADO</span>
+  <h1>Auditoría Corporativa de Calidad — VALA POS Web</h1>
+  <div class="meta">Solutions Systems 2526 C.A · Commit <code>923601a</code> (main) · Generado: 2026-12-09T23:10:40.479Z</div>
+  <div class="grid">
+    <div class="kpi">Puntaje Corporativo ISO 25010<b>99/100</b></div>
+    <div class="kpi">Lighthouse Desktop<b>94/100/100/100</b></div>
+    <div class="kpi">Lighthouse Mobile<b>98/100/100/100</b></div>
+    <div class="kpi">Quality Gates<b>7/7</b></div>
+  </div>
+  <h2>Matriz ISO/IEC 25010 — Qué se midió y Cómo se midió</h2>
+  <table>
+    <thead><tr><th>Característica ISO 25010</th><th>Auditoría y Herramienta</th><th>Qué y Cómo se midió</th><th>Umbral</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>Eficiencia de Desempeño</b><br/><small>Google Core Web Vitals / ISO 25010</small></td>
+        <td><b>Lighthouse PageSpeed — Desktop</b><br/><small>Lighthouse (Chrome Headless)</small></td>
+        <td>Rendimiento de carga, accesibilidad, mejores prácticas y SEO en viewport de escritorio (1350×940), incluyendo FCP, LCP, TBT, CLS y Speed Index.<br/><i>Metodología:</i> Ejecución automatizada de Lighthouse contra el servidor Next.js standalone compilado en modo producción.</td>
+        <td>Performance ≥ 90 · A11y ≥ 90 · Best Practices ≥ 90 · SEO ≥ 90</td>
+        <td><span class="badge pass">PASS</span><br/><small>Perf 94 · A11y 100 · BP 100 · SEO 100 (LCP 427ms, CLS 0.142)</small></td>
+      </tr><tr>
+        <td><b>Eficiencia de Desempeño</b><br/><small>Google Core Web Vitals Mobile / ISO 25010</small></td>
+        <td><b>Lighthouse PageSpeed — Mobile (4G Venezuela)</b><br/><small>Lighthouse Mobile Emulation (Moto G / 4G)</small></td>
+        <td>Velocidad percibida, LCP, bloqueo del hilo principal (TBT), estabilidad visual (CLS) y peso total en redes móviles.<br/><i>Metodología:</i> Auditoría Lighthouse Mobile con emulación de CPU/red móvil sobre el build standalone de producción.</td>
+        <td>Performance ≥ 85 · A11y ≥ 90 · Best Practices ≥ 90 · SEO ≥ 90</td>
+        <td><span class="badge pass">PASS</span><br/><small>Perf 98 · A11y 100 · BP 100 · SEO 100 (LCP 1811ms, CLS 0)</small></td>
+      </tr><tr>
+        <td><b>Usabilidad y Accesibilidad</b><br/><small>W3C WCAG 2.1 Nivel A y AA</small></td>
+        <td><b>Accesibilidad WCAG 2.1 AA (Desktop + Mobile)</b><br/><small>Playwright + @axe-core/playwright</small></td>
+        <td>Contraste de color, roles ARIA, etiquetas de formulario, landmarks, navegación por teclado y ausencia de barreras críticas o serias en /, /simulador y /admin/login.<br/><i>Metodología:</i> Análisis automatizado DOM/CSS en Chromium real sobre 5 combinaciones de ruta y viewport (1440×900 y 375×812).</td>
+        <td>0 violaciones críticas o serias WCAG 2.1 AA · 0px overflow-x</td>
+        <td><span class="badge pass">PASS</span><br/><small>131 reglas aprobadas · 0 violaciones críticas/serias</small></td>
+      </tr><tr>
+        <td><b>Adecuación Funcional</b><br/><small>ISO 25010 — Completitud y Corrección Funcional</small></td>
+        <td><b>Pruebas Funcionales E2E, Unitarias y Guardrails Comerciales</b><br/><small>Vitest + Playwright E2E</small></td>
+        <td>Casos de uso Clean Architecture (leads, mass-assignment, R2/local storage, DolarAPI BCV diario), flujo multipasos de adquisición, recorrido Smart POS y auditoría de copy sin promesas prohibidas.<br/><i>Metodología:</i> Suite determinista Vitest + interacción real de usuario en navegador Playwright sobre el servidor standalone.</td>
+        <td>100% pruebas unitarias y E2E aprobadas · 0 infracciones de copy</td>
+        <td><span class="badge pass">PASS</span><br/><small>34/34 unitarias (17 suites) · 7 flujos E2E verificados</small></td>
+      </tr><tr>
+        <td><b>Seguridad</b><br/><small>OWASP ASVS / SCA Supply Chain</small></td>
+        <td><b>Escaneo de Secretos (Gitleaks), Dependencias (npm audit) y Cabeceras HTTP</b><br/><small>Gitleaks v2 + npm audit (--omit=dev) + Playwright Header Audit</small></td>
+        <td>Ausencia de credenciales filtradas en el historial Git, vulnerabilidades en dependencias de producción y cabeceras HTTP de endurecimiento (nosniff, SAMEORIGIN, Referrer-Policy, Permissions-Policy).<br/><i>Metodología:</i> Escaneo de repositorio con Gitleaks, auditoría SCA frente a línea base corporativa y verificación de headers HTTP en vivo.</td>
+        <td>0 secretos · 0 vulnerabilidades high/critical en producción</td>
+        <td><span class="badge pass">PASS</span><br/><small>Gitleaks: 0 hallazgos · npm audit: 0 critical / 0 high</small></td>
+      </tr><tr>
+        <td><b>Mantenibilidad</b><br/><small>ISO 25010 — Modularidad y Analizabilidad</small></td>
+        <td><b>Tipado Estricto, Linting y Fronteras de Clean Architecture</b><br/><small>TypeScript (tsc) + ESLint + check-repo.mjs</small></td>
+        <td>Cero errores de tipos TypeScript, cero errores ESLint, aislamiento estricto de capas domain/application e integridad de activos/Dockerfile.<br/><i>Metodología:</i> Análisis estático sobre todo src/ y verificación automatizada de imports entre capas arquitectónicas.</td>
+        <td>0 errores TS · 0 errores ESLint · 100% reglas Clean Architecture</td>
+        <td><span class="badge pass">PASS</span><br/><small>TS: 0 err · ESLint: 0 err / 0 warn · Repo checks: 5/5</small></td>
+      </tr><tr>
+        <td><b>Compatibilidad y Portabilidad</b><br/><small>ISO 25010 — Instalabilidad y Portabilidad</small></td>
+        <td><b>Empaquetado Standalone Docker/EasyPanel & SEO Técnico</b><br/><small>Next.js Standalone Build + Dockerfile Verification</small></td>
+        <td>Compilación standalone sin errores, HEALTHCHECK dinámico ${PORT:-3000}, bootstrap idempotente de PostgreSQL, robots.txt, sitemap.xml y favicon.<br/><i>Metodología:</i> Compilación completa de producción + validación estática de Dockerfile y endpoints SEO en servidor vivo.</td>
+        <td>Build standalone exitoso · HEALTHCHECK dinámico · SEO 200 OK</td>
+        <td><span class="badge pass">PASS</span><br/><small>Build standalone OK · HEALTHCHECK ${PORT:-3000} · robots.txt & sitemap.xml OK</small></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
