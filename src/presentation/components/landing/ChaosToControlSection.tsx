@@ -15,21 +15,68 @@ import { ValaBoltIcon } from "@/presentation/components/shared/ValaIcons";
 
 type ComparisonMode = "manual" | "vala";
 
+function PaperSheetIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="h-5 w-5 shrink-0"
+    >
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6" />
+      <path d="M8 13h8" />
+      <path d="M8 17h5" />
+    </svg>
+  );
+}
+
+function SpreadsheetGridIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="h-5 w-5 shrink-0"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18" />
+      <path d="M3 15h18" />
+      <path d="M9 3v18" />
+      <path d="M15 9v12" />
+    </svg>
+  );
+}
+
 export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
   const [mode, setMode] = useState<ComparisonMode>("manual");
+  const [hasInteracted, setHasInteracted] = useState(false);
   const manualTabRef = useRef<HTMLButtonElement>(null);
   const valaTabRef = useRef<HTMLButtonElement>(null);
 
   const isVala = mode === "vala";
 
+  const selectMode = (nextMode: ComparisonMode) => {
+    setHasInteracted(true);
+    setMode(nextMode);
+  };
+
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") {
       e.preventDefault();
       if (e.key === "Home" || (e.key === "ArrowLeft" && mode === "vala") || (e.key === "ArrowRight" && mode === "vala")) {
-        setMode("manual");
+        selectMode("manual");
         manualTabRef.current?.focus();
       } else {
-        setMode("vala");
+        selectMode("vala");
         valaTabRef.current?.focus();
       }
     }
@@ -41,9 +88,8 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
       category: "Cobro en caja",
       manualIcon: AlertTriangle,
       valaIcon: CheckCircle2,
-      manualHeadline: null,
       manualText:
-        "2 combos + refresco — mitad $ y mitad Pago Móvil (revisar teléfono del dueño)",
+        "Calculando precios a tasa BCV y validando capturas —hasta por WhatsApp— mientras el cliente espera impaciente",
       manualTag: "Sin trazabilidad",
       valaHeadline: "Venta #1042 · $24.00",
       valaText: "Conversión automática a Bs (tasa BCV) y pago registrado al instante.",
@@ -55,7 +101,6 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
       category: "Inventario",
       manualIcon: ClipboardList,
       valaIcon: PackageCheck,
-      manualHeadline: null,
       manualText: "Creo que quedan 3 cajas... toca contar al cerrar",
       manualTag: null,
       valaHeadline: "Stock al día",
@@ -68,7 +113,6 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
       category: "Gastos del día",
       manualIcon: Receipt,
       valaIcon: Camera,
-      manualHeadline: null,
       manualText: "Papelitos y facturas arrugadas en la gaveta",
       manualTag: null,
       valaHeadline: "Gastos con foto",
@@ -81,7 +125,6 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
       category: "Cierre del turno",
       manualIcon: AlertTriangle,
       valaIcon: MailCheck,
-      manualHeadline: null,
       manualText: "2 horas sacando cuentas y el Excel no cuadra",
       manualTag: null,
       valaHeadline: "Cierre listo en tu correo",
@@ -111,12 +154,12 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
           </p>
         </div>
 
-        {/* Toggle / Segmented Control único */}
-        <div className="mt-8 flex flex-col items-center gap-2.5">
+        {/* Toggle / Segmented Control único (100% manual, ícono arriba + texto abajo) */}
+        <div className="mt-8 flex justify-center">
           <div
             role="tablist"
             aria-label="Comparar operación manual frente a VALA POS"
-            className="vala-glass-surface inline-flex w-full max-w-md rounded-2xl p-1.5 sm:w-auto"
+            className="vala-glass-surface grid w-full max-w-md grid-cols-2 gap-1.5 rounded-2xl p-1.5 sm:w-auto sm:min-w-[380px]"
           >
             <button
               ref={manualTabRef}
@@ -126,16 +169,24 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
               aria-selected={!isVala}
               aria-controls="comparison-panel"
               tabIndex={!isVala ? 0 : -1}
-              onClick={() => setMode("manual")}
+              onClick={() => selectMode("manual")}
               onKeyDown={handleTabKeyDown}
-              className={`min-h-[44px] flex-1 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 motion-reduce:transition-none sm:flex-initial sm:px-6 ${
+              className={`flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-center text-xs font-bold transition-all duration-200 motion-reduce:transition-none sm:px-5 sm:text-sm ${
                 !isVala
                   ? "bg-amber-100/95 text-amber-950 shadow-sm ring-1 ring-amber-400/50"
-                  : "text-[var(--vala-muted)] hover:text-[var(--vala-indigo)]"
+                  : "text-[var(--vala-muted)] hover:bg-white/60 hover:text-[var(--vala-indigo)]"
               }`}
             >
-              A papel y Excel
+              <span className="inline-flex items-center gap-1.5">
+                <PaperSheetIcon />
+                <span aria-hidden="true" className="text-[11px] font-semibold opacity-60">
+                  +
+                </span>
+                <SpreadsheetGridIcon />
+              </span>
+              <span className="leading-tight">A papel y Excel</span>
             </button>
+
             <button
               ref={valaTabRef}
               id="tab-vala"
@@ -144,25 +195,28 @@ export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
               aria-selected={isVala}
               aria-controls="comparison-panel"
               tabIndex={isVala ? 0 : -1}
-              onClick={() => setMode("vala")}
+              onClick={() => selectMode("vala")}
               onKeyDown={handleTabKeyDown}
-              className={`relative min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 motion-reduce:transition-none sm:flex-initial sm:px-6 ${
+              className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-center text-xs font-bold transition-all duration-200 motion-reduce:transition-none sm:px-5 sm:text-sm ${
                 isVala
                   ? "bg-[var(--vala-indigo)] text-white shadow-md shadow-[var(--vala-indigo)]/25"
                   : "text-[var(--vala-indigo)] hover:bg-white/70"
               }`}
             >
-              <ValaBoltIcon
-                tone={isVala ? "cyan" : "brand"}
-                className="h-4 w-4 shrink-0"
-              />
-              <span>Con VALA POS</span>
-              {!isVala && (
+              {!isVala && !hasInteracted && (
                 <span
                   aria-hidden="true"
-                  className="ml-0.5 h-2 w-2 rounded-full bg-[var(--vala-cyan)] motion-safe:animate-pulse"
-                />
+                  className="absolute top-2.5 right-2.5 flex h-2.5 w-2.5"
+                >
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--vala-accent,var(--vala-cyan))] opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--vala-accent,var(--vala-cyan))]" />
+                </span>
               )}
+              <ValaBoltIcon
+                tone={isVala ? "cyan" : "brand"}
+                className="h-5 w-5 shrink-0"
+              />
+              <span className="leading-tight">Con VALA POS</span>
             </button>
           </div>
         </div>
