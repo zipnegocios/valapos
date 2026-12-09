@@ -67,7 +67,7 @@ export const createLeadSchema = publicCreateLeadSchema.extend({
   source: z.string().trim().max(80).optional().default("web_landing"),
   externalRef: z.string().trim().max(120).optional().nullable(),
   externalStatus: z.enum(EXTERNAL_APPROVAL_STATUSES).optional(),
-  commercialMetadata: z.record(z.unknown()).optional(),
+  commercialMetadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const updateLeadSchema = z.object({
@@ -89,7 +89,7 @@ export const updateLeadSchema = z.object({
   status: z.enum(LEAD_STATUSES).optional(),
   externalRef: z.string().trim().max(120).nullable().optional(),
   externalStatus: z.enum(EXTERNAL_APPROVAL_STATUSES).optional(),
-  commercialMetadata: z.record(z.unknown()).optional(),
+  commercialMetadata: z.record(z.string(), z.unknown()).optional(),
   commercialMetadataMode: z.enum(["merge", "replace"]).optional(),
   note: z.string().trim().min(1).max(2000).optional(),
   noteAuthor: z.string().trim().min(1).max(100).optional(),
