@@ -319,99 +319,116 @@ export function BusinessSelectorSection({
                 >
                   {/* Cara Frontal — Collage nítido + Botón "Ver cómo se cobra" */}
                   <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => setIsFlipped(true)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setIsFlipped(true);
-                      }
-                    }}
-                    className="group relative col-start-1 row-start-1 h-full w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/40 shadow-2xl [backface-visibility:hidden]"
+                    aria-hidden={isFlipped}
+                    className={`col-start-1 row-start-1 h-full w-full [backface-visibility:hidden] ${
+                      isFlipped ? "pointer-events-none" : "pointer-events-auto"
+                    }`}
                   >
-                    <picture className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none">
-                      <source media="(max-width: 639px)" srcSet={current.bgImageMobile} />
-                      <img
-                        src={current.bgImage}
-                        alt=""
-                        aria-hidden="true"
-                        className="h-full w-full object-cover object-center"
-                      />
-                    </picture>
-
                     <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-[1]"
-                      style={{
-                        background:
-                          "linear-gradient(to top, rgba(26, 11, 94, 0.92) 0%, rgba(38, 17, 131, 0.55) 34%, transparent 68%)",
+                      role="button"
+                      tabIndex={isFlipped ? -1 : 0}
+                      onClick={() => setIsFlipped(true)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setIsFlipped(true);
+                        }
                       }}
-                    />
+                      className="group relative h-full w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-white/40 shadow-2xl"
+                    >
+                      <picture className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none">
+                        <source media="(max-width: 639px)" srcSet={current.bgImageMobile} />
+                        <img
+                          src={current.bgImage}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-full w-full object-cover object-center"
+                        />
+                      </picture>
 
-                    <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 p-5 sm:p-6">
-                      <span className="text-xs font-bold text-white/90">
-                        {current.previewHeader}
-                      </span>
-                      <span className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[var(--vala-indigo)] shadow-lg transition-transform group-hover:scale-[1.03] sm:text-sm">
-                        <RotateCw className="h-4 w-4 text-[var(--vala-violet)]" />
-                        <span>Ver cómo se cobra</span>
-                      </span>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-[1]"
+                        style={{
+                          background:
+                            "linear-gradient(to top, rgba(26, 11, 94, 0.92) 0%, rgba(38, 17, 131, 0.55) 34%, transparent 68%)",
+                        }}
+                      />
+
+                      <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 p-5 sm:p-6">
+                        <span className="text-xs font-bold text-white/90">
+                          {current.previewHeader}
+                        </span>
+                        <span className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[var(--vala-indigo)] shadow-lg transition-transform group-hover:scale-[1.03] sm:text-sm">
+                          <RotateCw className="h-4 w-4 text-[var(--vala-violet)]" />
+                          <span>Ver cómo se cobra</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   {/* Cara Trasera — Recibo limpio de VALA POS */}
-                  <div className="vala-liquid-glass relative col-start-1 row-start-1 overflow-hidden rounded-[1.75rem] p-5 text-white shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-6">
-                    <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
-                      <div>
-                        <p className="text-xs font-semibold text-white/65">Vista contextual VALA POS</p>
-                        <p className="text-base font-extrabold">{current.previewHeader}</p>
-                      </div>
-                      <span className="rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-bold text-[var(--vala-cyan-bright)]">
-                        {current.previewBadge}
-                      </span>
-                    </div>
-
-                    <div className="mt-4 space-y-2.5">
-                      {current.previewRows.map((row) => (
-                        <div
-                          key={row.label}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/8 px-3.5 py-2.5"
-                        >
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-bold text-white">{row.label}</p>
-                            <p className="text-[11px] text-white/65">{row.meta}</p>
-                          </div>
-                          <span className="tabular-nums-strict shrink-0 text-sm font-extrabold text-[var(--vala-cyan-bright)]">
-                            {formatUsd(row.amountUsd)}
-                          </span>
+                  <div
+                    aria-hidden={!isFlipped}
+                    className={`col-start-1 row-start-1 h-full w-full [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+                      isFlipped ? "pointer-events-auto" : "pointer-events-none"
+                    }`}
+                  >
+                    <div className="vala-liquid-glass relative h-full overflow-hidden rounded-[1.75rem] p-5 text-white shadow-2xl sm:p-6">
+                      <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
+                        <div>
+                          <p className="text-xs font-semibold text-white/65">Vista contextual VALA POS</p>
+                          <p className="text-base font-extrabold">{current.previewHeader}</p>
                         </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between rounded-xl bg-white/12 px-4 py-3">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-white/70">
-                          Total exacto USD / Bs
-                        </p>
-                        <p className="tabular-nums-strict text-xs text-white/85">
-                          {formatBs(previewTotalUsd * bcvRate)}
-                        </p>
+                        <span className="rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-bold text-[var(--vala-cyan-bright)]">
+                          {current.previewBadge}
+                        </span>
                       </div>
-                      <span className="tabular-nums-strict text-2xl font-extrabold text-white">
-                        {formatUsd(previewTotalUsd)}
-                      </span>
-                    </div>
 
-                    <div className="flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setIsFlipped(false)}
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white/75 transition-colors hover:text-[var(--vala-cyan-bright)]"
-                      >
-                        <RotateCw className="h-3.5 w-3.5" />
-                        <span>Volver a la foto</span>
-                      </button>
+                      <div className="mt-4 space-y-2.5">
+                        {current.previewRows.map((row) => (
+                          <div
+                            key={row.label}
+                            className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/8 px-3.5 py-2.5"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-bold text-white">{row.label}</p>
+                              <p className="text-[11px] text-white/65">{row.meta}</p>
+                            </div>
+                            <span className="tabular-nums-strict shrink-0 text-sm font-extrabold text-[var(--vala-cyan-bright)]">
+                              {formatUsd(row.amountUsd)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between rounded-xl bg-white/12 px-4 py-3">
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wide text-white/70">
+                            Total exacto USD / Bs
+                          </p>
+                          <p className="tabular-nums-strict text-xs text-white/85">
+                            {formatBs(previewTotalUsd * bcvRate)}
+                          </p>
+                        </div>
+                        <span className="tabular-nums-strict text-2xl font-extrabold text-white">
+                          {formatUsd(previewTotalUsd)}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsFlipped(false);
+                          }}
+                          className="mt-3 inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white/90 transition-colors hover:bg-white/20 hover:text-[var(--vala-cyan-bright)]"
+                        >
+                          <RotateCw className="h-3.5 w-3.5" />
+                          <span>Volver a la foto</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
