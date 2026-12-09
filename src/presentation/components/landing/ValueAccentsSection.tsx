@@ -1,6 +1,6 @@
 "use client";
 
-import { Layers, Users } from "lucide-react";
+import { Bell, ShieldCheck, Users } from "lucide-react";
 import { useState } from "react";
 import { formatBs, formatUsd } from "@/domain/services/currency";
 import { ValiNodeIcon } from "@/presentation/components/shared/ValaIcons";
@@ -19,7 +19,7 @@ const VALI_PROMPTS = [
   {
     q: "¿Qué productos están bajos y qué fiados faltan?",
     a: () =>
-      "Alerta de stock mínimo en Café Molido 500g (4 und.) y Refresco 1.5L (6 und.). Además hay 3 cuentas por cobrar (fiados) pendientes por un total de $34,50.",
+      `Alerta de stock mínimo en Café Molido 500g (4 und.) y Refresco 1.5L (6 und.). Además hay 3 cuentas por cobrar (fiados) pendientes por un total de ${formatUsd(34.5)}.`,
   },
 ];
 
@@ -29,8 +29,8 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
 
   return (
     <section id="vali-ia" className="py-16 sm:py-22" aria-labelledby="accents-heading">
-      <div className="w-full px-4 sm:px-6 md:px-0">
-        <div className="max-w-2xl">
+      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
             Tu negocio clarito a cualquier hora
           </p>
@@ -40,57 +40,65 @@ export function ValueAccentsSection({ bcvRate }: { bcvRate: number }) {
           >
             Pregunta por tu comercio sin llamar al empleado y recibe alertas a tiempo
           </h2>
+          <p className="mt-3 text-base text-[var(--vala-muted)]">
+            Delega la caja con permisos por rol y consulta ventas, inventario o cierres al instante con VALI IA.
+          </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Card 1: Bancos asociados, Multiusuario y Alertas */}
-          <article className="vala-glass-surface vala-hover-lift rounded-[2rem] p-6">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)] shadow-md">
-              <Users className="h-6 w-6" />
+          <article className="vala-glass-surface vala-hover-lift flex flex-col justify-between rounded-[2rem] p-6 sm:p-7 lg:col-span-5">
+            <div>
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)] shadow-md">
+                <Users className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
+                Tu banco asociado, equipo por roles y alertas en vivo
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
+                Trabaja con el banco asociado de tu preferencia y da acceso a tu equipo sin compartir claves bancarias ni reportes sensibles.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+                <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
+                  Bancos asociados
+                </span>
+                <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
+                  Roles de usuario
+                </span>
+                <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
+                  Alertas activas
+                </span>
+              </div>
             </div>
-            <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
-              Tu banco asociado, equipo por roles y alertas en vivo
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
-              Trabaja con el banco asociado de tu preferencia y da acceso a tu equipo sin compartir claves bancarias. Recibe alertas oportunas de inventario bajo y actividad relevante en tu negocio.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
-              <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
-                Bancos asociados
-              </span>
-              <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
-                Roles de usuario
-              </span>
-              <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[var(--vala-indigo)] ring-1 ring-[var(--vala-indigo)]/10">
-                Alertas activas
-              </span>
+
+            <div className="mt-6 space-y-2.5 border-t border-[var(--vala-indigo)]/10 pt-4">
+              <div className="vala-glass-subcard flex items-start gap-3 rounded-xl p-3">
+                <Bell className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <div>
+                  <p className="text-xs font-extrabold text-[var(--vala-indigo)]">
+                    Stock bajo · Café Molido 500g
+                  </p>
+                  <p className="text-[11px] text-[var(--vala-muted)]">
+                    Quedan 4 und. en Estante A2 · Hace 8 min
+                  </p>
+                </div>
+              </div>
+              <div className="vala-glass-subcard flex items-start gap-3 rounded-xl p-3">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <div>
+                  <p className="text-xs font-extrabold text-[var(--vala-indigo)]">
+                    Turno cerrado · Cajero 1
+                  </p>
+                  <p className="tabular-nums-strict text-[11px] text-[var(--vala-muted)]">
+                    {`Cuadre conciliado: ${formatUsd(412.5)} (${formatBs(412.5 * bcvRate)})`}
+                  </p>
+                </div>
+              </div>
             </div>
           </article>
 
-          {/* Card 2: Módulo de Gastos y Cuentas Fiadas */}
-          <article className="vala-glass-surface vala-hover-lift rounded-[2rem] p-6">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--vala-violet)] to-[var(--vala-indigo)] text-white shadow-md">
-              <Layers className="h-6 w-6" />
-            </div>
-            <h3 className="mt-5 text-xl font-extrabold text-[var(--vala-indigo)]">
-              Registro de gastos por categoría y cuentas por cobrar (fiados)
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--vala-muted)]">
-              Clasifica cada salida en Servicios, Alquiler, Impuestos, Insumos, Mantenimiento, Nómina, Marketing, Transporte u Otros, y mantén al día las cuentas fiadas de tus clientes para conocer tu balance real.
-            </p>
-            <div className="vala-glass-subcard mt-5 rounded-xl p-3">
-              <div className="flex items-center justify-between text-xs font-bold text-[var(--vala-indigo)]">
-                <span>Balance diario · Ingresos vs Gastos</span>
-                <span className="tabular-nums-strict text-emerald-700">Al día</span>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--vala-indigo)]/10">
-                <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[var(--vala-violet)] to-[var(--vala-cyan)]" />
-              </div>
-            </div>
-          </article>
-
-          {/* Card 3: VALI IA Interactive Animated Chat Bubble (Dark Purple Liquid Glass Accent) */}
-          <article className="vala-liquid-glass rounded-[2rem] p-6 text-white">
+          {/* Card 2: VALI IA Interactive Animated Chat Bubble (Dark Purple Liquid Glass Accent) */}
+          <article className="vala-liquid-glass flex flex-col justify-between rounded-[2rem] p-6 text-white sm:p-7 lg:col-span-7">
             <div className="flex items-center justify-between border-b border-white/12 pb-4">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--vala-cyan)]/20 text-[var(--vala-cyan-bright)]">
                 <ValiNodeIcon className="h-6 w-6" />
