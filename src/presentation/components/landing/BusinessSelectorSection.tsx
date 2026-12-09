@@ -321,7 +321,6 @@ export function BusinessSelectorSection({
                   <div
                     role="button"
                     tabIndex={0}
-                    aria-label={`Ver cómo se cobra en ${current.title}`}
                     onClick={() => setIsFlipped(true)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
