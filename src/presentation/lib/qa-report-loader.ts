@@ -19,10 +19,17 @@ export async function loadLatestQaReport(
     ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}t=${Date.now()}`
     : baseUrl;
 
+  const githubToken =
+    process.env.QA_GITHUB_TOKEN?.trim() || process.env.GITHUB_TOKEN?.trim();
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (githubToken) {
+    headers.Authorization = `Bearer ${githubToken}`;
+  }
+
   try {
     const res = await fetch(remoteUrl, {
       method: "GET",
-      headers: { Accept: "application/json" },
+      headers,
       ...(bypassCache ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
       signal: AbortSignal.timeout(4000),
     });
