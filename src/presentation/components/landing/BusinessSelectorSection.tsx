@@ -260,31 +260,10 @@ export function BusinessSelectorSection({
           id={`sector-panel-${current.id}`}
           role="tabpanel"
           key={current.id}
-          className="vala-glass-surface animate-vala-pop relative mt-6 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:grid-cols-12"
+          className="vala-glass-surface animate-vala-pop mt-6 grid grid-cols-1 items-center gap-8 rounded-[2rem] p-6 sm:p-8 lg:grid-cols-12"
         >
-          {/* Capa 1 — Imagen de fondo */}
-          <picture className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none">
-            <source media="(max-width: 639px)" srcSet={current.bgImageMobile} />
-            <img
-              src={current.bgImage}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover object-center"
-            />
-          </picture>
-
-          {/* Capa 2 — Overlay gradient morado en CSS directo */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[1]"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(38, 17, 131, 0.88) 0%, rgba(76, 29, 149, 0.80) 52%, rgba(26, 11, 94, 0.90) 100%)",
-            }}
-          />
-
-          {/* Capa 3 — Left Benefit Story */}
-          <div className="relative z-10 lg:col-span-6">
+          {/* Left Benefit Story */}
+          <div className="lg:col-span-6">
             <div className="flex items-center gap-3.5">
               <div
                 className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${current.accentGradient} text-white shadow-lg`}
@@ -292,31 +271,31 @@ export function BusinessSelectorSection({
                 <Icon className="h-7 w-7" />
               </div>
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-cyan-bright)]">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
                   Perfil comercial
                 </p>
-                <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
+                <h3 className="text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
                   {current.title}
                 </h3>
               </div>
             </div>
 
-            <p className="mt-4 text-base leading-relaxed text-white/85">
+            <p className="mt-4 text-base leading-relaxed text-[var(--vala-muted)]">
               {current.subtitle}
             </p>
 
             <ul className="mt-6 space-y-3">
               {current.bullets.map((bullet) => (
-                <li key={bullet} className="flex items-start gap-2.5 text-sm font-medium text-white/95">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--vala-cyan-bright)]" />
+                <li key={bullet} className="flex items-start gap-2.5 text-sm font-medium text-[var(--vala-ink)]">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--vala-violet)]" />
                   <span>{bullet}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Capa 3 — Right Contextual App Preview OR Custom R2 Media Slot */}
-          <div className="relative z-10 lg:col-span-6">
+          {/* Right Contextual App Preview OR Custom R2 Media Slot */}
+          <div className="lg:col-span-6">
             {customSlot.url ? (
               <div className="overflow-hidden rounded-[1.5rem] border border-white/60 bg-white/70 shadow-lg">
                 <MediaSlotRenderer
@@ -325,46 +304,70 @@ export function BusinessSelectorSection({
                 />
               </div>
             ) : (
-              <div className="vala-liquid-glass relative overflow-hidden rounded-[1.75rem] border border-white/15 p-5 text-white shadow-2xl sm:p-6">
-                <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
-                  <div>
-                    <p className="text-xs font-semibold text-white/65">Vista contextual VALA POS</p>
-                    <p className="text-base font-extrabold">{current.previewHeader}</p>
-                  </div>
-                  <span className="rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-bold text-[var(--vala-cyan-bright)]">
-                    {current.previewBadge}
-                  </span>
-                </div>
+              <div className="vala-liquid-glass relative overflow-hidden rounded-[1.75rem] p-5 text-white shadow-2xl sm:p-6">
+                {/* Capa 1 — Imagen de fondo */}
+                <picture className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none">
+                  <source media="(max-width: 639px)" srcSet={current.bgImageMobile} />
+                  <img
+                    src={current.bgImage}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </picture>
 
-                <div className="mt-4 space-y-2.5">
-                  {current.previewRows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/8 px-3.5 py-2.5"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-white">{row.label}</p>
-                        <p className="text-[11px] text-white/65">{row.meta}</p>
-                      </div>
-                      <span className="tabular-nums-strict shrink-0 text-sm font-extrabold text-[var(--vala-cyan-bright)]">
-                        {formatUsd(row.amountUsd)}
-                      </span>
+                {/* Capa 2 — Overlay gradient morado en CSS directo */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[1]"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(38, 17, 131, 0.86) 0%, rgba(76, 29, 149, 0.78) 52%, rgba(26, 11, 94, 0.88) 100%)",
+                  }}
+                />
+
+                {/* Capa 3 — Contenido del recibo */}
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
+                    <div>
+                      <p className="text-xs font-semibold text-white/65">Vista contextual VALA POS</p>
+                      <p className="text-base font-extrabold">{current.previewHeader}</p>
                     </div>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-xl bg-white/12 px-4 py-3">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-white/70">
-                      Total exacto USD / Bs
-                    </p>
-                    <p className="tabular-nums-strict text-xs text-white/85">
-                      {formatBs(previewTotalUsd * bcvRate)}
-                    </p>
+                    <span className="rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-bold text-[var(--vala-cyan-bright)]">
+                      {current.previewBadge}
+                    </span>
                   </div>
-                  <span className="tabular-nums-strict text-2xl font-extrabold text-white">
-                    {formatUsd(previewTotalUsd)}
-                  </span>
+
+                  <div className="mt-4 space-y-2.5">
+                    {current.previewRows.map((row) => (
+                      <div
+                        key={row.label}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/10 px-3.5 py-2.5 backdrop-blur-sm"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-white">{row.label}</p>
+                          <p className="text-[11px] text-white/65">{row.meta}</p>
+                        </div>
+                        <span className="tabular-nums-strict shrink-0 text-sm font-extrabold text-[var(--vala-cyan-bright)]">
+                          {formatUsd(row.amountUsd)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between rounded-xl bg-white/14 px-4 py-3 backdrop-blur-sm">
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-white/70">
+                        Total exacto USD / Bs
+                      </p>
+                      <p className="tabular-nums-strict text-xs text-white/85">
+                        {formatBs(previewTotalUsd * bcvRate)}
+                      </p>
+                    </div>
+                    <span className="tabular-nums-strict text-2xl font-extrabold text-white">
+                      {formatUsd(previewTotalUsd)}
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
