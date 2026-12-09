@@ -16,6 +16,7 @@ import { MediaSlotRenderer } from "@/presentation/components/shared/ValaBrand";
 interface SectorConfig {
   id: string;
   tabLabel: string;
+  mobileTabLabel: string;
   title: string;
   subtitle: string;
   slotKey: MediaSlotKey;
@@ -31,6 +32,7 @@ const SECTORS: SectorConfig[] = [
   {
     id: "bodegas_kioscos",
     tabLabel: "Bodegas y Kioscos",
+    mobileTabLabel: "Bodegas",
     title: "Bodegas, Víveres y Kioscos",
     subtitle:
       "Ideal para el kiosquito de chucherías, refrescos, jugos, cigarrillos, revistas y la bodega de víveres: cobra rápido por unidad o peso/kilo, descuenta tu mercancía y lleva al día las cuentas de clientes fiados.",
@@ -53,6 +55,7 @@ const SECTORS: SectorConfig[] = [
   {
     id: "mini_boutiques",
     tabLabel: "Mini-Boutiques y Tiendas",
+    mobileTabLabel: "Tiendas",
     title: "Mini-Boutiques, Locales y Comercios de Pueblo",
     subtitle:
       "Pensado para boutiques en centros comerciales pequeños, tiendas de ropa, ferreterías y locales en todo el país: todo tu punto de venta, inventario por depósito y registro de gastos sin necesitar una computadora.",
@@ -74,6 +77,7 @@ const SECTORS: SectorConfig[] = [
   {
     id: "restaurantes",
     tabLabel: "Restaurantes y Cafés",
+    mobileTabLabel: "Restaurantes",
     title: "Restaurantes, Cafés y Bares",
     subtitle:
       "Atiende salón y barra sin enredos: mesas abiertas, edición en vivo de comandas, chat interno entre el mesonero y la cocina, despacho KDS y cierre ordenado por mesa.",
@@ -96,6 +100,7 @@ const SECTORS: SectorConfig[] = [
   {
     id: "comida_rapida",
     tabLabel: "Comida Rápida",
+    mobileTabLabel: "Comida rápida",
     title: "Comida Rápida, Carritos y Food Trucks",
     subtitle:
       "Despacha filas en segundos con modo Venta Rápida, combos de un toque y portabilidad con Wi-Fi/4G en tu Smart POS Newland o directamente en tu teléfono Android.",
@@ -117,6 +122,7 @@ const SECTORS: SectorConfig[] = [
   {
     id: "libre_actividad",
     tabLabel: "Servicios y Libre Actividad",
+    mobileTabLabel: "Servicios",
     title: "Profesionales, Talleres y Prestadores de Servicios",
     subtitle:
       "Para abogados, contadores, consultorios, talleres, caucheras y emprendedores de libre actividad: cobra desde tu propio smartphone o tablet Android, combina productos con servicios y registra cada gasto.",
@@ -149,6 +155,8 @@ export function BusinessSelectorSection({
   const Icon = current.icon;
   const customSlot = mediaBySlot[current.slotKey];
 
+  const activeIndex = SECTORS.findIndex((s) => s.id === current.id);
+  const nextInactiveIndex = (activeIndex + 1) % SECTORS.length;
   const previewTotalUsd = current.previewRows.reduce((acc, r) => acc + r.amountUsd, 0);
 
   return (
@@ -173,15 +181,23 @@ export function BusinessSelectorSection({
           </p>
         </div>
 
-        {/* Thumb-swipeable 5 Sector Frosted Glass Tabs */}
+        {/* 5 Sector Frosted Glass Tabs (single-row icon + active pill on mobile, full pills on desktop) */}
         <div
           role="tablist"
           aria-label="Tipos de negocio compatibles con VALA POS"
-          className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
+          className="mt-4 flex items-center justify-center gap-1.5 pt-10 pb-2 sm:mt-8 sm:flex-wrap sm:gap-2 sm:pt-0"
         >
-          {SECTORS.map((sector) => {
+          {SECTORS.map((sector, index) => {
             const TabIcon = sector.icon;
             const active = sector.id === current.id;
+            const showMobileTooltip = !active && index === nextInactiveIndex;
+            const tooltipPositionClass =
+              index === 0
+                ? "left-0 after:left-[21px] after:-translate-x-1/2"
+                : index === SECTORS.length - 1
+                  ? "right-0 after:right-[21px] after:translate-x-1/2"
+                  : "left-1/2 -translate-x-1/2 after:left-1/2 after:-translate-x-1/2";
+
             return (
               <button
                 key={sector.id}
@@ -190,16 +206,31 @@ export function BusinessSelectorSection({
                 aria-selected={active}
                 aria-controls={`sector-panel-${sector.id}`}
                 onClick={() => setActiveId(sector.id)}
-                className={`inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-2xl px-4 text-sm font-bold transition-all ${
+                className={`shrink-0 whitespace-nowrap text-xs font-bold transition-all sm:text-sm ${
                   active
-                    ? "bg-[var(--vala-indigo)] text-white shadow-lg shadow-[var(--vala-indigo)]/25"
-                    : "vala-glass-surface text-[var(--vala-indigo)] hover:bg-white/85"
+                    ? "inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[var(--vala-indigo)] px-3.5 text-white shadow-lg shadow-[var(--vala-indigo)]/25 sm:min-h-[46px] sm:gap-2 sm:px-4"
+                    : "vala-glass-surface relative inline-flex h-[44px] w-[42px] items-center justify-center rounded-2xl text-[var(--vala-indigo)] hover:bg-white/85 sm:h-auto sm:w-auto sm:min-h-[46px] sm:gap-2 sm:px-4"
                 }`}
               >
+                {showMobileTooltip && (
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-9 whitespace-nowrap rounded-lg bg-[var(--vala-indigo)] px-2.5 py-1 text-[11px] font-bold text-white shadow-md after:absolute after:top-full after:border-[5px] after:border-transparent after:border-t-[var(--vala-indigo)] after:content-[''] sm:hidden ${tooltipPositionClass}`}
+                  >
+                    {sector.mobileTabLabel}
+                  </span>
+                )}
                 <TabIcon
-                  className={`h-4 w-4 ${active ? "text-[var(--vala-cyan-bright)]" : "text-[var(--vala-violet)]"}`}
+                  className={`h-4 w-4 shrink-0 ${active ? "text-[var(--vala-cyan-bright)]" : "text-[var(--vala-violet)]"}`}
                 />
-                {sector.tabLabel}
+                {active ? (
+                  <>
+                    <span className="sm:hidden">{sector.mobileTabLabel}</span>
+                    <span className="hidden sm:inline">{sector.tabLabel}</span>
+                  </>
+                ) : (
+                  <span className="sr-only sm:not-sr-only">{sector.tabLabel}</span>
+                )}
               </button>
             );
           })}
