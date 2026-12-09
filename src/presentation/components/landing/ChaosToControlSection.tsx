@@ -2,249 +2,260 @@
 
 import {
   AlertTriangle,
-  Calculator,
+  Camera,
   CheckCircle2,
   ClipboardList,
-  NotebookPen,
+  MailCheck,
+  PackageCheck,
   Receipt,
 } from "lucide-react";
-import { useState } from "react";
-import { formatBs, formatUsd } from "@/domain/services/currency";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { formatBs } from "@/domain/services/currency";
 import { ValaBoltIcon } from "@/presentation/components/shared/ValaIcons";
 
-const PAIN_POINTS = [
-  {
-    icon: Calculator,
-    chaosTitle: "Esperando el capture de Pago Móvil",
-    chaosDesc: "Pegado al teléfono revisando el banco en plena cola, o sin poder darle claves bancarias a quien atiende caja.",
-    valaTitle: "Pago Móvil validado con tu banco asociado",
-    valaDesc: "Validación automática compatible con los bancos asociados al sistema: confirmas al instante sin compartir claves.",
-  },
-  {
-    icon: NotebookPen,
-    chaosTitle: "Lápiz, papel y sistemas por separado",
-    chaosDesc: "El punto de venta por un lado, el cuaderno de inventario por otro y la calculadora sacando cuentas a tasa de ayer.",
-    valaTitle: "Solución 360° integrada en un solo equipo",
-    valaDesc: "Ventas USD/Bs a tasa BCV, descuento vivo de stock y alertas de inventario bajo en un mismo flujo ágil.",
-  },
-  {
-    icon: Receipt,
-    chaosTitle: "Gastos del negocio regados sin soporte",
-    chaosDesc: "Pagas servicios, alquiler, insumos, transporte o nómina en efectivo y al final del mes no sabes dónde quedó la ganancia.",
-    valaTitle: "Módulo de registro de gastos por categoría",
-    valaDesc: "Registra Servicios, Alquiler, Impuestos, Insumos, Mantenimiento, Nómina, Marketing o Transporte con foto del recibo.",
-  },
-  {
-    icon: ClipboardList,
-    chaosTitle: "Fiados en papelitos y cierres eternos",
-    chaosDesc: "Cuentas por cobrar anotadas en cuadernos sueltos y horas perdidas cuadrando la caja al terminar la jornada.",
-    valaTitle: "Fiados claros y cierre directo al correo",
-    valaDesc: "Lleva el control de clientes con saldo pendiente y recibe tu cierre diario conciliado en PDF y Excel.",
-  },
-];
+type ComparisonMode = "manual" | "vala";
 
 export function ChaosToControlSection({ bcvRate }: { bcvRate: number }) {
-  const [sliderValue, setSliderValue] = useState(72);
+  const [mode, setMode] = useState<ComparisonMode>("manual");
+  const manualTabRef = useRef<HTMLButtonElement>(null);
+  const valaTabRef = useRef<HTMLButtonElement>(null);
 
-  const isValaDominant = sliderValue >= 50;
+  const isVala = mode === "vala";
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      if (e.key === "Home" || (e.key === "ArrowLeft" && mode === "vala") || (e.key === "ArrowRight" && mode === "vala")) {
+        setMode("manual");
+        manualTabRef.current?.focus();
+      } else {
+        setMode("vala");
+        valaTabRef.current?.focus();
+      }
+    }
+  };
+
+  const blocks = [
+    {
+      id: "cobro",
+      category: "Cobro en caja",
+      manualIcon: AlertTriangle,
+      valaIcon: CheckCircle2,
+      manualHeadline: null,
+      manualText:
+        "2 combos + refresco — mitad $ y mitad Pago Móvil (revisar teléfono del dueño)",
+      manualTag: "Sin trazabilidad",
+      valaHeadline: "Venta #1042 · $24.00",
+      valaText: "Conversión automática a Bs (tasa BCV) y pago registrado al instante.",
+      valaTag: "Orden en vivo",
+      valaMeta: formatBs(24.0 * bcvRate),
+    },
+    {
+      id: "inventario",
+      category: "Inventario",
+      manualIcon: ClipboardList,
+      valaIcon: PackageCheck,
+      manualHeadline: null,
+      manualText: "Creo que quedan 3 cajas... toca contar al cerrar",
+      manualTag: null,
+      valaHeadline: "Stock al día",
+      valaText: "Cada venta descuenta tus productos automáticamente.",
+      valaTag: null,
+      valaMeta: null,
+    },
+    {
+      id: "gastos",
+      category: "Gastos del día",
+      manualIcon: Receipt,
+      valaIcon: Camera,
+      manualHeadline: null,
+      manualText: "Papelitos y facturas arrugadas en la gaveta",
+      manualTag: null,
+      valaHeadline: "Gastos con foto",
+      valaText: "$12.50 en insumos registrado con foto del recibo.",
+      valaTag: null,
+      valaMeta: null,
+    },
+    {
+      id: "cierre",
+      category: "Cierre del turno",
+      manualIcon: AlertTriangle,
+      valaIcon: MailCheck,
+      manualHeadline: null,
+      manualText: "2 horas sacando cuentas y el Excel no cuadra",
+      manualTag: null,
+      valaHeadline: "Cierre listo en tu correo",
+      valaText: "Resumen claro en PDF y Excel de lo que vendiste y ganaste.",
+      valaTag: null,
+      valaMeta: null,
+    },
+  ];
 
   return (
     <section
       id="como-funciona"
-      className="relative py-16 sm:py-22 lg:py-24"
+      className="relative py-16 sm:py-20 lg:py-24"
       aria-labelledby="chaos-heading"
     >
-      <div className="w-full px-4 sm:px-6 md:px-0">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--vala-violet)]">
-            Adiós al lápiz, al papel y a los captures
-          </p>
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 md:px-0">
+        {/* Encabezado */}
+        <div className="mx-auto max-w-2xl text-center">
           <h2
             id="chaos-heading"
-            className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
+            className="text-3xl font-extrabold tracking-tight text-[var(--vala-indigo)] sm:text-4xl"
           >
-            Lo que hoy te quita tiempo en el mostrador, VALA POS lo resuelve en un solo sitio
+            Tu negocio en un solo lugar, sin enredos.
           </h2>
           <p className="mt-3 text-base text-[var(--vala-muted)] sm:text-lg">
-            Desliza para comparar el día a día tradicional frente a operar tu negocio con <strong className="font-semibold text-[var(--vala-indigo)]">VALA POS</strong>.
+            Deja atrás el cuaderno, las hojas sueltas y el Excel que nunca cuadra.
           </p>
         </div>
 
-        {/* Interactive Before ↔ With VALA Tactile Frosted Glass Slider Stage */}
-        <div className="vala-glass-surface mt-10 rounded-[2rem] p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSliderValue(15)}
-                className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors sm:text-sm ${
-                  !isValaDominant
-                    ? "bg-amber-100 text-amber-950 ring-1 ring-amber-400/60"
-                    : "bg-white/70 text-[var(--vala-muted)] ring-1 ring-[var(--vala-indigo)]/10"
-                }`}
-              >
-                Antes (manual)
-              </button>
-              <button
-                type="button"
-                onClick={() => setSliderValue(85)}
-                className={`min-h-[44px] rounded-xl px-4 text-xs font-bold transition-colors sm:text-sm ${
-                  isValaDominant
-                    ? "bg-[var(--vala-indigo)] text-white shadow-md shadow-[var(--vala-indigo)]/25"
-                    : "bg-white/70 text-[var(--vala-muted)] ring-1 ring-[var(--vala-indigo)]/10"
-                }`}
-              >
-                Con VALA POS
-              </button>
-            </div>
-            <span className="text-xs font-semibold text-[var(--vala-muted)]">
-              Desliza el control para comparar
-            </span>
-          </div>
-
-          {/* Visual Comparison Canvas */}
-          <div className="relative overflow-hidden rounded-2xl border border-[var(--vala-indigo)]/12">
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              {/* Left Panel: Chaos State (Frosted Warm Light Amber Glass) */}
-              <div
-                className="relative bg-gradient-to-br from-amber-50/90 via-orange-50/70 to-rose-50/80 p-5 sm:p-7 transition-opacity duration-300"
-                style={{ opacity: Math.max(0.38, 1 - sliderValue / 145) }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-950">
-                    <AlertTriangle className="h-3.5 w-3.5" />
-                    Operación manual
-                  </span>
-                  <span className="text-xs font-semibold text-amber-950/75">Sin trazabilidad</span>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  <div className="rounded-xl border border-amber-300/60 bg-white/80 p-3.5 shadow-sm backdrop-blur-sm">
-                    <p className="text-xs font-bold text-amber-950">Cuaderno de ventas — Turno tarde</p>
-                    <p className="mt-1 text-xs text-amber-950/80">
-                      &ldquo;2 combos + 1 refresco — pagó mitad $ y mitad Pago Móvil (ref en el teléfono del dueño)&rdquo;
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div className="rounded-xl border border-rose-200 bg-white/80 p-3 backdrop-blur-sm">
-                      <p className="text-[11px] font-bold text-rose-800">Pago Móvil</p>
-                      <p className="tabular-nums-strict mt-0.5 text-sm font-extrabold text-rose-950">
-                        Esperando capture...
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-amber-200 bg-white/80 p-3 backdrop-blur-sm">
-                      <p className="text-[11px] font-bold text-amber-900">Gastos y fiados</p>
-                      <p className="mt-0.5 text-sm font-extrabold text-amber-950">
-                        Anotados en papelitos
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Panel: With VALA State (Deep Translucent Purple Glass) */}
-              <div
-                className="relative bg-gradient-to-br from-[#2B146B]/95 via-[#1C0E4D]/95 to-[#0E2042]/95 p-5 text-white sm:p-7 transition-opacity duration-300"
-                style={{ opacity: Math.max(0.42, sliderValue / 100) }}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    data-vala-bolt-trigger
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--vala-cyan)]/20 px-3 py-1 text-xs font-extrabold text-[var(--vala-cyan-bright)]"
-                  >
-                    <ValaBoltIcon tone="cyan" className="h-4 w-4" />
-                    Con VALA POS
-                  </span>
-                  <span className="text-xs font-semibold text-white/75">Orden en vivo</span>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  <div className="rounded-xl border border-white/15 bg-white/12 p-3.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[var(--vala-cyan-bright)]">Venta #1042 · Pago Móvil</span>
-                      <span className="inline-flex items-center gap-1 text-emerald-300">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Validado con banco
-                      </span>
-                    </div>
-                    <div className="mt-2 flex items-baseline justify-between">
-                      <span className="tabular-nums-strict text-xl font-extrabold">
-                        {formatUsd(24.0)}
-                      </span>
-                      <span className="tabular-nums-strict text-xs font-semibold text-white/85">
-                        {formatBs(24.0 * bcvRate)} · Ref #884120
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <div className="rounded-xl border border-white/12 bg-white/8 p-3">
-                      <p className="text-[11px] font-semibold text-white/70">Gastos con respaldo</p>
-                      <p className="tabular-nums-strict mt-0.5 text-sm font-extrabold text-[var(--vala-cyan-bright)]">
-                        {formatUsd(12.5)} · Foto OK
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/12 bg-white/8 p-3">
-                      <p className="text-[11px] font-semibold text-white/70">Cierre del turno</p>
-                      <p className="mt-0.5 text-sm font-extrabold text-emerald-300">
-                        PDF + Excel listo
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Range Slider Control */}
-            <div className="border-t border-[var(--vala-indigo)]/10 bg-white/65 px-4 py-3.5 backdrop-blur-sm sm:px-6">
-              <label htmlFor="chaos-vala-range" className="sr-only">
-                Comparar operación manual antes frente a VALA POS
-              </label>
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-amber-900">Antes</span>
-                <input
-                  id="chaos-vala-range"
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={sliderValue}
-                  onChange={(e) => setSliderValue(Number(e.target.value))}
-                  className="h-3 flex-1 cursor-pointer appearance-none rounded-full bg-gradient-to-r from-amber-300 via-[var(--vala-violet)] to-[var(--vala-cyan)] accent-[var(--vala-indigo)]"
+        {/* Toggle / Segmented Control único */}
+        <div className="mt-8 flex flex-col items-center gap-2.5">
+          <div
+            role="tablist"
+            aria-label="Comparar operación manual frente a VALA POS"
+            className="vala-glass-surface inline-flex w-full max-w-md rounded-2xl p-1.5 sm:w-auto"
+          >
+            <button
+              ref={manualTabRef}
+              id="tab-manual"
+              type="button"
+              role="tab"
+              aria-selected={!isVala}
+              aria-controls="comparison-panel"
+              tabIndex={!isVala ? 0 : -1}
+              onClick={() => setMode("manual")}
+              onKeyDown={handleTabKeyDown}
+              className={`min-h-[44px] flex-1 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 motion-reduce:transition-none sm:flex-initial sm:px-6 ${
+                !isVala
+                  ? "bg-amber-100/95 text-amber-950 shadow-sm ring-1 ring-amber-400/50"
+                  : "text-[var(--vala-muted)] hover:text-[var(--vala-indigo)]"
+              }`}
+            >
+              A papel y Excel
+            </button>
+            <button
+              ref={valaTabRef}
+              id="tab-vala"
+              type="button"
+              role="tab"
+              aria-selected={isVala}
+              aria-controls="comparison-panel"
+              tabIndex={isVala ? 0 : -1}
+              onClick={() => setMode("vala")}
+              onKeyDown={handleTabKeyDown}
+              className={`relative min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-200 motion-reduce:transition-none sm:flex-initial sm:px-6 ${
+                isVala
+                  ? "bg-[var(--vala-indigo)] text-white shadow-md shadow-[var(--vala-indigo)]/25"
+                  : "text-[var(--vala-indigo)] hover:bg-white/70"
+              }`}
+            >
+              <ValaBoltIcon
+                tone={isVala ? "cyan" : "brand"}
+                className="h-4 w-4 shrink-0"
+              />
+              <span>Con VALA POS</span>
+              {!isVala && (
+                <span
+                  aria-hidden="true"
+                  className="ml-0.5 h-2 w-2 rounded-full bg-[var(--vala-cyan)] motion-safe:animate-pulse"
                 />
-                <span className="text-xs font-bold text-[var(--vala-indigo)]">Con VALA</span>
-              </div>
-            </div>
+              )}
+            </button>
           </div>
+        </div>
 
-          {/* 4 Pain-to-Relief Frosted Glass Cards */}
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PAIN_POINTS.map((item) => {
-              const Icon = item.icon;
+        {/* Tarjeta única que muta */}
+        <div
+          id="comparison-panel"
+          role="tabpanel"
+          aria-labelledby={isVala ? "tab-vala" : "tab-manual"}
+          className={`mt-6 rounded-[1.75rem] border p-4 transition-colors duration-300 motion-reduce:transition-none sm:p-6 ${
+            isVala
+              ? "border-[var(--vala-indigo)]/20 bg-gradient-to-br from-[#2B146B]/95 via-[#1C0E4D]/95 to-[#0E2042]/95 text-white shadow-[0_24px_48px_-20px_rgba(38,17,131,0.45)]"
+              : "border-amber-300/60 bg-gradient-to-br from-amber-50/90 via-orange-50/75 to-stone-100/90 text-amber-950 shadow-[0_18px_36px_-22px_rgba(146,64,14,0.25)]"
+          }`}
+        >
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-4">
+            {blocks.map((block) => {
+              const Icon = isVala ? block.valaIcon : block.manualIcon;
+              const tag = isVala ? block.valaTag : block.manualTag;
+
               return (
                 <article
-                  key={item.chaosTitle}
-                  className="vala-glass-subcard vala-hover-lift rounded-2xl p-4"
+                  key={block.id}
+                  className={`flex min-h-[144px] flex-col justify-between rounded-2xl border p-4 transition-all duration-300 motion-reduce:transition-none sm:min-h-[152px] sm:p-5 ${
+                    isVala
+                      ? "border-white/15 bg-white/10 backdrop-blur-sm"
+                      : "border-amber-300/60 bg-white/80 backdrop-blur-sm"
+                  }`}
                 >
-                  <div
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
-                      isValaDominant
-                        ? "bg-[var(--vala-indigo)] text-[var(--vala-cyan-bright)]"
-                        : "bg-amber-100 text-amber-900"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${
+                        isVala ? "text-[var(--vala-cyan-bright)]" : "text-amber-900/80"
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      {block.category}
+                    </span>
+
+                    {tag && (
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          isVala
+                            ? "bg-emerald-400/20 text-emerald-200 ring-1 ring-emerald-300/30"
+                            : "bg-amber-500/15 text-amber-950 ring-1 ring-amber-400/40"
+                        }`}
+                      >
+                        {tag}
+                      </span>
+                    )}
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold text-[var(--vala-indigo)]">
-                    {isValaDominant ? item.valaTitle : item.chaosTitle}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--vala-muted)]">
-                    {isValaDominant ? item.valaDesc : item.chaosDesc}
-                  </p>
+
+                  <div className="mt-3">
+                    {isVala ? (
+                      <>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="tabular-nums-strict text-base font-extrabold text-white sm:text-[17px]">
+                            {block.valaHeadline}
+                          </h3>
+                          {block.valaMeta && (
+                            <span className="tabular-nums-strict text-xs font-semibold text-[var(--vala-cyan-bright)]">
+                              {block.valaMeta}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1.5 text-sm leading-relaxed text-white/80">
+                          {block.valaText}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-sm font-medium leading-relaxed text-amber-950/90 sm:text-[15px]">
+                        &ldquo;{block.manualText}&rdquo;
+                      </p>
+                    )}
+                  </div>
                 </article>
               );
             })}
           </div>
         </div>
+
+        {/* Fila minimalista de cierre */}
+        <p className="mt-6 text-center text-xs font-semibold tracking-wide text-[var(--vala-muted)] sm:text-sm">
+          Sin calculadora{" "}
+          <span aria-hidden="true" className="mx-2 text-[var(--vala-indigo)]/35">
+            ·
+          </span>{" "}
+          Sin papelitos{" "}
+          <span aria-hidden="true" className="mx-2 text-[var(--vala-indigo)]/35">
+            ·
+          </span>{" "}
+          Cierre en minutos
+        </p>
       </div>
     </section>
   );
