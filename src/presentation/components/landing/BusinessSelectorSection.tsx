@@ -419,6 +419,7 @@ export function BusinessSelectorSection({
                       <div className="flex justify-end">
                         <button
                           type="button"
+                          tabIndex={isFlipped ? 0 : -1}
                           onClick={(e) => {
                             e.stopPropagation();
                             setIsFlipped(false);
