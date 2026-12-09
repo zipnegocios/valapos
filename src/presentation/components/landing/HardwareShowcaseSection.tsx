@@ -4,6 +4,7 @@ import {
   Cpu,
   MonitorSmartphone,
   Nfc,
+  Smartphone,
   Wifi,
 } from "lucide-react";
 import { useState } from "react";
@@ -42,11 +43,9 @@ const NEWLAND_MODELS: NewlandModel[] = [
     tagline: "Pantalla táctil a color todo-en-uno con 2 GB RAM, NFC y Dual SIM",
     slotKey: "hardware_n950s",
     verifiedSpecs: [
-      "Sistema Operativo Android 12",
-      "Pantalla a color y táctil",
-      "Memoria de 2 GB de RAM",
-      "Lector de tarjetas NFC",
-      "Dual SIM (Digitel – Movistar – Movilnet), Wi-Fi, 3G/4G y sincronización automática",
+      "Android 12 · 2 GB RAM",
+      "Lector NFC / Contactless",
+      "Dual SIM 4G + Wi-Fi",
     ],
     hotspots: [
       {
@@ -69,7 +68,7 @@ const NEWLAND_MODELS: NewlandModel[] = [
         id: "connectivity",
         label: "Dual SIM",
         title: "Dual SIM, Wi-Fi y 3G/4G",
-        detail: "Compatible con Digitel, Movistar y Movilnet, más Wi-Fi y sincronización automática para trabajar con continuidad.",
+        detail: "Compatible con las operadoras móviles locales 3G/4G y Wi-Fi para trabajar con continuidad.",
         icon: Wifi,
         desktopPos: "top-[36%] left-[72%]",
       },
@@ -89,10 +88,9 @@ const NEWLAND_MODELS: NewlandModel[] = [
     tagline: "Ligero, inalámbrico y enfocado en cobros contactless sobre Android 12",
     slotKey: "hardware_n750",
     verifiedSpecs: [
-      "Sistema Operativo Android 12",
-      "Lector de tarjetas contactless",
-      "Comunicación inalámbrica, Wi-Fi y 3G/4G",
-      "Conectividad Dual SIM (Digitel – Movistar – Movilnet)",
+      "Android 12",
+      "Lector Contactless",
+      "Dual SIM 4G + Wi-Fi",
     ],
     hotspots: [
       {
@@ -115,7 +113,7 @@ const NEWLAND_MODELS: NewlandModel[] = [
         id: "wireless",
         label: "4G / Wi-Fi",
         title: "Dual SIM + Wi-Fi + 3G/4G",
-        detail: "Opera con Digitel, Movistar o Movilnet y comunicación inalámbrica flexible.",
+        detail: "Compatible con las operadoras móviles locales 3G/4G y Wi-Fi para trabajar con continuidad.",
         icon: Wifi,
         desktopPos: "top-[38%] left-[72%]",
       },
@@ -135,10 +133,9 @@ const NEWLAND_MODELS: NewlandModel[] = [
     tagline: "Pantalla táctil a color + teclado físico para equipos de alto ritmo",
     slotKey: "hardware_n950k",
     verifiedSpecs: [
-      "Sistema Operativo Android 12",
-      "Pantalla a color y táctil + teclado físico",
-      "Lector de tarjetas NFC",
-      "Dual SIM (Digitel – Movistar – Movilnet), Wi-Fi, 3G/4G y sincronización automática",
+      "Android 12 · Teclado físico",
+      "Lector NFC / Contactless",
+      "Dual SIM 4G + Wi-Fi",
     ],
     hotspots: [
       {
@@ -160,7 +157,7 @@ const NEWLAND_MODELS: NewlandModel[] = [
       {
         id: "keypad",
         label: "Teclado",
-        title: "Teclado físico táctil",
+        title: "Teclado físico numérico",
         detail: "Combina comodidad táctil en pantalla con teclado físico numérico para ingreso rápido de PIN y montos.",
         icon: Cpu,
         desktopPos: "top-[74%] left-[44%]",
@@ -169,7 +166,7 @@ const NEWLAND_MODELS: NewlandModel[] = [
         id: "connectivity",
         label: "Dual SIM",
         title: "Dual SIM, Wi-Fi y 3G/4G",
-        detail: "Conectividad con Digitel, Movistar y Movilnet más sincronización automática.",
+        detail: "Compatible con las operadoras móviles locales 3G/4G y Wi-Fi para trabajar con continuidad.",
         icon: Wifi,
         desktopPos: "top-[50%] left-[74%]",
       },
@@ -222,7 +219,7 @@ export function HardwareShowcaseSection({
               Trabaja con tu banco asociado en Smart POS Newland o en tu propio Android
             </h2>
             <p className="mt-2.5 text-base text-[var(--vala-muted)]">
-              Selecciona el banco de tu preferencia dentro de los bancos asociados al sistema (como Mercantil o Provincial) y elige el terminal Newland ideal, o instala VALA POS directo en tu smartphone o tablet Android.
+              Elige el banco de tu preferencia dentro de los bancos asociados al sistema y selecciona tu terminal Newland, o instala VALA POS directo en tu teléfono o tablet Android.
             </p>
           </div>
 
@@ -323,7 +320,7 @@ export function HardwareShowcaseSection({
           {/* Right Synchronized Hotspot Detail + Verified Tech Specs */}
           <div className="lg:col-span-6">
             <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-violet)]">
-              Terminal compatible · Ecosistema disponible
+              Terminal compatible · Punto todo-en-uno
             </p>
             <h3 className="mt-1 text-2xl font-extrabold text-[var(--vala-indigo)] sm:text-3xl">
               {model.name}
@@ -358,13 +355,13 @@ export function HardwareShowcaseSection({
               <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--vala-muted)]">
                 Especificaciones verificadas
               </p>
-              <ul className="mt-2.5 space-y-2">
+              <ul className="mt-2.5 flex flex-wrap gap-2">
                 {model.verifiedSpecs.map((spec) => (
                   <li
                     key={spec}
-                    className="vala-glass-subcard flex items-start gap-2 rounded-xl px-3.5 py-2 text-sm font-medium text-[var(--vala-ink)]"
+                    className="vala-glass-subcard inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold text-[var(--vala-indigo)]"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--vala-violet)]" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--vala-violet)]" />
                     <span>{spec}</span>
                   </li>
                 ))}
@@ -402,9 +399,15 @@ export function HardwareShowcaseSection({
                 WhatsApp
               </a>
             </div>
-            <p className="mt-2.5 text-xs text-[var(--vala-muted)]">
-              También compatible con tu smartphone o tablet Android.
-            </p>
+            <div className="mt-5 flex items-center gap-3 rounded-2xl border border-[var(--vala-indigo)]/12 bg-white/75 px-4 py-3 text-xs text-[var(--vala-muted)]">
+              <Smartphone className="h-5 w-5 shrink-0 text-[var(--vala-violet)]" />
+              <p>
+                ¿Ya tienes teléfono o tablet Android?{" "}
+                <strong className="font-extrabold text-[var(--vala-indigo)]">
+                  Instala la app y empieza sin comprar equipo.
+                </strong>
+              </p>
+            </div>
           </div>
         </div>
       </div>
