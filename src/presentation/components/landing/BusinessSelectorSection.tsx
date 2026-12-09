@@ -18,6 +18,7 @@ interface SectorConfig {
   tabLabel: string;
   mobileTabLabel: string;
   bgImage: string;
+  bgImageMobile: string;
   title: string;
   subtitle: string;
   slotKey: MediaSlotKey;
@@ -34,7 +35,8 @@ const SECTORS: SectorConfig[] = [
     id: "bodegas_kioscos",
     tabLabel: "Bodegas y Kioscos",
     mobileTabLabel: "Bodegas",
-    bgImage: "/tabs/bodegas-kioscos.jpeg",
+    bgImage: "/tabs/bodegas-kioscos.webp",
+    bgImageMobile: "/tabs/bodegas-kioscos-mobile.webp",
     title: "Bodegas, Víveres y Kioscos",
     subtitle:
       "Para bodegas, abastos y kioscos de barrio o formales con alta rotación diaria.",
@@ -58,7 +60,8 @@ const SECTORS: SectorConfig[] = [
     id: "mini_boutiques",
     tabLabel: "Mini-Boutiques y Tiendas",
     mobileTabLabel: "Tiendas",
-    bgImage: "/tabs/boutiques-tiendas.jpeg",
+    bgImage: "/tabs/boutiques-tiendas.webp",
+    bgImageMobile: "/tabs/boutiques-tiendas-mobile.webp",
     title: "Mini-Boutiques, Tiendas y Comercios",
     subtitle:
       "Para tiendas de ropa, ferreterías y locales que quieren controlar todo sin necesitar una computadora.",
@@ -82,7 +85,8 @@ const SECTORS: SectorConfig[] = [
     id: "restaurantes",
     tabLabel: "Restaurantes y Cafés",
     mobileTabLabel: "Restaurantes",
-    bgImage: "/tabs/rest-cafes.jpeg",
+    bgImage: "/tabs/rest-cafes.webp",
+    bgImageMobile: "/tabs/rest-cafes-mobile.webp",
     title: "Restaurantes, Cafés y Bares",
     subtitle:
       "Para restaurantes, cafés y tascas que necesitan coordinar salón, barra y cocina sin papelitos.",
@@ -106,7 +110,8 @@ const SECTORS: SectorConfig[] = [
     id: "comida_rapida",
     tabLabel: "Comida Rápida",
     mobileTabLabel: "Comida rápida",
-    bgImage: "/tabs/comida-rapida.jpeg",
+    bgImage: "/tabs/comida-rapida.webp",
+    bgImageMobile: "/tabs/comida-rapida-mobile.webp",
     title: "Comida Rápida, Carritos y Food Trucks",
     subtitle:
       "Para carritos de perros, hamburguesas, arepas y food trucks — contrata como persona natural o empresa.",
@@ -130,7 +135,8 @@ const SECTORS: SectorConfig[] = [
     id: "libre_actividad",
     tabLabel: "Servicios y Libre Actividad",
     mobileTabLabel: "Servicios",
-    bgImage: "/tabs/prestadores-servicios.jpeg",
+    bgImage: "/tabs/prestadores-servicios.webp",
+    bgImageMobile: "/tabs/prestadores-servicios-mobile.webp",
     title: "Profesionales, Talleres y Prestadores de Servicios",
     subtitle:
       "Para independientes, talleres y prestadores de servicios — contrata como persona natural o jurídica.",
@@ -257,12 +263,15 @@ export function BusinessSelectorSection({
           className="vala-glass-surface animate-vala-pop relative mt-6 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:grid-cols-12"
         >
           {/* Capa 1 — Imagen de fondo */}
-          <img
-            src={current.bgImage}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center select-none"
-          />
+          <picture className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none">
+            <source media="(max-width: 639px)" srcSet={current.bgImageMobile} />
+            <img
+              src={current.bgImage}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover object-center"
+            />
+          </picture>
 
           {/* Capa 2 — Overlay gradient morado en CSS directo */}
           <div
