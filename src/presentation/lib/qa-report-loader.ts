@@ -10,14 +10,20 @@ export interface LoadedQaReport {
   source: "github_qa_reports" | "local_bundled" | "none";
 }
 
-export async function loadLatestQaReport(): Promise<LoadedQaReport> {
-  const remoteUrl = process.env.QA_REPORT_URL?.trim() || DEFAULT_REMOTE_QA_URL;
+export async function loadLatestQaReport(
+  options?: { bypassCache?: boolean },
+): Promise<LoadedQaReport> {
+  const baseUrl = process.env.QA_REPORT_URL?.trim() || DEFAULT_REMOTE_QA_URL;
+  const bypassCache = Boolean(options?.bypassCache);
+  const remoteUrl = bypassCache
+    ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}t=${Date.now()}`
+    : baseUrl;
 
   try {
     const res = await fetch(remoteUrl, {
       method: "GET",
       headers: { Accept: "application/json" },
-      next: { revalidate: 60 },
+      ...(bypassCache ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
       signal: AbortSignal.timeout(4000),
     });
 

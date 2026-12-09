@@ -12,6 +12,7 @@ Estas reglas aplican de forma permanente en todas las sesiones de trabajo sobre 
 - **Commits siempre con Summary:** Cada commit debe tener:
   1. Un título claro y conciso (estilo convencional o imperativo).
   2. Una línea en blanco seguida de un bloque `Summary:` (o lista breve) que resuma exactamente qué se cambió y por qué.
+- **Push automático a `main` al finalizar:** Siempre después de completar y verificar las tareas solicitadas, hacer commit y `push` a `main` en ambos repositorios asociados (`origin` y `valapos`).
 
 ## 2. Política de `.gitignore`
 - Mantener el repositorio estrictamente limpio de artefactos no versionables:

@@ -3,10 +3,13 @@ import { errorJson, okJson } from "@/presentation/http/api-response";
 import { requireAdmin } from "@/presentation/http/auth-helpers";
 import { loadLatestQaReport } from "@/presentation/lib/qa-report-loader";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
   try {
     await requireAdmin();
-    const { report, source } = await loadLatestQaReport();
+    const fresh = req.nextUrl.searchParams.get("fresh") === "1";
+    const { report, source } = await loadLatestQaReport({ bypassCache: fresh });
     const download = req.nextUrl.searchParams.get("download") === "1";
 
     if (download) {

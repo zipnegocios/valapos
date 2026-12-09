@@ -190,10 +190,11 @@ export function AdminDashboardClient({
     }
   }, [handleUnauthorized]);
 
-  const fetchQaReport = useCallback(async () => {
+  const fetchQaReport = useCallback(async (fresh = false) => {
     setQaLoading(true);
     try {
-      const res = await fetch("/api/admin/qa-report");
+      const url = fresh ? "/api/admin/qa-report?fresh=1" : "/api/admin/qa-report";
+      const res = await fetch(url, { cache: "no-store" });
       if (handleUnauthorized(res)) return;
       const json = await res.json();
       if (res.ok && json.ok) {
@@ -1251,7 +1252,7 @@ export function AdminDashboardClient({
               <QaAuditDashboard
                 report={qaReport}
                 source={qaSource}
-                onRefresh={() => void fetchQaReport()}
+                onRefresh={() => void fetchQaReport(true)}
                 refreshing={qaLoading}
               />
             )}

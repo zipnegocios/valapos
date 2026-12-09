@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { QaAuditDashboard } from "@/presentation/components/admin/QaAuditDashboard";
+import { QaExecutiveReport } from "@/presentation/components/admin/QaExecutiveReport";
 import { ValaLogo } from "@/presentation/components/shared/ValaBrand";
 import { getAuthenticatedAdmin } from "@/presentation/http/auth-helpers";
 import { loadLatestQaReport } from "@/presentation/lib/qa-report-loader";
@@ -20,7 +20,7 @@ export default async function AdminCalidadPage() {
     redirect("/admin/login");
   }
 
-  const { report, source } = await loadLatestQaReport();
+  const { report, source } = await loadLatestQaReport({ bypassCache: true });
 
   return (
     <div className="min-h-screen bg-[var(--vala-canvas)] text-[var(--vala-ink)] print:bg-white">
@@ -43,7 +43,7 @@ export default async function AdminCalidadPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 print:max-w-none print:p-0">
-        <QaAuditDashboard report={report} source={source} printable />
+        <QaExecutiveReport report={report} source={source} />
       </main>
     </div>
   );
